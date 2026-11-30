@@ -19,7 +19,9 @@
         retail: { name: 'RETAIL STORE', d: 'Inventory-ready POS with barcode scanning, multi-counter billing and stock sync from day one.' }
       },
       required: 'Please add your name and a valid email.',
-      sent: 'Your email app has opened with the message ready to send. You can also reach us on WhatsApp.',
+      sending: 'Sending…',
+      sent: 'Thank you, we have your message. We reply within one business day.',
+      failed: 'We could not send it just now. Please <a href="https://wa.me/971552865557" target="_blank" rel="noopener">message us on WhatsApp</a> or email <a href="mailto:info@itoasisgulf.com">info@itoasisgulf.com</a>.',
       interested: 'I’m interested in: ',
       themeTo: { dark: 'Switch to light theme', light: 'Switch to dark theme' }
     },
@@ -32,7 +34,9 @@
         retail: { name: 'متجر تجزئة', d: 'نقطة بيع جاهزة للمخزون مع قارئ باركود وفوترة على عدة كاونترات ومزامنة المخزون من اليوم الأول.' }
       },
       required: 'يرجى إدخال الاسم وبريد إلكتروني صحيح.',
-      sent: 'تم فتح تطبيق البريد والرسالة جاهزة للإرسال. يمكنك أيضاً التواصل عبر واتساب.',
+      sending: 'جارٍ الإرسال…',
+      sent: 'شكراً، وصلتنا رسالتك. نرد خلال يوم عمل واحد.',
+      failed: 'تعذّر الإرسال الآن. <a href="https://wa.me/971552865557" target="_blank" rel="noopener">راسلنا عبر واتساب</a> أو على <a href="mailto:info@itoasisgulf.com">info@itoasisgulf.com</a>.',
       interested: 'أنا مهتم بـ: ',
       themeTo: { dark: 'التبديل إلى الوضع الفاتح', light: 'التبديل إلى الوضع الداكن' }
     }
@@ -411,9 +415,16 @@
       form.elements.email.classList.toggle('is-invalid', !okEmail);
       if (!d.name || !okEmail) { note.style.color = 'var(--red)'; note.textContent = COPY[lang].required; return; }
       const tp = topic.options[topic.selectedIndex].text;
-      const body = `Name: ${d.name}\nCompany: ${d.company || '-'}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}\nTopic: ${tp}\n\n${d.message || ''}`;
-      location.href = `mailto:info@itoasisgulf.com?subject=${encodeURIComponent('Website enquiry: ' + tp)}&body=${encodeURIComponent(body)}`;
-      note.style.color = ''; note.textContent = COPY[lang].sent;
+      // Sent to /api/contact on our own server, which hands it to IT Oasis's Lead Hub (it lands as a lead).
+      const btn = form.querySelector('[type=submit]'); if (btn.disabled) return;
+      btn.disabled = true; note.style.color = ''; note.textContent = COPY[lang].sending;
+      fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+        name: d.name, company: d.company || '', email: d.email, phone: d.phone || '', interest: tp, message: d.message || '',
+        lang, landing: location.href, referrer: document.referrer }) })
+        .then(r => { if (!r.ok) throw new Error(String(r.status)); })
+        .then(() => { note.style.color = ''; note.textContent = COPY[lang].sent; form.reset(); })
+        .catch(() => { note.style.color = 'var(--red)'; note.innerHTML = COPY[lang].failed; })
+        .finally(() => { btn.disabled = false; });
     });
   }
 

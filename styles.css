@@ -465,6 +465,11 @@ html[lang="ar"] .field { letter-spacing: 0; }
 .field select option { background: var(--surface); color: var(--text); }
 .field textarea { resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--orange); }
+/* Browser autofill paints filled fields blue: keep the form's own transparent look and text colour */
+.field input:-webkit-autofill, .field input:-webkit-autofill:hover, .field input:-webkit-autofill:focus, .field textarea:-webkit-autofill, .field select:-webkit-autofill {
+  -webkit-text-fill-color: var(--text); caret-color: var(--text); -webkit-box-shadow: 0 0 0 1000px var(--bg) inset; box-shadow: 0 0 0 1000px var(--bg) inset; transition: background-color 9999s ease-out 0s;
+}
+.field input:autofill { background: transparent; }
 .field .is-invalid { border-color: var(--red); }
 .field select.is-flash { animation: flash 1.4s var(--ease); }
 .form .btn { grid-column: 1 / -1; margin-top: 6px; }
@@ -1062,6 +1067,7 @@ html[dir="rtl"] .footer a[dir="ltr"] { text-align: right; }
 .bk__chip input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
 .bk__btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .bk__err { color: var(--red); font-weight: 600; }
+.bk__ok { font-weight: 600; } .bk__ok a { color: inherit; text-decoration: underline; }
 .bk__side { display: grid; gap: 18px; position: sticky; top: 110px; }
 .bk__card { padding: 26px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 12px; }
 .bk__card h3 { font-size: 20px; }
