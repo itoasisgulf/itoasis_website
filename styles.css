@@ -1082,3 +1082,15 @@ html[dir="rtl"] .footer a[dir="ltr"] { text-align: right; }
   .nav__cta { padding-inline: 14px; }
   html[dir="rtl"] .menu__link { padding-inline: 7px; font-size: 14px; }
 }
+/* privacy policy page */
+.legal > * { max-width: 760px; }
+.legal h2 { font-size: clamp(22px, 2.4vw, 28px); max-width: none; margin: 40px 0 12px; }
+.legal p, .legal li { color: var(--muted); line-height: 1.7; }
+.legal p { margin: 0 0 14px; }
+.legal ul { margin: 0 0 14px; padding-inline-start: 22px; display: grid; gap: 8px; }
+.legal li { list-style: disc; }
+.legal strong { color: var(--text); font-weight: 600; }
+.legal a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.legal__date { font-size: 14px; }
+#data-deletion { scroll-margin-top: 110px; }
+.footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
