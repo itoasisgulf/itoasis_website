@@ -1094,3 +1094,12 @@ html[dir="rtl"] .footer a[dir="ltr"] { text-align: right; }
 .legal__date { font-size: 14px; }
 #data-deletion { scroll-margin-top: 110px; }
 .footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* AI by industry */
+.ind__links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 12px; }
+.ind__link { display: inline-flex; align-items: center; gap: 6px; color: var(--orange); font-weight: 600; font-size: 14.5px; }
+.ind__link:hover { color: var(--text); }
+.svc-card.ind { cursor: default; }
+
+/* mega height: never taller than the screen */
+@media (min-width: 1101px) { .drop--mega { max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; } }
