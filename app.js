@@ -442,7 +442,7 @@
     const anchor = $('.hero__inner, .phero__inner, .ai-sec__inner', host);
     host.insertBefore(cv, anchor);
     const ctx = cv.getContext('2d');
-    const dark = host.matches('.hero--photo, .phero--img, .sec--ink');
+    const dark = host.matches('.ai-sec');
     const touchUI = !finePointer;
     let w = 0, h = 0, dpr = 1, nodes = [], visible = false, raf = 0, last = 0;
     const mouse = { x: -9999, y: -9999 };

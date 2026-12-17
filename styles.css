@@ -99,7 +99,7 @@ html[dir="rtl"] .btn:hover .ico { transform: scaleX(-1) translateX(4px); }
 .btn--line { border-color: var(--line-2); color: var(--text); }
 .btn--line::before { background: var(--text); }
 .btn--line:hover { color: var(--on-text, var(--bg)); border-color: var(--text); }
-/* Sections that stay dark in both themes: hover fill is light, so hover text must be dark */
+/* Dark sections: hover fill is light, so hover text must be dark */
 .sec--ink, .hero--photo, .phero--img { --on-text: #0B0B0C; }
 .btn--white { background: #fff; color: var(--ink-0); }
 .btn--white::before { background: var(--ink-0); }
@@ -490,7 +490,7 @@ html[lang="ar"] .field { letter-spacing: 0; }
 .btn--glass::before { background: #fff; }
 .btn--glass:hover { color: var(--ink-0); }
 
-/* photo hero (home) â€” always dark over the photo */
+/* photo hero (home): dark here, light version at the end of this file */
 .hero--photo { color: #F3F1ED; --text: #F3F1ED; --muted: rgba(243,241,237,.75); --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.22); background: #000; }
 .hero__photo { position: absolute; inset: -4%; background-size: cover; background-position: center 40%; animation: drift 30s ease-in-out infinite alternate; }
 .hero__shade { position: absolute; inset: 0; background:
@@ -516,15 +516,10 @@ html[lang="ar"] .ribbon__track > span { font-family: var(--font-ar); }
 .ribbon__track > span::after { content: ""; width: 7px; height: 7px; margin-inline-start: 24px; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, var(--yellow), var(--red)); flex-shrink: 0; }
 .ribbon__row:hover .ribbon__track > span { color: var(--muted); }
 
-/* Nav over a photo hero stays light until scrolled, in both themes (desktop) */
+/* Dark theme: nav over a photo hero stays light until scrolled (desktop) */
 @media (min-width: 1101px) {
-  .has-photo-hero .nav:not(.is-scrolled) { --text: #F3F1ED; --muted: rgba(243,241,237,.82); --line-2: rgba(255,255,255,.3); --surface-2: rgba(255,255,255,.12); }
-  .has-photo-hero .nav:not(.is-scrolled) .icon-btn { color: #F3F1ED; }
-  .has-photo-hero .nav:not(.is-scrolled) .logo__img--onDark { display: block; }
-  .has-photo-hero .nav:not(.is-scrolled) .logo__img--onLight { display: none; }
-  .has-photo-hero .nav:not(.is-scrolled) .drop { --text: #141414; --muted: #5D5A54; --surface-2: #F7F4EF; }
-  [data-theme="light"] .has-photo-hero .nav:not(.is-scrolled) .drop { --text: #141414; }
-  [data-theme="dark"] .has-photo-hero .nav:not(.is-scrolled) .drop { --text: #F3F1ED; --muted: #9C9993; --surface-2: var(--ink-3); }
+  [data-theme="dark"] .has-photo-hero .nav:not(.is-scrolled) { --muted: rgba(243,241,237,.82); --line-2: rgba(255,255,255,.3); --surface-2: rgba(255,255,255,.12); }
+  [data-theme="dark"] .has-photo-hero .nav:not(.is-scrolled) .drop { --muted: #9C9993; --surface-2: var(--ink-3); }
 }
 
 /* draw-on icons */
@@ -1103,3 +1098,32 @@ html[dir="rtl"] .footer a[dir="ltr"] { text-align: right; }
 
 /* mega height: never taller than the screen */
 @media (min-width: 1101px) { .drop--mega { max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; } }
+
+/* ---------- page tops in the light theme ----------
+   The photo tops (home, about, services) and the e-invoicing top are dark in the dark theme
+   and cream with dark text in the light theme. */
+[data-theme="light"] :is(.hero--photo, .phero--img, .sec--ink.sec--first) {
+  color: #141414; background: var(--bg); --on-text: #fff;
+  --text: #141414; --muted: #4A4741; --line: rgba(20,20,20,.12); --line-2: rgba(20,20,20,.24);
+  --surface: #FFFFFF; --surface-2: #F7F4EF;
+}
+[data-theme="light"] .hero__shade { background:
+  linear-gradient(90deg, rgba(245,242,236,.95) 0%, rgba(245,242,236,.84) 42%, rgba(245,242,236,.3) 100%),
+  linear-gradient(0deg, rgba(245,242,236,.97) 0%, rgba(245,242,236,0) 50%); }
+html[data-theme="light"][dir="rtl"] .hero__shade { background:
+  linear-gradient(270deg, rgba(245,242,236,.95) 0%, rgba(245,242,236,.84) 42%, rgba(245,242,236,.3) 100%),
+  linear-gradient(0deg, rgba(245,242,236,.97) 0%, rgba(245,242,236,0) 50%); }
+[data-theme="light"] .hero--photo .ticker b { color: #141414; }
+[data-theme="light"] .hero--photo .fx-net { mix-blend-mode: normal; }
+[data-theme="light"] .hero--photo .btn--glass { background: rgba(255,255,255,.6); color: #141414; border-color: rgba(20,20,20,.24); }
+[data-theme="light"] .hero--photo .btn--glass::before { background: #141414; }
+[data-theme="light"] .hero--photo .btn--glass:hover { color: #fff; }
+[data-theme="light"] .phero--img::after { background: linear-gradient(90deg, rgba(245,242,236,.94), rgba(245,242,236,.35)); }
+html[data-theme="light"][dir="rtl"] .phero--img::after { background: linear-gradient(270deg, rgba(245,242,236,.94), rgba(245,242,236,.35)); }
+/* Narrow screens: text spans the whole photo, so the cream layer is stronger */
+@media (max-width: 900px) {
+  html[data-theme="light"] .hero__shade, html[data-theme="light"][dir="rtl"] .hero__shade { background:
+    linear-gradient(0deg, rgba(245,242,236,.96) 0%, rgba(245,242,236,.82) 55%, rgba(245,242,236,.5) 100%); }
+  html[data-theme="light"] .phero--img::after, html[data-theme="light"][dir="rtl"] .phero--img::after { background: rgba(245,242,236,.72); }
+}
+[data-theme="light"] .sec--first .tl__m--key b { color: var(--red); }
