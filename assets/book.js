@@ -6,9 +6,6 @@
   var d=f.elements.date; try{ var t=new Date(); d.min=t.toISOString().slice(0,10); }catch(e){}
   function ar(){ return document.documentElement.lang==='ar'; }
   function txt(el){ return el ? el.textContent.trim() : ''; }
-  // translate optgroup labels with the rest of the page
-  function labels(){ f.querySelectorAll('optgroup[data-i18n-label]').forEach(function(g){ if(!g.dataset.en) g.dataset.en=g.label; var a=window.AR&&AR[g.dataset.i18nLabel]; g.label=ar()&&a?a:g.dataset.en; }); }
-  labels(); new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   f.addEventListener('click',function(e){
     var b=e.target.closest('[data-via]'); if(!b) return; e.preventDefault();
     var name=f.elements.name.value.trim(), phone=f.elements.phone.value.trim(), err=f.querySelector('.bk__err');

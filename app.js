@@ -2,7 +2,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
-  const AR = window.AR || {};
   const SVC = window.SERVICES || {};
   // Only large, continuous movement respects the OS "reduce motion" setting.
   // Fades, counters and the ribbon always run (the ribbon pauses on hover).
@@ -76,29 +75,21 @@
   }
 
   /* ---------- language ---------- */
-  let lang = root.lang === 'ar' ? 'ar' : 'en';
-  const i18nNodes = $$('[data-i18n]');
-  i18nNodes.forEach(n => { n.dataset.en = n.innerHTML; });
-
-  function applyLang(next, first) {
-    lang = next;
-    root.lang = lang;
-    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    i18nNodes.forEach(n => {
-      const v = lang === 'ar' ? AR[n.dataset.i18n] : n.dataset.en;
-      if (v !== undefined) n.innerHTML = v;
-      if (n.classList.contains('split')) { splitWords(n); if (n.dataset.seen) n.classList.add('is-in'); }
-    });
-    if (first) $$('.split:not([data-i18n])').forEach(splitWords);
+  // English lives at /page and Arabic at /ar/page (built by tools/build_site.py), so the text is already in the right language.
+  const lang = root.lang === 'ar' ? 'ar' : 'en';
+  function initLang() {
+    $$('.split').forEach(n => { splitWords(n); if (n.dataset.seen) n.classList.add('is-in'); });
     $('#langLabel').textContent = lang === 'ar' ? 'EN' : 'ع';
     if (rot) { wordIdx = 0; rot.textContent = COPY[lang].words[0]; }
     if (seg) setPkg(currentPkg);
     if ($('#clock')) updateTicker();
     updateThemeLabel();
     ribbons.forEach(r => r.measure());
-    try { localStorage.setItem('ito-lang', lang); } catch (e) {}
   }
-  $('#langBtn').addEventListener('click', () => applyLang(lang === 'en' ? 'ar' : 'en'));
+  $('#langBtn').addEventListener('click', () => {
+    const alt = $(`link[rel="alternate"][hreflang="${lang === 'ar' ? 'en' : 'ar'}"]`);
+    if (alt) location.href = new URL(alt.href).pathname + location.search + location.hash;
+  });
 
   /* ---------- theme ---------- */
   const themeBtn = $('#themeBtn');
@@ -166,7 +157,8 @@
     const mins = +p.hour * 60 + +p.minute;
     const open = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].includes(p.weekday) && mins >= 510 && mins < 1050; // 8:30 to 17:30
     const status = $('#deskStatus');
-    status.textContent = open ? (lang === 'ar' ? AR['tick.open'] : status.dataset.en) : COPY[lang].closed;
+    if (!status.dataset.open) status.dataset.open = status.textContent;
+    status.textContent = open ? status.dataset.open : COPY[lang].closed;
     $('#deskDot').classList.toggle('is-closed', !open);
   }
   if ($('#clock')) {
@@ -594,7 +586,7 @@
 
   /* ---------- init ---------- */
   if (rot) rot.innerHTML = [...rot.textContent].map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
-  applyLang(lang, true);
+  initLang();
   if (rot && lang === 'en') rot.innerHTML = [...COPY.en.words[0]].map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
   if (seg) setPkg('cafe');
   observeAll();
