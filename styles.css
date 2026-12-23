@@ -1779,3 +1779,70 @@ html[lang="ar"] .wad__chat .staff b, html[lang="ar"] .wad__phone em { letter-spa
   .hm2-also .sol__more, #oasis .sol__more { display: none; }
   .hm2-also .sol__ico, #oasis .sol__ico { width: 38px; height: 38px; }
 }
+
+/* Stage 2 round 2: AI service pages, one example each */
+.aiv { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.aiv__card { margin: 0; padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line-2); display: grid; gap: 12px; box-shadow: 0 24px 60px -40px rgba(0,0,0,.35); }
+.aiv__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.aiv__top b { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+html[lang="ar"] .aiv__top b { font-family: var(--font-ar); }
+.aiv__top em { flex-shrink: 0; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+html[lang="ar"] .aiv__top em { letter-spacing: 0; }
+.aiv-line { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--bg-alt); font-size: 15.5px; line-height: 1.45; max-width: 92%; }
+.aiv-line b { display: block; font-size: 12px; letter-spacing: .04em; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.aiv-line.is-ai { margin-inline-start: auto; background: rgba(227,36,43,.08); border: 1px solid rgba(227,36,43,.18); }
+.aiv-line.is-ai b { color: var(--red); }
+.aiv-ok { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.aiv-ok .ico, .aiv__outs .ico { flex-shrink: 0; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: #1E9E5A; color: #fff; stroke-width: 3; }
+.aiv-tag { flex-shrink: 0; margin-inline-start: auto; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.aiv-tag.is-ok { background: rgba(30,158,90,.14); color: #14804A; }
+.aiv-tag.is-wait { background: rgba(244,122,32,.16); color: #B45309; }
+[data-theme="dark"] .aiv-tag.is-ok { color: #5BD699; } [data-theme="dark"] .aiv-tag.is-wait { color: #FFB068; }
+.aiv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg-alt); font-size: 15.5px; }
+.aiv-row > b { flex-basis: 78px; flex-shrink: 0; font-size: 12.5px; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.aiv-row > span { flex: 1 1 180px; }
+.aiv-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+.aiv-steps li { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 12px 0 12px 44px; border-bottom: 1px solid var(--line); font-size: 15.5px; counter-increment: s; }
+html[dir="rtl"] .aiv-steps li { padding: 12px 44px 12px 0; }
+.aiv-steps li:last-child { border-bottom: 0; }
+.aiv-steps li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 12px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1E9E5A; color: #fff; font-weight: 700; font-size: 13px; }
+.aiv-steps li.is-wait::before { background: var(--orange); }
+.aiv-steps li > b { flex-basis: 100%; font-weight: 600; }
+.aiv-steps li > span { flex: 1 1 200px; color: var(--muted); }
+.aiv-zone { display: grid; gap: 10px; padding: 16px; border-radius: 16px; border: 2px dashed #1E9E5A; }
+.aiv-node { margin: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--bg-alt); font-weight: 600; font-size: 15px; }
+.aiv-node .ico { color: var(--orange); }
+.aiv-out { margin: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line-2); color: var(--muted); font-size: 14.5px; text-decoration: line-through; text-decoration-color: var(--red); }
+.aiv-prompt { padding: 12px 14px; border-radius: 14px; background: var(--bg-alt); font-size: 15.5px; line-height: 1.45; color: var(--muted); }
+.aiv-prompt b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
+html[lang="ar"] .aiv-prompt b { letter-spacing: 0; }
+.aiv-prompt.is-after { color: var(--text); border: 1px solid rgba(30,158,90,.5); background: rgba(30,158,90,.07); }
+.aiv-prompt.is-after b { color: #14804A; } [data-theme="dark"] .aiv-prompt.is-after b { color: #5BD699; }
+.aiv-dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.aiv-dl div { padding: 10px 14px; border-radius: 12px; background: var(--bg-alt); }
+.aiv-dl dt { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.aiv-dl dd { margin: 2px 0 0; font-weight: 600; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.aiv__side { display: grid; gap: 22px; justify-items: start; }
+.aiv__outs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.aiv__outs li { display: flex; gap: 12px; align-items: flex-start; font-size: clamp(17px, 1.5vw, 20px); font-weight: 500; line-height: 1.35; }
+.aiv__outs .ico { margin-top: 3px; }
+.aiv__price { padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--surface); }
+.aiv__price h3 { font-size: 15px; letter-spacing: .02em; margin-bottom: 6px; }
+.aiv__price p { color: var(--muted); font-size: 15.5px; }
+.aiv__side .btn { gap: 9px; }
+.aiv-acc__a { padding-inline-end: 0; }
+.aiv-acc .get { grid-template-columns: repeat(2, 1fr); }
+.aiv-acc .tech { border-top: 0; padding-top: 0; }
+.aiv-how { margin: 0; padding-inline-start: 22px; display: grid; gap: 12px; }
+.aiv-how b { display: block; color: var(--text); }
+#see { scroll-margin-top: 70px; }
+#see .sec__head { margin-bottom: 24px; }
+#see .sec__head h2 { font-size: clamp(28px, 3.6vw, 46px); }
+@media (max-width: 900px) { .aiv { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .aiv__card { padding: 16px; border-radius: 18px; }
+  .aiv-dl, .aiv-acc .get { grid-template-columns: 1fr 1fr; }
+  .aiv-acc .get li { padding: 16px; } .aiv-acc .get > li > span { font-size: 28px; }
+  .aiv__side .btn { width: 100%; justify-content: center; }
+  .aiv-row > b { flex-basis: 100%; }
+}
