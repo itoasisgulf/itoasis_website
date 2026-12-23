@@ -32,68 +32,68 @@
   "hash": "391f64fb11c7"
  },
  "automation-workflows": {
-  "date": "2026-12-22",
-  "hash": "0f4177c78236"
+  "date": "2026-12-23",
+  "hash": "3ba0d42bafba"
  },
  "blockchain": {
-  "date": "2026-12-22",
-  "hash": "141cac0bf760"
+  "date": "2026-12-23",
+  "hash": "16a358694eda"
  },
  "book": {
   "date": "2026-12-22",
   "hash": "a7cd7d73fce0"
  },
  "branding-content": {
-  "date": "2026-12-22",
-  "hash": "1a4c64541d02"
+  "date": "2026-12-23",
+  "hash": "3b5391cd2df3"
  },
  "cctv": {
-  "date": "2026-12-22",
-  "hash": "9ebaf0afd689"
+  "date": "2026-12-23",
+  "hash": "03dcce52fd96"
  },
  "computer-vision": {
-  "date": "2026-12-22",
-  "hash": "2c4de5fa76eb"
+  "date": "2026-12-23",
+  "hash": "df1bd94e41f3"
  },
  "contact": {
   "date": "2026-12-23",
   "hash": "10f3a3f9dc53"
  },
  "content-creation": {
-  "date": "2026-12-22",
-  "hash": "973bbb165038"
+  "date": "2026-12-23",
+  "hash": "d9a4a4aec800"
  },
  "crm": {
-  "date": "2026-12-22",
-  "hash": "ffa640007a72"
+  "date": "2026-12-23",
+  "hash": "2f07b3ee18b6"
  },
  "custom-software": {
-  "date": "2026-12-22",
-  "hash": "4fa06c3d57ab"
+  "date": "2026-12-23",
+  "hash": "e9e1a2afda43"
  },
  "cybersecurity": {
-  "date": "2026-12-22",
-  "hash": "e2a345b6bd30"
+  "date": "2026-12-23",
+  "hash": "3929d6295da6"
  },
  "dashboards-reporting": {
-  "date": "2026-12-22",
-  "hash": "ccd71825ee42"
+  "date": "2026-12-23",
+  "hash": "9c50252cc9fb"
  },
  "digital-marketing": {
-  "date": "2026-12-22",
-  "hash": "efa4829b6f42"
+  "date": "2026-12-23",
+  "hash": "f09b9a89d689"
  },
  "e-invoicing": {
   "date": "2026-12-23",
   "hash": "8b4e2e3672cf"
  },
  "erp": {
-  "date": "2026-12-22",
-  "hash": "4d70a085234a"
+  "date": "2026-12-23",
+  "hash": "65d3fdaa04f1"
  },
  "google-ads": {
-  "date": "2026-12-22",
-  "hash": "5d8ec534fcc2"
+  "date": "2026-12-23",
+  "hash": "5a942d59d2e8"
  },
  "index": {
   "date": "2026-12-23",
@@ -116,16 +116,16 @@
   "hash": "157b27fb0a66"
  },
  "microsoft-365": {
-  "date": "2026-12-22",
-  "hash": "7841a4e9be2d"
+  "date": "2026-12-23",
+  "hash": "01f6e7126af6"
  },
  "mobile-apps": {
-  "date": "2026-12-22",
-  "hash": "ab10005abf6a"
+  "date": "2026-12-23",
+  "hash": "86db62ed0fe8"
  },
  "network-configuration": {
-  "date": "2026-12-22",
-  "hash": "60d5b6352b49"
+  "date": "2026-12-23",
+  "hash": "cf4cf83b66b1"
  },
  "oasis-ai-bridge": {
   "date": "2026-12-22",
@@ -176,12 +176,12 @@
   "hash": "83cea6bda5d7"
  },
  "pos-systems": {
-  "date": "2026-12-22",
-  "hash": "f8f25aaef4d1"
+  "date": "2026-12-23",
+  "hash": "ab79f0b47e8f"
  },
  "printing-signage": {
-  "date": "2026-12-22",
-  "hash": "c286808805f6"
+  "date": "2026-12-23",
+  "hash": "caca8c602033"
  },
  "privacy": {
   "date": "2026-12-22",
@@ -212,24 +212,24 @@
   "hash": "c9513f6fbd8d"
  },
  "social-media-marketing": {
-  "date": "2026-12-22",
-  "hash": "03f0f7911bcd"
+  "date": "2026-12-23",
+  "hash": "17812d9ba115"
  },
  "software-company-dubai": {
   "date": "2026-12-22",
   "hash": "220130dab769"
  },
  "software-testing": {
-  "date": "2026-12-22",
-  "hash": "c541bfa0c088"
+  "date": "2026-12-23",
+  "hash": "88a3389ac8d9"
  },
  "technology-consultancy": {
-  "date": "2026-12-22",
-  "hash": "a769b529be19"
+  "date": "2026-12-23",
+  "hash": "da5235e6bb8a"
  },
  "telephone-cabling": {
-  "date": "2026-12-22",
-  "hash": "daaa6fe98e76"
+  "date": "2026-12-23",
+  "hash": "8b3e7cc6ae46"
  },
  "trading-erp-software": {
   "date": "2026-12-23",
@@ -237,7 +237,7 @@
  },
  "web-development": {
   "date": "2026-12-23",
-  "hash": "3dcc42117f58"
+  "hash": "5e45dc88dda8"
  },
  "whatsapp-ai-agent": {
   "date": "2026-12-23",
