@@ -95,10 +95,15 @@ for f in glob.glob('ar/*.html'):
     if os.path.basename(f)[:-5] not in pages: print('stale Arabic page, delete by hand:', f)
 json.dump(dates, open(hp, 'w'), indent=1, sort_keys=True)
 
+# ar/lp links: Arabic pages open the Arabic ad page
+for f in glob.glob('ar/*.html'):
+    s = rd(f); n = s.replace('href="/lp/', 'href="/ar/lp/')
+    if n != s: wr(f, n)
+
 # ad pages in lp/ and ar/lp/ (built by build_lp.py) only get fresh cache stamps; they are noindex and not in the sitemap
 for f in glob.glob('lp/*.html') + glob.glob('ar/lp/*.html'):
     s = rd(f)
-    for a in ('styles.css', 'assets/lp.css', 'assets/lp.js'): s = re.sub(re.escape('/' + a) + r'\?v=[0-9a-f]+', f'/{a}?v={stamp(a)}', s)
+    for a in ('styles.css', 'assets/lp.css', 'assets/lp.js', 'assets/setup.js'): s = re.sub(re.escape('/' + a) + r'\?v=[0-9a-f]+', f'/{a}?v={stamp(a)}', s)
     wr(f, s)
 
 PRI = {'index': '1.0', 'privacy': '0.2'}; top = {'ai', 'services', 'oasis-business-suite', 'software-company-dubai', 'contact'}

@@ -1,5 +1,5 @@
-// Oasis page: business picker and set-up receipt. Built by build_home.py
-const SETUP={"en":{"biz":{"food":"Restaurant or café","shop":"Shop","salon":"Salon or spa","laundry":"Laundry","trade":"Trading company","office":"Office"},"sw":{"food":"Till, tables and kitchen screens","shop":"Till, barcodes and stock","salon":"Booking calendar, till and commission","laundry":"Garment tags, orders and drivers","trade":"Quotations, invoices and stock","office":"Invoices, accounts and customers"},"hw":{"food":"Till, kitchen and receipt printers","shop":"Till, scanner and label printer","salon":"Till and receipt printer","laundry":"Till, scanner and tag printer","trade":"Computers and label printer","office":"Computers and printers"}},"ar":{"biz":{"food":"مطعم أو مقهى","shop":"متجر","salon":"صالون أو سبا","laundry":"مغسلة","trade":"شركة تجارة","office":"مكتب"},"sw":{"food":"صندوق البيع والطاولات وشاشات المطبخ","shop":"صندوق البيع والباركود والمخزون","salon":"تقويم الحجوزات وصندوق البيع والعمولات","laundry":"بطاقات القطع والطلبات والسائقون","trade":"عروض الأسعار والفواتير والمخزون","office":"الفواتير والحسابات والعملاء"},"hw":{"food":"صندوق البيع وطابعات المطبخ والإيصالات","shop":"صندوق البيع والماسح وطابعة الملصقات","salon":"صندوق البيع وطابعة الإيصالات","laundry":"صندوق البيع والماسح وطابعة البطاقات","trade":"أجهزة الكمبيوتر وطابعة الملصقات","office":"أجهزة الكمبيوتر والطابعات"}}};
+// Oasis landing page: business picker and set-up receipt. Built by build_lp.py
+const SETUP={"en":{"biz":{"food":"Restaurant or café","shop":"Shop","salon":"Salon or spa","laundry":"Laundry","trade":"Trading company","re":"Real estate","office":"Office or services"},"sw":{"food":"Till, tables and kitchen screens","shop":"Till, barcodes and stock","salon":"Booking calendar, till and commission","laundry":"Garment tags, orders and drivers","trade":"Quotations, invoices and stock","re":"Listings, leads, deals and commissions","office":"Invoices, projects and accounts"},"hw":{"food":"Till, kitchen and receipt printers","shop":"Till, scanner and label printer","salon":"Till and receipt printer","laundry":"Till, scanner and tag printer","trade":"Computers and label printer","re":"Computers and printers","office":"Computers and printers"},"start":{"food":"sw web hw net","shop":"sw web hw net","salon":"sw web hw","laundry":"sw web hw","trade":"sw web net it","re":"sw web it","office":"sw web net it"},"std":{"food":["Till and quick counter","Tables, kitchen screens and split bills","Stock and recipes","Accounts and VAT"],"shop":["Till and barcodes","Stock levels and reorder suggestions","Accounts and VAT"],"salon":["Booking calendar and online booking","Till and staff commission","Packages, memberships and reminders","Customers and leads","Accounts and VAT"],"laundry":["Orders with a tag for every piece","Pickup and delivery","Till","Accounts and VAT"],"trade":["Quotations, orders and invoices","Stock levels","Accounts and VAT"],"re":["Listings with permit dates","Leads, viewings and keys","Deals and commission splits","Accounts and VAT"],"office":["Quotations and invoices","Projects","Accounts and VAT"]},"plus":{"food":["Orders from delivery apps","Online ordering","Purchasing and suppliers","Loyalty points and offers","Food safety records","HR and payroll, up to 15 staff"],"shop":["Online shop","Purchasing and suppliers","Loyalty points and offers","Customers and leads","Warehouse locations","HR and payroll, up to 15 staff"],"salon":["Loyalty points and offers","WhatsApp and email campaigns","Purchasing and suppliers","HR and payroll, up to 15 staff"],"laundry":["Customers and leads","Loyalty points and offers","WhatsApp and email campaigns","Purchasing and suppliers","HR and payroll, up to 15 staff"],"trade":["Purchasing and suppliers","Warehouse locations, lots and serial numbers","Customers and leads","Online shop","HR and payroll, up to 15 staff"],"re":["Tenancies and renewals","Rent cheques","Quotations and invoices","WhatsApp and email campaigns","HR and payroll, up to 15 staff"],"office":["Field service jobs and teams","Customers and leads","Helpdesk","Purchasing and suppliers","HR and payroll, up to 15 staff"]}},"ar":{"biz":{"food":"مطعم أو مقهى","shop":"متجر","salon":"صالون أو سبا","laundry":"مغسلة","trade":"شركة تجارة","re":"عقارات","office":"مكتب أو خدمات"},"sw":{"food":"صندوق البيع والطاولات وشاشات المطبخ","shop":"صندوق البيع والباركود والمخزون","salon":"تقويم الحجوزات وصندوق البيع والعمولات","laundry":"بطاقات القطع والطلبات والسائقون","trade":"عروض الأسعار والفواتير والمخزون","re":"العروض والعملاء والصفقات والعمولات","office":"الفواتير والمشاريع والحسابات"},"hw":{"food":"صندوق البيع وطابعات المطبخ والإيصالات","shop":"صندوق البيع والماسح وطابعة الملصقات","salon":"صندوق البيع وطابعة الإيصالات","laundry":"صندوق البيع والماسح وطابعة البطاقات","trade":"أجهزة الكمبيوتر وطابعة الملصقات","re":"أجهزة الكمبيوتر والطابعات","office":"أجهزة الكمبيوتر والطابعات"},"start":{"food":"sw web hw net","shop":"sw web hw net","salon":"sw web hw","laundry":"sw web hw","trade":"sw web net it","re":"sw web it","office":"sw web net it"},"std":{"food":["صندوق البيع والكاونتر السريع","الطاولات وشاشات المطبخ وتقسيم الفواتير","المخزون والوصفات","الحسابات والضريبة"],"shop":["صندوق البيع والباركود","مستويات المخزون واقتراحات إعادة الطلب","الحسابات والضريبة"],"salon":["تقويم الحجوزات والحجز الإلكتروني","صندوق البيع وعمولات الموظفين","الباقات والعضويات والتذكيرات","العملاء والمبيعات المحتملة","الحسابات والضريبة"],"laundry":["طلبات مع بطاقة لكل قطعة","الاستلام والتوصيل","صندوق البيع","الحسابات والضريبة"],"trade":["عروض الأسعار والطلبات والفواتير","مستويات المخزون","الحسابات والضريبة"],"re":["العروض مع تواريخ التصاريح","العملاء والمعاينات والمفاتيح","الصفقات وتقسيم العمولات","الحسابات والضريبة"],"office":["عروض الأسعار والفواتير","المشاريع","الحسابات والضريبة"]},"plus":{"food":["طلبات تطبيقات التوصيل","الطلب عبر الإنترنت","المشتريات والموردون","نقاط الولاء والعروض","سجلات سلامة الغذاء","الموارد البشرية والرواتب، حتى 15 موظفاً"],"shop":["المتجر الإلكتروني","المشتريات والموردون","نقاط الولاء والعروض","العملاء والمبيعات المحتملة","مواقع المستودع","الموارد البشرية والرواتب، حتى 15 موظفاً"],"salon":["نقاط الولاء والعروض","حملات واتساب والبريد","المشتريات والموردون","الموارد البشرية والرواتب، حتى 15 موظفاً"],"laundry":["العملاء والمبيعات المحتملة","نقاط الولاء والعروض","حملات واتساب والبريد","المشتريات والموردون","الموارد البشرية والرواتب، حتى 15 موظفاً"],"trade":["المشتريات والموردون","مواقع المستودع والدفعات والأرقام التسلسلية","العملاء والمبيعات المحتملة","المتجر الإلكتروني","الموارد البشرية والرواتب، حتى 15 موظفاً"],"re":["عقود الإيجار والتجديد","شيكات الإيجار","عروض الأسعار والفواتير","حملات واتساب والبريد","الموارد البشرية والرواتب، حتى 15 موظفاً"],"office":["مهام وفرق الخدمة الميدانية","العملاء والمبيعات المحتملة","مكتب المساعدة","المشتريات والموردون","الموارد البشرية والرواتب، حتى 15 موظفاً"]}}};
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const ar = document.documentElement.lang === 'ar', L = SETUP[ar ? 'ar' : 'en'];
@@ -7,8 +7,7 @@ const SETUP={"en":{"biz":{"food":"Restaurant or café","shop":"Shop","salon":"Sa
   const money = n => ar ? n.toLocaleString('en-US') + ' درهماً' : 'AED ' + n.toLocaleString('en-US');
   const W = ar ? { hi: 'مرحباً آي تي أويسس، نشاطي: ', need: 'أحتاج إلى:', sum: 'الأسعار المعلنة، السنة الأولى: ', vat: ' غير شامل الضريبة', free: 'مجاناً', freeD: 'مجاناً مع خطة ذكاء اصطناعي 12 شهراً', freeO: 'مجاناً مع خطة أوازيس السنوية', none: 'لست متأكداً؟ راسلنا وسننصحك.', only: 'عرض سعر', yr: '12 شهراً: ', ask: 'لست متأكداً مما أحتاجه. هل يمكنكم نصحي؟', askB: 'اسألنا على واتساب', plain: 'مرحباً آي تي أويسس، لدي سؤال عن خدماتكم.', more: n => n === 1 ? '+ بند واحد بعرض سعر' : n === 2 ? '+ بندان بعرض سعر' : `+ ${n} بنود بعرض سعر` }
     : { hi: 'Hi IT Oasis, I run: ', need: 'I need:', sum: 'Listed prices, first year: ', vat: ' plus VAT', free: 'Free', freeD: 'Free with AI on a 12-month plan', freeO: 'Free with your yearly Oasis plan', none: 'Not sure yet? Ask us and we will advise.', only: 'By quote', yr: '12 months: ', ask: 'I am not sure what I need yet. Can you advise?', askB: 'Ask us on WhatsApp', plain: 'Hi IT Oasis, I have a question about your services.', more: n => `+ ${n} item${n > 1 ? 's' : ''} to quote` };
-  // What each kind of business usually starts with
-  const START = { food: 'sw web hw net', shop: 'sw web hw net', salon: 'sw web ai hw', laundry: 'sw web hw', trade: 'sw web net it', office: 'web net it' };
+  const START = L.start; // what each kind of business usually starts with
   const mq = matchMedia('(max-width: 700px)');
   const wrap = $('.rc-wrap'), rc = $('#receipt'), box = Object.fromEntries($$('[data-item]').map(i => [i.dataset.item, i]));
   const webP = $('[data-p="web"]'), webD = $('[data-d="web"]'), webPrice = webP.innerHTML, webText = webD.textContent;
@@ -27,6 +26,7 @@ const SETUP={"en":{"biz":{"food":"Restaurant or café","shop":"Shop","salon":"Sa
     $('#rcSum').textContent = n ? money(n) : on.length ? W.only : W.none;
     $('#rcMore').textContent = n && quotes ? W.more(quotes) : '';
     rc.classList.toggle('is-bare', !n); rc.classList.toggle('is-none', !on.length);
+    const ref = window.LPREF || '';
     if (on.length) sendT.innerHTML = sendText; else sendT.textContent = W.askB;
     const lines = on.map(k => {
       const row = box[k].closest('.rc__row'), p = k === 'web' && free ? why : (k === 'ai' ? aiP.firstElementChild : row.querySelector('.rc__price')).textContent.trim();
@@ -34,16 +34,19 @@ const SETUP={"en":{"biz":{"food":"Restaurant or café","shop":"Shop","salon":"Sa
     });
     const text = [W.hi + L.biz[biz], ...(on.length ? [W.need, ...lines] : [W.ask]), ...(n ? [W.sum + money(n) + W.vat + (quotes ? ' ' + W.more(quotes) : '')] : [])].join('\n');
     // every WhatsApp button on the page carries the list once the visitor has used the receipt
-    $$(`a[href^="${WA}"]`).forEach(a => { a.href = WA + '?text=' + encodeURIComponent(a.id === 'rcSend' || touched ? text : W.plain); });
+    $$(`a[href^="${WA}"]`).forEach(a => { if (a.id === 'rcSend' || touched) a.href = WA + '?text=' + encodeURIComponent(text + ref); });
     try { sessionStorage.setItem('ito-list', text); if (touched) sessionStorage.setItem(KEY, JSON.stringify({ biz, hand })); } catch (e) {}
   }
 
+  const tick = $('#modStd li svg').outerHTML;
+  const fill = (q, list) => { $(q).innerHTML = list.map(x => `<li>${tick}<span>${x}</span></li>`).join(''); };
   function draw() {
     const start = START[biz].split(' ');
     $$('#bizPick input').forEach(r => { r.checked = r.value === biz; });
     Object.keys(box).forEach(k => { box[k].checked = k in hand ? hand[k] : start.includes(k); });
     $('[data-d="sw"]').textContent = L.sw[biz]; $('[data-d="hw"]').textContent = L.hw[biz];
-    $('#rcBiz').textContent = L.biz[biz];
+    $('#rcBiz').textContent = $('#modBiz').textContent = L.biz[biz];
+    fill('#modStd', L.std[biz]); fill('#modPlus', L.plus[biz]);
     total();
   }
   $$('#bizPick input').forEach(r => r.addEventListener('change', () => {
@@ -54,13 +57,6 @@ const SETUP={"en":{"biz":{"food":"Restaurant or café","shop":"Shop","salon":"Sa
   }));
   rc.addEventListener('change', e => { hand[e.target.dataset.item] = e.target.checked; touched = true; total(); });
   rc.addEventListener('submit', e => e.preventDefault());
-
-  // The phone bar steps aside only while the receipt's own WhatsApp button is on screen
-  addEventListener('load', () => {
-    total();
-    const act = $('.act'); if (!act) return;
-    new IntersectionObserver(es => act.classList.toggle('is-off', es[es.length - 1].isIntersecting)).observe($('#rcSend'));
-  });
 
   // Start from what the visitor chose earlier. pageshow runs after the browser has put old form values back.
   const restore = () => {
