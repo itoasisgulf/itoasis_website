@@ -1703,4 +1703,6 @@ html[lang="ar"] .hm-steps h3 { letter-spacing: 0; }
 .hm-modw { grid-column: 1 / -1; } .hm-modw .hm-vat, .hm-mods + .hm-vat { margin-top: 24px; max-width: 80ch; }
 @media (max-width: 1000px) { .hm-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .hm-mods { gap: 0 16px; } .hm-mods li { grid-template-columns: 20px minmax(0, 1fr); gap: 0 9px; padding: 12px 0; align-items: start; align-content: start; } .hm-mods .ico { width: 20px; height: 20px; } .hm-mods h3 { font-size: 15px; } .hm-modw .hm-mods p { display: none; } #apps .hm-mods p { font-size: 13.5px; margin-top: 3px; } }
+.hm-old-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+@media (max-width: 700px) { #oasis .sol__card { min-height: 0; } }
 /* end home page */

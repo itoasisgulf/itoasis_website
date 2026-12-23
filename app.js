@@ -554,7 +554,7 @@
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); });
     size();
   }
-  if (innerWidth > 900) $$('.phero').forEach(networkField); // not on phones, where the dots sat on top of the text
+  if (innerWidth > 900) $$('.hero, .phero, .ai-sec').forEach(networkField); // not on phones, where the dots sat on top of the text
 
   // Header photos move a little slower than the page for depth
   const para = $$('.hero__photo, .phero__img');
