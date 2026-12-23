@@ -47,5 +47,11 @@
  "Restaurant floor plan with tables and open bills": "مخطط صالة المطعم مع الطاولات والفواتير المفتوحة",
  "Till screen with items and a bill": "شاشة الصندوق مع الأصناف والفاتورة",
  "Stock screen with levels and reorder suggestions": "شاشة المخزون مع المستويات واقتراحات الطلب",
- "Accounts screen with profit, VAT and balances": "شاشة الحسابات مع الربح والضريبة والأرصدة"
+ "Accounts screen with profit, VAT and balances": "شاشة الحسابات مع الربح والضريبة والأرصدة",
+ "Oasis Business Suite: Till": "أوازيس لإدارة الأعمال: صندوق البيع",
+ "Oasis Business Suite: Tables": "أوازيس لإدارة الأعمال: الطاولات",
+ "Oasis Business Suite: Kitchen": "أوازيس لإدارة الأعمال: المطبخ",
+ "Oasis Business Suite: Stock": "أوازيس لإدارة الأعمال: المخزون",
+ "Oasis Business Suite: VAT": "أوازيس لإدارة الأعمال: الضريبة",
+ "Oasis Business Suite": "أوازيس لإدارة الأعمال"
 }

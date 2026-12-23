@@ -164,7 +164,7 @@
   if ($('#clock')) {
     updateTicker();
     setInterval(updateTicker, 20000);
-    countTo($('#tickDays'), daysLeft(), { duration: 2000 });
+    if ($('#tickDays')) countTo($('#tickDays'), daysLeft(), { duration: 2000 });
   }
 
   /* ---------- header ---------- */
@@ -274,13 +274,13 @@
 
   /* ---------- e-invoicing countdown + timeline ---------- */
   const daysEl = $('#days');
-  if (daysEl) daysEl.textContent = '000';
+  if (daysEl) daysEl.textContent = daysLeft();
   function runTimeline() {
     const start = new Date('2026-07-01T00:00:00+04:00'), end = new Date('2027-07-01T00:00:00+04:00');
     const p = Math.min(1, Math.max(0, (Date.now() - start) / (end - start))) * 100;
     $('#tlFill').style.width = p + '%';
     $('#tlToday').style.insetInlineStart = p + '%';
-    if (daysEl) countTo(daysEl, daysLeft(), { pad: 3, duration: 2000 });
+    if (daysEl) countTo(daysEl, daysLeft(), { duration: 2000 });
   }
 
   /* ---------- support console (illustrative) ---------- */
@@ -377,6 +377,15 @@
     });
   }
 
+  /* ---------- phone action bar: WhatsApp, call, book (not on pages that already are the form) ---------- */
+  if (!$('#contactForm') && !$('#bookForm')) {
+    const w = lang === 'ar' ? ['واتساب', 'اتصل', 'احجز', '/ar/book', 'تواصل سريع'] : ['WhatsApp', 'Call', 'Book', '/book', 'Quick contact'];
+    const act = document.createElement('nav');
+    act.className = 'act'; act.setAttribute('aria-label', w[4]);
+    act.innerHTML = `<a href="https://wa.me/971552865557" target="_blank" rel="noopener">${w[0]}</a><a href="tel:+971566029236">${w[1]}</a><a href="${w[3]}">${w[2]}</a>`;
+    document.body.append(act); document.body.classList.add('has-act');
+  }
+
   /* ---------- FAQ: one open at a time per group ---------- */
   $$('.faq').forEach(group => $$('details', group).forEach(d => d.addEventListener('toggle', () => {
     if (d.open) $$('details', group).forEach(o => o !== d && (o.open = false));
@@ -399,6 +408,7 @@
     if (q.get('topic') && [...topic.options].some(o => o.value === q.get('topic'))) topic.value = q.get('topic');
     const svc = SVC[q.get('service')];
     if (svc && !msg.value) msg.value = COPY[lang].interested + svc[lang];
+    try { if (q.get('list') && !msg.value) msg.value = sessionStorage.getItem('ito-list') || ''; } catch (e) {}
     form.addEventListener('submit', e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form));
@@ -543,7 +553,7 @@
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); });
     size();
   }
-  $$('.hero, .phero, .ai-sec').forEach(networkField);
+  if (innerWidth > 900) $$('.phero').forEach(networkField); // not on phones, where the dots sat on top of the text
 
   // Header photos move a little slower than the page for depth
   const para = $$('.hero__photo, .phero__img');
