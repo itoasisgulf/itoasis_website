@@ -3,7 +3,7 @@ const HOME={"en":{"chat":{"food":["Are you open now, and do you have vegetarian 
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const ar = document.documentElement.lang === 'ar', L = HOME[ar ? 'ar' : 'en'];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, mq = matchMedia('(max-width: 700px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Example chat: the visitor picks the kind of business
   let run = 0;
@@ -27,9 +27,4 @@ const HOME={"en":{"chat":{"food":["Are you open now, and do you have vegetarian 
   // WhatsApp opens with a first line already written
   const hi = ar ? 'مرحباً آي تي أويسس، لدي سؤال عن خدماتكم.' : 'Hi IT Oasis, I have a question about your services.';
   addEventListener('load', () => $$('a[href="https://wa.me/971552865557"]').forEach(a => { a.href += '?text=' + encodeURIComponent(hi); }));
-
-  // Service groups: open on wide screens, folded on phones
-  const fold = () => $$('.hm-svc').forEach(d => { d.open = !mq.matches; });
-  fold(); mq.addEventListener('change', fold);
-  $$('.hm-svc summary').forEach(s => s.addEventListener('click', e => { if (!mq.matches) e.preventDefault(); }));
 })();
