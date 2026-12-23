@@ -75,3 +75,13 @@
     nums.forEach(n => io.observe(n));
   }
 })();
+
+/* folded sections: a link to one opens it; opening is tracked */
+(function () {
+  const open = () => {
+    const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), d = el && el.closest('details');
+    if (d && !d.open) { d.open = true; d.scrollIntoView(); }
+  };
+  open(); addEventListener('hashchange', open);
+  document.querySelectorAll('.obs-fold__item').forEach(d => d.addEventListener('toggle', () => { if (d.open && window.itoTrack) window.itoTrack('detail_open', { section: d.id }); }));
+})();

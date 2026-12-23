@@ -1893,3 +1893,12 @@ html[lang="ar"] .till__k { letter-spacing: 0; font-size: 13.5px; }
   .till__items button { min-height: 48px; padding: 8px 14px; }
 }
 @media (max-width: 330px) { .till__out { grid-template-columns: 1fr; } }
+
+/* Stage 2 round 4: Oasis Business Suite page, long sections fold away */
+.obs-fold__item > summary { padding: 26px 0; }
+.obs-fold .obs-fold__item .obs-fold__h { margin: 0; max-width: none; flex: 1; font-family: var(--font-display); font-weight: inherit; letter-spacing: -.01em; font-size: clamp(19px, 2.1vw, 26px); line-height: 1.25; }
+.obs-fold__body { padding: 6px 0 44px; }
+.obs-fold__body .sec__head { margin-bottom: 26px; }
+.obs-fold__body .sec__sub { margin-top: 0; }
+.obs-fold__item[open] > summary { color: var(--red); }
+@media (max-width: 560px) { .obs-fold__item > summary { padding: 20px 0; } .obs-fold__body { padding-bottom: 30px; } }
