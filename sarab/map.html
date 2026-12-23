@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map | Sarab Estates (demo)</title>
+<meta name="theme-color" content="#0b0b0e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+</head>
+<body data-page="map">
+<div class="mapPage">
+  <aside class="mside" id="mside">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1 data-i="mp_t"></h1><button class="btn sm mlistBtn" id="mlistBtn" data-i="mp_list"></button></div>
+    <div class="seg" id="mStatus"><button data-v="" class="on" data-i="all"></button><button data-v="ready" data-i="ready"></button><button data-v="offplan" data-i="offplan"></button></div>
+    <div id="mlist" style="display:flex;flex-direction:column;gap:10px"></div>
+  </aside>
+  <div id="mmap">
+    <div class="mtop"><label class="glass"><span data-i="mp_drive"></span><select id="mDrive"></select></label></div>
+    <div class="mhint glass" data-i="mp_hint"></div>
+  </div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/strings2.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/oasis_config.js"></script>
+<script src="assets/js/oasis.js"></script>
+<script src="assets/js/buyer.js"></script>
+<script src="assets/js/mapkit.js"></script>
+<script src="assets/js/map.js"></script>
+</body></html>

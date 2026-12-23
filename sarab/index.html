@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<script>if(/\/sarab$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarab Estates | Dubai homes in 3D (demo)</title>
+<meta name="description" content="Demo property website: Dubai homes with a 3D journey from satellite to the room.">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/u1.jpg">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js"}}</script>
+</head>
+<body data-page="home">
+
+<section class="portal" id="portal">
+  <div class="stick">
+    <div class="bgimg" id="heroBg"></div>
+    <svg id="portalSvg" aria-hidden="true">
+      <defs><mask id="m"><rect width="100%" height="100%" fill="#fff"/><g id="mg"><text id="word" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial Black,sans-serif" font-weight="800" letter-spacing="0.04em">SARAB</text></g></mask></defs>
+      <rect id="dark" width="100%" height="100%" fill="#0b0b0e" mask="url(#m)"/>
+    </svg>
+    <div class="heroCopy" id="heroCopy">
+      <span class="chip" style="margin-bottom:16px" data-i="j_e"></span>
+      <h1 data-i="hero_t"></h1>
+      <p data-i="hero_p"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn gold" href="listings.html" data-i="hero_b1"></a>
+        <a class="btn" href="property.html?id=SR-1042#journey" data-i="hero_b2"></a>
+      </div>
+    </div>
+    <div class="hint" id="hint" data-i="scroll"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="search glass rv" id="search" action="listings.html">
+    <label><span data-i="s_area"></span><select name="area" id="sArea"></select></label>
+    <label><span data-i="s_type"></span><select name="type" id="sType"></select></label>
+    <label><span data-i="s_beds"></span><select name="beds" id="sBeds"></select></label>
+    <label><span data-i="s_budget"></span><select name="max" id="sMax"></select></label>
+    <button class="btn gold" type="submit" data-i="s_go"></button>
+  </form>
+</div>
+
+<section class="build" id="build">
+  <div class="stick">
+    <div class="sky" id="sky"></div>
+    <canvas id="towerCv"></canvas>
+    <div class="stageCard glass" id="stageCard">
+      <div class="eyebrow" data-i="b_eyebrow"></div>
+      <h3 id="stT"></h3><p class="muted" id="stP"></p>
+      <div class="stats">
+        <div><b id="stF">0</b><span data-i="floors"></span></div>
+        <div><b id="stH">0 m</b><span data-i="height"></span></div>
+      </div>
+    </div>
+    <div class="rail" id="rail"><i></i><i></i><i></i><i></i></div>
+    <span class="chip scrollpct" id="pct">SCROLL ↓ 0%</span>
+    <div class="tod glass" id="tod">
+      <button data-t="morning" data-i="morning"></button><button data-t="golden" class="on" data-i="golden"></button><button data-t="night" data-i="night"></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <div class="resbar"><div><div class="eyebrow rv" data-i="feat_e"></div><h2 class="rv d1" data-i="feat_t"></h2></div><a class="btn rv" href="listings.html" data-i="all_list"></a></div>
+  <div class="grid" id="featured"></div>
+</div></section>
+
+<section class="sec" style="padding-top:30px"><div class="wrap">
+  <div class="eyebrow rv" data-i="tl_e"></div><h2 class="rv" data-i="tl_t"></h2><p class="muted rv" style="max-width:640px" data-i="tl_p"></p>
+  <div class="tools6">
+    <a class="tcard rv" href="match.html"><div class="ic">✦</div><h3 data-i="tl1"></h3><p data-i="tl1p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv d1" href="map.html?drive=difc"><div class="ic">🗺</div><h3 data-i="tl2"></h3><p data-i="tl2p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv d2" href="property.html?id=SR-1042#ptools"><div class="ic">≋</div><h3 data-i="tl3"></h3><p data-i="tl3p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv" href="property.html?id=SR-1057#ptools"><div class="ic">★</div><h3 data-i="tl4"></h3><p data-i="tl4p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv d1" href="#" id="curCard"><div class="ic">¤</div><h3 data-i="tl5"></h3><p data-i="tl5p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv d2" href="property.html?id=SR-1071#ptools"><div class="ic">◷</div><h3 data-i="tl6"></h3><p data-i="tl6p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow rv" data-i="xr_e"></div><h2 class="rv d1" data-i="xr_t"></h2>
+  <div class="xray rv d2" id="xray">
+    <img src="assets/img/u4.jpg" alt="">
+    <div class="bp" id="bp"><img src="assets/img/u4.jpg" alt=""></div>
+    <div class="lens" id="lens"></div>
+    <div class="cap glass"><b class="gold">Aurelia Tower · 2304</b><p class="muted" style="margin:4px 0 0" data-i="xr_p"></p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow rv" data-i="ar_e"></div><h2 class="rv d1" data-i="ar_t"></h2>
+  <div class="hscroll" id="areas"></div>
+</div></section>
+
+<section class="sec" style="padding-top:10px"><div class="wrap">
+  <div class="stats4">
+    <div class="glass rv"><b data-count="12">0</b><span class="muted" data-i="stat1"></span></div>
+    <div class="glass rv d1"><b data-count="6">0</b><span class="muted" data-i="stat2"></span></div>
+    <div class="glass rv d2"><b data-count="2">0</b><span class="muted" data-i="stat3"></span></div>
+    <div class="glass rv d3"><b data-count="5">0</b><span class="muted" data-i="stat4"></span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap" style="text-align:center">
+  <h2 class="rv" data-i="cta_t"></h2><p class="muted rv d1" data-i="cta_p" style="max-width:560px;margin:0 auto 24px"></p>
+  <a class="btn wa rv d2" id="ctaWa" target="_blank" rel="noopener" data-i="wa"></a>
+</div></section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/strings2.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/oasis_config.js"></script>
+<script src="assets/js/oasis.js"></script>
+<script src="assets/js/home.js"></script>
+<script>document.getElementById('curCard').onclick = e => { e.preventDefault(); const s = document.getElementById('curSel'); if (innerWidth <= 1100) document.getElementById('nav').classList.add('open'); try { s.showPicker(); } catch(_) { s.focus(); } };</script>
+<script type="module" src="assets/js/tower.js"></script>
+</body></html>

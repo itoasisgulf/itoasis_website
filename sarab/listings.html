@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Properties | Sarab Estates (demo)</title>
+<meta name="theme-color" content="#0b0b0e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="list">
+<header class="phead"><div class="wrap"><div class="eyebrow" data-i="nav_list"></div><h1 data-i="l_t"></h1><p class="muted" data-i="l_p"></p></div></header>
+<main class="wrap">
+  <div class="filters glass" id="filters">
+    <label class="field"><span data-i="s_area"></span><select id="fArea"></select></label>
+    <label class="field"><span data-i="s_type"></span><select id="fType"></select></label>
+    <label class="field"><span data-i="s_beds"></span><select id="fBeds"></select></label>
+    <label class="field"><span data-i="min"></span><select id="fMin"></select></label>
+    <label class="field"><span data-i="max"></span><select id="fMax"></select></label>
+    <div class="field wide"><span data-i="status"></span><div class="seg" id="fStatus"><button data-v="" class="on" data-i="all"></button><button data-v="ready" data-i="ready"></button><button data-v="offplan" data-i="offplan"></button></div></div>
+  </div>
+  <div class="resbar"><b id="count"></b><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn" href="map.html">🗺 <span data-i="nav_map"></span></a><button class="btn" id="reset" data-i="reset"></button><label class="field" style="flex-direction:row;align-items:center;gap:8px"><span data-i="sort"></span><select id="fSort" style="width:auto"></select></label></div></div>
+  <div class="grid" id="list"></div>
+  <div class="empty" id="empty" hidden><h3 data-i="none"></h3><button class="btn gold" id="reset2" data-i="reset"></button></div>
+</main><div style="height:60px"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/strings2.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/oasis_config.js"></script>
+<script src="assets/js/oasis.js"></script>
+<script src="assets/js/listings.js"></script>
+</body></html>

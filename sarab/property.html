@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property | Sarab Estates (demo)</title>
+<meta name="theme-color" content="#0b0b0e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js","three/addons/OrbitControls.js":"https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js"}}</script>
+</head>
+<body data-page="prop">
+<main class="wrap" style="padding-top:96px" id="pmain"></main>
+<section class="wrap ptools" id="ptools"></section>
+
+<section class="wrap" id="journeySec" style="padding-top:60px">
+  <div class="eyebrow" data-i="j_e"></div><h2 data-i="j_t"></h2>
+  <div class="journey" id="journey">
+    <div class="layer" id="lmap"><div id="jmap"></div></div>
+    <div class="layer off" id="l3d"><canvas id="j3d"></canvas><div id="tags"></div></div>
+    <div class="steps glass" id="steps"></div>
+    <div class="rooms glass" id="rooms" style="display:none"></div>
+    <div class="drag glass" id="dragHint" style="opacity:0" data-i="drag"></div>
+    <div class="info glass" id="jinfo"><h3 id="jT"></h3><p id="jP"></p></div>
+    <div class="ctrls"><button class="btn" id="jPrev" data-i="prev"></button><button class="btn" id="jPlay" data-i="pause"></button><button class="btn gold" id="jNext" data-i="next"></button></div>
+    <div class="fade" id="jfade"></div>
+    <div class="start" id="jstart"><div><div class="chip" style="margin-bottom:14px">◆ <span data-i="j_e"></span></div><h3 style="font-size:2rem" id="jStartT"></h3><p class="muted" data-i="j_sub"></p><button class="btn gold" id="jGo" data-i="j_start"></button></div></div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap"><h2 data-i="similar"></h2><div class="grid" id="similar"></div></div></section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/strings2.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/oasis_config.js"></script>
+<script src="assets/js/oasis.js"></script>
+<script src="assets/js/buyer.js"></script>
+<script src="assets/js/property.js"></script>
+<script type="module" src="assets/js/journey.js"></script>
+</body></html>
