@@ -56,11 +56,12 @@ const HOME={"en":{"biz":{"food":"Restaurant or café","shop":"Shop","salon":"Sal
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { chat(); io.disconnect(); } }, { threshold: .4 });
   io.observe($('.hm-chat'));
 
-  // The phone bar waits until the receipt, which has its own WhatsApp button, is off screen
+  // The phone bar waits until the receipt, which has its own WhatsApp button, is off screen.
+  // It watches the outer box: the receipt itself is clipped while its print animation plays.
   addEventListener('load', () => {
     const act = $('.act'); if (!act) return;
     act.classList.add('is-off');
-    new IntersectionObserver(([e]) => act.classList.toggle('is-off', e.isIntersecting || e.boundingClientRect.top > 0)).observe(rc);
+    new IntersectionObserver(([e]) => act.classList.toggle('is-off', e.isIntersecting || e.boundingClientRect.top > 0)).observe(rc.closest('.rc-wrap'));
   });
 
   // Product tabs, with arrow keys
