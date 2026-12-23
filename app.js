@@ -1,6 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  window.itoReady = true;
   const root = document.documentElement;
   const SVC = window.SERVICES || {};
   // Only large, continuous movement respects the OS "reduce motion" setting.
