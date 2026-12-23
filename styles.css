@@ -1384,13 +1384,16 @@ h2.index__cat { margin: 1em 0; }
 .seo-chip:hover { border-color: var(--red); color: var(--red); }
 [dir="rtl"] .seo-chip .ico { transform: scaleX(-1); }
 
+
+
 /* website prices */
-.obs-plans--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.obs-plans--4 .obs-plan__who { min-height: 3.3em; }
+.obs-plans--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.obs-plans--5 > * { grid-column: span 2; } .obs-plans--5 > :nth-child(n+4) { grid-column: span 3; }
+.obs-plan--ask .obs-plan__price b { font-size: 24px; line-height: 1.25; }
+html[lang="ar"] .obs-plan__price b { font-family: var(--font-ar); letter-spacing: 0; }
 .wp-note { margin: 0 0 22px; }
 #prices { scroll-margin-top: 80px; }
-@media (max-width: 1100px) { .obs-plans--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .obs-plans--4 { grid-template-columns: 1fr; } .obs-plans--4 .obs-plan__who { min-height: 0; } }
+@media (max-width: 1000px) { .obs-plans--5 { grid-template-columns: minmax(0, 1fr); } .obs-plans--5 > *, .obs-plans--5 > :nth-child(n+4) { grid-column: auto; } }
 /* end website prices */
 
 /* home page, Dec 2026 */
@@ -1598,4 +1601,5 @@ html:not(.js) .hm-open { display: none; }
   .hm-price a { padding: 13px 0; } .hm-chat ol { min-height: 0; }
 }
 @media (max-width: 700px) { html[dir="rtl"] #pp-home .hm-shot img { margin-left: -400px; } .hm-prod__foot .hm-btns { width: 100%; } }
+.hm-ai__price { margin-bottom: 18px; } .hm-ai__full { margin-bottom: 28px; max-width: 52ch; padding-top: 16px; border-top: 1px solid var(--line-2); color: var(--text); font-size: 16px; }
 /* end home page */
