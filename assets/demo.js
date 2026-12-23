@@ -29,3 +29,45 @@
     io.observe(d.querySelector('.wad__phone'));
   }
 })();
+
+// Till demo: tap an item, and the receipt, stock, books and owner's report all move.
+// The page already shows one finished sale; this only makes it live.
+(() => {
+  const t = document.querySelector('[data-till]'); if (!t) return;
+  const ar = document.documentElement.lang === 'ar';
+  const $ = s => t.querySelector(s), $$ = s => [...t.querySelectorAll(s)];
+  const set = (k, v) => { $('[data-t="' + k + '"]').textContent = v; };
+  const money = n => ar ? n.toFixed(2) + ' درهم' : 'AED ' + n.toFixed(2);
+  const track = (n, p) => { if (window.itoTrack) window.itoTrack(n, p); };
+  const out = $('.till__out'), rows = $$('[data-t="stock"] li');
+  let st, sent = 0;
+  $$('[data-p]').forEach(b => { b.lastElementChild.textContent = money(+b.dataset.p); });
+  function sell(btn, live) {
+    const i = st.btns.indexOf(btn); if (i < 0 || st.left[i] < 1) return;
+    const p = +btn.dataset.p, name = x => x.firstElementChild.textContent;
+    st.left[i]--; st.sold[i]++; st.n++; st.sum += p;
+    set('line', name(btn)); set('amt', money(p)); set('no', 1040 + st.n); set('vat', money(p * 5 / 105));
+    rows.forEach((r, j) => { r.firstElementChild.textContent = name(st.btns[j]); r.lastElementChild.textContent = st.left[j]; r.classList.toggle('is-low', st.left[j] <= 5); });
+    $('[data-t="low"]').hidden = !st.left.some(x => x <= 5);
+    set('sales', money(st.sum)); set('vatsum', money(st.sum * 5 / 105)); set('n', st.n);
+    set('best', name(st.btns[st.sold.indexOf(Math.max(...st.sold))]));
+    btn.disabled = st.left[i] < 1;
+    if (!live) return;
+    out.classList.remove('is-hit'); void out.offsetWidth; out.classList.add('is-hit');
+    if (sent++ < 5) track('till_sale', { business: st.b });
+  }
+  function biz(b) {
+    $$('[data-tb]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tb === b));
+    $$('[data-tfor]').forEach(x => { x.hidden = x.dataset.tfor !== b; });
+    const btns = $$('[data-tfor="' + b + '"] button'); btns.forEach(x => { x.disabled = false; });
+    st = { b, btns, left: btns.map(x => +x.dataset.s), sold: btns.map(() => 0), n: 0, sum: 0 };
+    sell(btns[0], false);
+  }
+  $$('[data-tb]').forEach(x => x.addEventListener('click', () => { biz(x.dataset.tb); track('till_business', { business: x.dataset.tb }); }));
+  $$('[data-p]').forEach(x => x.addEventListener('click', () => sell(x, true)));
+  biz('rest');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); track('till_view', {}); } }, { threshold: .4 });
+    io.observe(t);
+  }
+})();

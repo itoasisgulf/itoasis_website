@@ -10,7 +10,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=0bbae625">
+<link rel="stylesheet" href="/styles.css?v=e7af738a">
 <!-- seo -->
 <link rel="canonical" href="https://itoasisgulf.com/">
 <link rel="alternate" hreflang="en" href="https://itoasisgulf.com/">
@@ -182,7 +182,22 @@
 
 <section class="sec sec--alt" id="oasis"><div class="wrap">
   <header class="sec__head"><p class="label"><span data-i18n="hm.o.l">Our own software</span></p><h2 class="split " data-i18n="hm.o.h">Oasis Business Suite runs your whole company in one app</h2><p class="sec__sub reveal" data-i18n="hm.o.s">Built for the UAE, in English and Arabic. From AED 1,999 a year plus VAT, with a 14-day free trial. The apps you get depend on your plan.</p></header>
-  <figure class="hm2-shot reveal"><picture><source media="(max-width: 700px)" srcset="/assets/suite/m-home.webp" width="554" height="1200"><img src="/assets/suite/home.webp" width="1600" height="1000" loading="lazy" alt="Oasis Business Suite home screen with today's sales"></picture><figcaption data-i18n="hm2.shot">A real screen from the Oasis demo, with sample data.</figcaption></figure>
+  <div class="till" id="till" data-till>
+    <div class="till__pos">
+      <h3 class="till__h"><span data-i18n="tl.h">One order, whole business</span><em><span data-i18n="tl.demo">Demo</span></em></h3>
+      <p class="wad__step"><i>1</i><span data-i18n="tl.s1">Pick a business</span></p>
+      <div class="till__biz"><button type="button" data-tb="rest" aria-pressed="true"><span data-i18n="tl.b.rest">Restaurant</span></button><button type="button" data-tb="cafe" aria-pressed="false"><span data-i18n="tl.b.cafe">Café</span></button><button type="button" data-tb="shop" aria-pressed="false"><span data-i18n="tl.b.shop">Shop</span></button></div>
+      <p class="wad__step"><i>2</i><span data-i18n="tl.s2">Tap an item to sell it</span></p>
+      <div class="till__items" data-tfor="rest"><button type="button" data-p="28" data-s="24"><span data-i18n="tl.rest.0">Chicken biryani</span><b>AED 28.00</b></button><button type="button" data-p="65" data-s="12"><span data-i18n="tl.rest.1">Mixed grill</span><b>AED 65.00</b></button><button type="button" data-p="12" data-s="6"><span data-i18n="tl.rest.2">Fresh lime juice</span><b>AED 12.00</b></button></div><div class="till__items" data-tfor="cafe" hidden><button type="button" data-p="18" data-s="30"><span data-i18n="tl.cafe.0">Flat white</span><b>AED 18.00</b></button><button type="button" data-p="14" data-s="10"><span data-i18n="tl.cafe.1">Butter croissant</span><b>AED 14.00</b></button><button type="button" data-p="22" data-s="6"><span data-i18n="tl.cafe.2">Cheesecake slice</span><b>AED 22.00</b></button></div><div class="till__items" data-tfor="shop" hidden><button type="button" data-p="42" data-s="15"><span data-i18n="tl.shop.0">Basmati rice 5 kg</span><b>AED 42.00</b></button><button type="button" data-p="19" data-s="20"><span data-i18n="tl.shop.1">Cooking oil 1.5 L</span><b>AED 19.00</b></button><button type="button" data-p="16" data-s="6"><span data-i18n="tl.shop.2">Tea, 100 bags</span><b>AED 16.00</b></button></div>
+    </div>
+    <ol class="till__out" aria-live="polite">
+      <li><p class="till__k"><i>1</i><span data-i18n="tl.k1">Receipt</span></p><p class="till__v"><span data-t="line">Chicken biryani</span><b data-t="amt">AED 28.00</b></p><p class="till__m"><span data-i18n="tl.no">Order</span> #<span data-t="no">1041</span> · <span data-i18n="tl.vat">includes 5% VAT</span> <span data-t="vat">AED 1.33</span></p></li>
+      <li><p class="till__k"><i>2</i><span data-i18n="tl.k2">Stock left</span></p><ul class="till__stock" data-t="stock"><li><span>Chicken biryani</span><b>23</b></li><li><span>Mixed grill</span><b>12</b></li><li><span>Fresh lime juice</span><b>6</b></li></ul><p class="till__m till__low" data-t="low" hidden><span data-i18n="tl.low">Running low. Oasis suggests a reorder.</span></p></li>
+      <li><p class="till__k"><i>3</i><span data-i18n="tl.k3">Books</span></p><p class="till__v"><span data-i18n="tl.sales">Sales today</span><b data-t="sales">AED 28.00</b></p><p class="till__v"><span data-i18n="tl.vatsum">VAT collected</span><b data-t="vatsum">AED 1.33</b></p></li>
+      <li><p class="till__k"><i>4</i><span data-i18n="tl.k4">Owner's phone</span></p><p class="till__v"><span data-i18n="tl.n">Orders today</span><b data-t="n">1</b></p><p class="till__v"><span data-i18n="tl.best">Best seller</span><b data-t="best">Chicken biryani</b></p></li>
+    </ol>
+    <p class="till__note"><span data-i18n="tl.note">A demo with sample items and numbers. In Oasis every real sale does this by itself: receipt, stock, books and your report, with nothing typed twice.</span></p>
+  </div>
   <div class="sol"><a href="/restaurant-pos-software" class="sol__card reveal" data-d="0"><span class="sol__ico"><svg class="ico" aria-hidden="true"><use href="#i-dine"/></svg></span><h3><span data-i18n="hm.o.i0">Restaurants and cafés</span></h3><p><span data-i18n="hm.o.i0.d">Till, tables, kitchen screens and stock.</span></p><span class="sol__more"><span data-i18n="cta.more">Learn more</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a href="/retail-pos-software" class="sol__card reveal" data-d="1"><span class="sol__ico"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg></span><h3><span data-i18n="hm.o.i1">Shops and supermarkets</span></h3><p><span data-i18n="hm.o.i1.d">Till, barcodes and stock.</span></p><span class="sol__more"><span data-i18n="cta.more">Learn more</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a href="/salon-software" class="sol__card reveal" data-d="2"><span class="sol__ico"><svg class="ico" aria-hidden="true"><use href="#i-badge"/></svg></span><h3><span data-i18n="hm.o.i2">Salons and spas</span></h3><p><span data-i18n="hm.o.i2.d">Booking calendar, till and commission.</span></p><span class="sol__more"><span data-i18n="cta.more">Learn more</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a href="/trading-erp-software" class="sol__card reveal" data-d="3"><span class="sol__ico"><svg class="ico" aria-hidden="true"><use href="#i-erp"/></svg></span><h3><span data-i18n="hm.o.i3">Trading companies</span></h3><p><span data-i18n="hm.o.i3.d">Quotations, invoices, stock and accounts.</span></p><span class="sol__more"><span data-i18n="cta.more">Learn more</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
   <div class="hm-old-btns reveal"><a href="/lp/oasis" class="btn btn--red magnetic"><span data-i18n="hm.o.b1">Build your set-up</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/oasis-business-suite" class="btn btn--line"><span data-i18n="hm.o.b2">See Oasis</span></a></div>
 </div></section>
@@ -243,6 +258,6 @@
 </div>
 </footer>
 <script src="/app.js?v=2139f714"></script>
-<script src="/assets/demo.js?v=62fd84ac" defer></script>
+<script src="/assets/demo.js?v=5a1c1ebe" defer></script>
 </body>
 </html>

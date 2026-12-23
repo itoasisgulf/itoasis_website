@@ -10,7 +10,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-arabic-arabic-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-arabic-arabic-700.woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=0bbae625">
+<link rel="stylesheet" href="/styles.css?v=e7af738a">
 <!-- seo -->
 <link rel="canonical" href="https://itoasisgulf.com/ar/">
 <link rel="alternate" hreflang="en" href="https://itoasisgulf.com/">
@@ -182,7 +182,22 @@
 
 <section class="sec sec--alt" id="oasis"><div class="wrap">
   <header class="sec__head"><p class="label"><span data-i18n="hm.o.l">برنامجنا الخاص</span></p><h2 class="split " data-i18n="hm.o.h">أوازيس يدير شركتك كلها في تطبيق واحد</h2><p class="sec__sub reveal" data-i18n="hm.o.s">مصمم للإمارات، بالعربية والإنجليزية. من 1,999 درهماً سنوياً غير شاملة الضريبة، مع تجربة مجانية 14 يوماً. وتعتمد التطبيقات على باقتك.</p></header>
-  <figure class="hm2-shot reveal"><picture><source media="(max-width: 700px)" srcset="/assets/suite/m-home.webp" width="554" height="1200"><img src="/assets/suite/home.webp" width="1600" height="1000" loading="lazy" alt="Oasis Business Suite home screen with today&#x27;s sales"></picture><figcaption data-i18n="hm2.shot">شاشة حقيقية من عرض أويسس التجريبي، ببيانات تجريبية.</figcaption></figure>
+  <div class="till" id="till" data-till>
+    <div class="till__pos">
+      <h3 class="till__h"><span data-i18n="tl.h">طلب واحد يحرّك العمل كله</span><em><span data-i18n="tl.demo">تجربة</span></em></h3>
+      <p class="wad__step"><i>1</i><span data-i18n="tl.s1">اختر نوع العمل</span></p>
+      <div class="till__biz"><button type="button" data-tb="rest" aria-pressed="true"><span data-i18n="tl.b.rest">مطعم</span></button><button type="button" data-tb="cafe" aria-pressed="false"><span data-i18n="tl.b.cafe">مقهى</span></button><button type="button" data-tb="shop" aria-pressed="false"><span data-i18n="tl.b.shop">متجر</span></button></div>
+      <p class="wad__step"><i>2</i><span data-i18n="tl.s2">اضغط على صنف لبيعه</span></p>
+      <div class="till__items" data-tfor="rest"><button type="button" data-p="28" data-s="24"><span data-i18n="tl.rest.0">برياني دجاج</span><b>AED 28.00</b></button><button type="button" data-p="65" data-s="12"><span data-i18n="tl.rest.1">مشاوي مشكلة</span><b>AED 65.00</b></button><button type="button" data-p="12" data-s="6"><span data-i18n="tl.rest.2">عصير ليمون طازج</span><b>AED 12.00</b></button></div><div class="till__items" data-tfor="cafe" hidden><button type="button" data-p="18" data-s="30"><span data-i18n="tl.cafe.0">فلات وايت</span><b>AED 18.00</b></button><button type="button" data-p="14" data-s="10"><span data-i18n="tl.cafe.1">كرواسون بالزبدة</span><b>AED 14.00</b></button><button type="button" data-p="22" data-s="6"><span data-i18n="tl.cafe.2">قطعة تشيز كيك</span><b>AED 22.00</b></button></div><div class="till__items" data-tfor="shop" hidden><button type="button" data-p="42" data-s="15"><span data-i18n="tl.shop.0">أرز بسمتي 5 كجم</span><b>AED 42.00</b></button><button type="button" data-p="19" data-s="20"><span data-i18n="tl.shop.1">زيت طبخ 1.5 لتر</span><b>AED 19.00</b></button><button type="button" data-p="16" data-s="6"><span data-i18n="tl.shop.2">شاي 100 كيس</span><b>AED 16.00</b></button></div>
+    </div>
+    <ol class="till__out" aria-live="polite">
+      <li><p class="till__k"><i>1</i><span data-i18n="tl.k1">الإيصال</span></p><p class="till__v"><span data-t="line">Chicken biryani</span><b data-t="amt">AED 28.00</b></p><p class="till__m"><span data-i18n="tl.no">طلب</span> #<span data-t="no">1041</span> · <span data-i18n="tl.vat">يشمل ضريبة 5%</span> <span data-t="vat">AED 1.33</span></p></li>
+      <li><p class="till__k"><i>2</i><span data-i18n="tl.k2">المخزون المتبقي</span></p><ul class="till__stock" data-t="stock"><li><span>Chicken biryani</span><b>23</b></li><li><span>Mixed grill</span><b>12</b></li><li><span>Fresh lime juice</span><b>6</b></li></ul><p class="till__m till__low" data-t="low" hidden><span data-i18n="tl.low">المخزون ينخفض. يقترح Oasis إعادة الطلب.</span></p></li>
+      <li><p class="till__k"><i>3</i><span data-i18n="tl.k3">الحسابات</span></p><p class="till__v"><span data-i18n="tl.sales">مبيعات اليوم</span><b data-t="sales">AED 28.00</b></p><p class="till__v"><span data-i18n="tl.vatsum">الضريبة المحصلة</span><b data-t="vatsum">AED 1.33</b></p></li>
+      <li><p class="till__k"><i>4</i><span data-i18n="tl.k4">هاتف المالك</span></p><p class="till__v"><span data-i18n="tl.n">طلبات اليوم</span><b data-t="n">1</b></p><p class="till__v"><span data-i18n="tl.best">الأكثر مبيعاً</span><b data-t="best">Chicken biryani</b></p></li>
+    </ol>
+    <p class="till__note"><span data-i18n="tl.note">تجربة بأصناف وأرقام للتوضيح. في Oasis كل عملية بيع حقيقية تفعل هذا تلقائياً: الإيصال والمخزون والحسابات وتقريرك، دون إدخال أي شيء مرتين.</span></p>
+  </div>
   <div class="sol"><a href="/ar/restaurant-pos-software" class="sol__card reveal" data-d="0"><span class="sol__ico"><svg class="ico" aria-hidden="true"><use href="#i-dine"/></svg></span><h3><span data-i18n="hm.o.i0">المطاعم والمقاهي</span></h3><p><span data-i18n="hm.o.i0.d">صندوق البيع والطاولات وشاشات المطبخ والمخزون.</span></p><span class="sol__more"><span data-i18n="cta.more">اعرف المزيد</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a href="/ar/retail-pos-software" class="sol__card reveal" data-d="1"><span class="sol__ico"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg></span><h3><span data-i18n="hm.o.i1">المتاجر والسوبرماركت</span></h3><p><span data-i18n="hm.o.i1.d">صندوق البيع والباركود والمخزون.</span></p><span class="sol__more"><span data-i18n="cta.more">اعرف المزيد</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a href="/ar/salon-software" class="sol__card reveal" data-d="2"><span class="sol__ico"><svg class="ico" aria-hidden="true"><use href="#i-badge"/></svg></span><h3><span data-i18n="hm.o.i2">الصالونات والسبا</span></h3><p><span data-i18n="hm.o.i2.d">تقويم الحجوزات وصندوق البيع والعمولات.</span></p><span class="sol__more"><span data-i18n="cta.more">اعرف المزيد</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a href="/ar/trading-erp-software" class="sol__card reveal" data-d="3"><span class="sol__ico"><svg class="ico" aria-hidden="true"><use href="#i-erp"/></svg></span><h3><span data-i18n="hm.o.i3">شركات التجارة</span></h3><p><span data-i18n="hm.o.i3.d">عروض الأسعار والفواتير والمخزون والحسابات.</span></p><span class="sol__more"><span data-i18n="cta.more">اعرف المزيد</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
   <div class="hm-old-btns reveal"><a href="/ar/lp/oasis" class="btn btn--red magnetic"><span data-i18n="hm.o.b1">ابدأ التجهيز</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/ar/oasis-business-suite" class="btn btn--line"><span data-i18n="hm.o.b2">تعرّف على أوازيس</span></a></div>
 </div></section>
@@ -243,6 +258,6 @@
 </div>
 </footer>
 <script src="/app.js?v=2139f714"></script>
-<script src="/assets/demo.js?v=62fd84ac" defer></script>
+<script src="/assets/demo.js?v=5a1c1ebe" defer></script>
 </body>
 </html>
