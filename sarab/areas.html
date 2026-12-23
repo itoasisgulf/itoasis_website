@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
+<script>(p=>{if(/\/sarab$/.test(p))location.replace(p+'/'+location.search+location.hash);else if(/\.html$/.test(p))history.replaceState(null,'',p.replace(/(index)?\.html$/,'')+location.search+location.hash)})(location.pathname)</script>
 <meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Areas | Sarab Estates (demo)</title>
 <meta name="theme-color" content="#0b0b0e">
@@ -21,7 +22,7 @@ document.getElementById('areaList').innerHTML = AREAS.map((a,i) => { const n = L
   return `<article class="glass rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));overflow:hidden">
   <img loading="lazy" src="assets/img/${a.img}" alt="" style="width:100%;height:100%;min-height:240px;object-fit:cover;${i%2?'order:2':''}">
   <div style="padding:28px"><span class="chip">${t('gy')} ${a.yield}</span><h2 style="margin-top:14px">${tx(a.en,a.ar)}</h2><p class="muted">${tx(a.den,a.dar)}</p>
-  <p>${t('from')} <b class="gold">${fmtShort(a.from)}</b> · ${n} ${t('results')}</p><a class="btn gold" href="listings.html?area=${a.id}">${t('see_homes')}</a></div></article>`; }).join('');
+  <p>${t('from')} <b class="gold">${fmtShort(a.from)}</b> · ${n} ${t('results')}</p><a class="btn gold" href="listings?area=${a.id}">${t('see_homes')}</a></div></article>`; }).join('');
 observeReveal();
 </script>
 </body></html>

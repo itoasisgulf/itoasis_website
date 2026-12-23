@@ -33,7 +33,7 @@ function render(){
   const u = new URLSearchParams();
   for (const [k, id] of Object.entries(sel)) if ($(id).value && !(k === 'sort' && $(id).value === 'new')) u.set(k, $(id).value);
   if (status) u.set('status', status);
-  history.replaceState(null, '', 'listings.html' + (u.toString() ? '?' + u : ''));
+  history.replaceState(null, '', 'listings' + (u.toString() ? '?' + u : ''));
 }
 render();
 })();

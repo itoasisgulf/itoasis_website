@@ -95,7 +95,7 @@ window.esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>
 
 window.cardHTML = p => {
   const a = areaById(p.area);
-  return `<a class="card rv tilt" href="property.html?id=${p.id}">
+  return `<a class="card rv tilt" href="property?id=${p.id}">
     <div class="ph"><img loading="lazy" src="assets/img/${p.imgs[0]}" alt="${esc(tx(p.en,p.ar))}">
       <button class="fav" type="button" data-fav="${p.id}" aria-label="${t('save')}">♥</button>
       <div class="tags"><span class="chip ${p.status==='offplan'?'':'green'}">${t(p.status)}</span></div>
@@ -115,25 +115,25 @@ const waSvg = '<svg viewBox="0 0 24 24" fill="#062b14"><path d="M12 2a10 10 0 0 
 document.body.insertAdjacentHTML('afterbegin', `
 <div class="progress" id="prog"></div>
 <header class="hdr" id="hdr"><div class="in">
-  <a class="logo" href="index.html" aria-label="Sarab Estates"><i>S</i><span>${L?'سراب':'SARAB'}</span></a>
+  <a class="logo" href="./" aria-label="Sarab Estates"><i>S</i><span>${L?'سراب':'SARAB'}</span></a>
   <nav class="nav" id="nav">
-    <a href="index.html" class="${page==='home'?'on':''}" data-i="nav_home"></a>
-    <a href="listings.html" class="${page==='list'||page==='prop'?'on':''}" data-i="nav_list"></a>
-    <a href="map.html" class="${page==='map'?'on':''}" data-i="nav_map"></a>
-    <a href="match.html" class="${page==='match'?'on':''}"><span class="spark">✦</span> <span data-i="nav_match"></span></a>
-    <a href="areas.html" class="${page==='areas'?'on':''}" data-i="nav_areas"></a>
-    <a href="contact.html" class="${page==='contact'?'on':''}" data-i="nav_contact"></a>
+    <a href="./" class="${page==='home'?'on':''}" data-i="nav_home"></a>
+    <a href="listings" class="${page==='list'||page==='prop'?'on':''}" data-i="nav_list"></a>
+    <a href="map" class="${page==='map'?'on':''}" data-i="nav_map"></a>
+    <a href="match" class="${page==='match'?'on':''}"><span class="spark">✦</span> <span data-i="nav_match"></span></a>
+    <a href="areas" class="${page==='areas'?'on':''}" data-i="nav_areas"></a>
+    <a href="contact" class="${page==='contact'?'on':''}" data-i="nav_contact"></a>
     <label class="curSel" title="${t('cur_note')}"><span data-i="cur"></span><select id="curSel">${Object.keys(CUR).map(c => `<option ${c===cur?'selected':''}>${c}</option>`).join('')}</select></label>
   </nav>
-  <div class="tools"><a class="savedBtn ${page==='saved'?'on':''}" href="saved.html" aria-label="${t('nav_saved')}">♥<b id="savedN"></b></a><button class="btn lang" id="langBtn" data-i="lang"></button><a class="btn gold" href="contact.html" data-i="cta_view"></a>
+  <div class="tools"><a class="savedBtn ${page==='saved'?'on':''}" href="saved" aria-label="${t('nav_saved')}">♥<b id="savedN"></b></a><button class="btn lang" id="langBtn" data-i="lang"></button><a class="btn gold" href="contact" data-i="cta_view"></a>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></div>
 </div></header>
 <canvas id="wake"></canvas>`);
 document.body.insertAdjacentHTML('beforeend', `
 <footer class="ftr"><div class="wrap"><div class="cols">
   <div><div class="logo" style="margin-bottom:12px"><i>S</i><span>${L?'سراب العقارية':'SARAB ESTATES'}</span></div><p data-i="f_about"></p></div>
-  <div><a href="listings.html" data-i="nav_list"></a><br><a href="areas.html" data-i="nav_areas"></a><br><a href="about.html" data-i="nav_about"></a><br><a href="contact.html" data-i="nav_contact"></a></div>
-  <div><span data-i="office"></span>: <span data-i="addr"></span><br><span data-i="hours"></span>: <span data-i="hours_v"></span><br><a href="about.html#credits" data-i="credits"></a><br><a href="about.html" data-i="nav_about"></a> · <a href="team.html" data-i="ag_link"></a></div>
+  <div><a href="listings" data-i="nav_list"></a><br><a href="areas" data-i="nav_areas"></a><br><a href="about" data-i="nav_about"></a><br><a href="contact" data-i="nav_contact"></a></div>
+  <div><span data-i="office"></span>: <span data-i="addr"></span><br><span data-i="hours"></span>: <span data-i="hours_v"></span><br><a href="about#credits" data-i="credits"></a><br><a href="about" data-i="nav_about"></a> · <a href="team" data-i="ag_link"></a></div>
 </div><p class="demo" data-i="f_demo"></p></div></footer>
 <a class="waFloat" id="waFloat" href="${waLink(L?'مرحباً، أبحث عن عقار في دبي':'Hi, I am looking for a property in Dubai')}" target="_blank" rel="noopener" aria-label="WhatsApp">${waSvg}</a>`);
 applyI18n(document);

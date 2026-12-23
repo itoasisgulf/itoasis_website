@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
+<script>(p=>{if(/\/sarab$/.test(p))location.replace(p+'/'+location.search+location.hash);else if(/\.html$/.test(p))history.replaceState(null,'',p.replace(/(index)?\.html$/,'')+location.search+location.hash)})(location.pathname)</script>
 <meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Properties | Sarab Estates (demo)</title>
 <meta name="theme-color" content="#0b0b0e">
@@ -19,7 +20,7 @@
     <label class="field"><span data-i="max"></span><select id="fMax"></select></label>
     <div class="field wide"><span data-i="status"></span><div class="seg" id="fStatus"><button data-v="" class="on" data-i="all"></button><button data-v="ready" data-i="ready"></button><button data-v="offplan" data-i="offplan"></button></div></div>
   </div>
-  <div class="resbar"><b id="count"></b><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn" href="map.html">🗺 <span data-i="nav_map"></span></a><button class="btn" id="reset" data-i="reset"></button><label class="field" style="flex-direction:row;align-items:center;gap:8px"><span data-i="sort"></span><select id="fSort" style="width:auto"></select></label></div></div>
+  <div class="resbar"><b id="count"></b><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn" href="map">🗺 <span data-i="nav_map"></span></a><button class="btn" id="reset" data-i="reset"></button><label class="field" style="flex-direction:row;align-items:center;gap:8px"><span data-i="sort"></span><select id="fSort" style="width:auto"></select></label></div></div>
   <div class="grid" id="list"></div>
   <div class="empty" id="empty" hidden><h3 data-i="none"></h3><button class="btn gold" id="reset2" data-i="reset"></button></div>
 </main><div style="height:60px"></div>

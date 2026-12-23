@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<script>if(/\/sarab$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<script>(p=>{if(/\/sarab$/.test(p))location.replace(p+'/'+location.search+location.hash);else if(/\.html$/.test(p))history.replaceState(null,'',p.replace(/(index)?\.html$/,'')+location.search+location.hash)})(location.pathname)</script>
 <meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sarab Estates | Dubai homes in 3D (demo)</title>
 <meta name="description" content="Demo property website: Dubai homes with a 3D journey from satellite to the room.">
@@ -26,8 +26,8 @@
       <h1 data-i="hero_t"></h1>
       <p data-i="hero_p"></p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <a class="btn gold" href="listings.html" data-i="hero_b1"></a>
-        <a class="btn" href="property.html?id=SR-1042#journey" data-i="hero_b2"></a>
+        <a class="btn gold" href="listings" data-i="hero_b1"></a>
+        <a class="btn" href="property?id=SR-1042#journey" data-i="hero_b2"></a>
       </div>
     </div>
     <div class="hint" id="hint" data-i="scroll"></div>
@@ -35,7 +35,7 @@
 </section>
 
 <div class="wrap">
-  <form class="search glass rv" id="search" action="listings.html">
+  <form class="search glass rv" id="search" action="listings">
     <label><span data-i="s_area"></span><select name="area" id="sArea"></select></label>
     <label><span data-i="s_type"></span><select name="type" id="sType"></select></label>
     <label><span data-i="s_beds"></span><select name="beds" id="sBeds"></select></label>
@@ -65,19 +65,19 @@
 </section>
 
 <section class="sec"><div class="wrap">
-  <div class="resbar"><div><div class="eyebrow rv" data-i="feat_e"></div><h2 class="rv d1" data-i="feat_t"></h2></div><a class="btn rv" href="listings.html" data-i="all_list"></a></div>
+  <div class="resbar"><div><div class="eyebrow rv" data-i="feat_e"></div><h2 class="rv d1" data-i="feat_t"></h2></div><a class="btn rv" href="listings" data-i="all_list"></a></div>
   <div class="grid" id="featured"></div>
 </div></section>
 
 <section class="sec" style="padding-top:30px"><div class="wrap">
   <div class="eyebrow rv" data-i="tl_e"></div><h2 class="rv" data-i="tl_t"></h2><p class="muted rv" style="max-width:640px" data-i="tl_p"></p>
   <div class="tools6">
-    <a class="tcard rv" href="match.html"><div class="ic">✦</div><h3 data-i="tl1"></h3><p data-i="tl1p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
-    <a class="tcard rv d1" href="map.html?drive=difc"><div class="ic">🗺</div><h3 data-i="tl2"></h3><p data-i="tl2p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
-    <a class="tcard rv d2" href="property.html?id=SR-1042#ptools"><div class="ic">≋</div><h3 data-i="tl3"></h3><p data-i="tl3p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
-    <a class="tcard rv" href="property.html?id=SR-1057#ptools"><div class="ic">★</div><h3 data-i="tl4"></h3><p data-i="tl4p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv" href="match"><div class="ic">✦</div><h3 data-i="tl1"></h3><p data-i="tl1p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv d1" href="map?drive=difc"><div class="ic">🗺</div><h3 data-i="tl2"></h3><p data-i="tl2p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv d2" href="property?id=SR-1042#ptools"><div class="ic">≋</div><h3 data-i="tl3"></h3><p data-i="tl3p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv" href="property?id=SR-1057#ptools"><div class="ic">★</div><h3 data-i="tl4"></h3><p data-i="tl4p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
     <a class="tcard rv d1" href="#" id="curCard"><div class="ic">¤</div><h3 data-i="tl5"></h3><p data-i="tl5p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
-    <a class="tcard rv d2" href="property.html?id=SR-1071#ptools"><div class="ic">◷</div><h3 data-i="tl6"></h3><p data-i="tl6p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
+    <a class="tcard rv d2" href="property?id=SR-1071#ptools"><div class="ic">◷</div><h3 data-i="tl6"></h3><p data-i="tl6p"></p><span class="go"><span data-i="tl_go"></span> <span class="arr">→</span></span></a>
   </div>
 </div></section>
 

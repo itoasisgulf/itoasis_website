@@ -4,7 +4,7 @@ const el = document.getElementById('smain');
 function render(){
   const ps = Saved.list().map(id => LISTINGS.find(p => p.id === id));
   if (!ps.length) {
-    el.innerHTML = `<div class="empty"><h3>${t('saved_none')}</h3><p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn gold" href="listings.html">${t('nav_list')}</a><a class="btn" href="match.html">✦ ${t('nav_match')}</a></p></div>`;
+    el.innerHTML = `<div class="empty"><h3>${t('saved_none')}</h3><p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn gold" href="listings">${t('nav_list')}</a><a class="btn" href="match">✦ ${t('nav_match')}</a></p></div>`;
     return;
   }
   const difc = placeById('difc');
@@ -23,7 +23,7 @@ function render(){
   const best = r => { if (!r[3] || ps.length < 2) return null; const vs = ps.map(r[1]); const b = r[3] === 'min' ? Math.min(...vs) : Math.max(...vs); return vs.every(v => v === b) ? null : b; };
   el.innerHTML = `<div class="grid" id="sgrid">${ps.map(cardHTML).join('')}</div>
     <h2 style="margin-top:60px">${t('compare')}</h2>
-    <div class="ctable"><table><tr><th></th>${ps.map(p => `<td class="hd"><img src="assets/img/${p.imgs[0]}" alt=""><a href="property.html?id=${p.id}">${esc(tx(p.en, p.ar))}</a><br><button class="btn sm" style="margin-top:8px" data-fav="${p.id}">${t('remove')}</button></td>`).join('')}</tr>
+    <div class="ctable"><table><tr><th></th>${ps.map(p => `<td class="hd"><img src="assets/img/${p.imgs[0]}" alt=""><a href="property?id=${p.id}">${esc(tx(p.en, p.ar))}</a><br><button class="btn sm" style="margin-top:8px" data-fav="${p.id}">${t('remove')}</button></td>`).join('')}</tr>
     ${rows.map(r => { const b = best(r); return `<tr><th>${r[0]}</th>${ps.map(p => { const v = r[1](p); return `<td class="${b !== null && v === b ? 'best' : ''}">${r[2](v, p)}</td>`; }).join('')}</tr>`; }).join('')}
     </table></div>
     <p class="muted small" style="margin-top:10px">${t('inv_note')}</p>

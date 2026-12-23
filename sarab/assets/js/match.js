@@ -59,7 +59,7 @@ function render(){
       <button class="fav" type="button" data-fav="${r.p.id}" aria-label="${t('save')}">♥</button>
       <div class="ring" style="--v:0" data-v="${r.pct}"><b>0%</b><small>${t('m_match')}</small></div></div>
       <div class="bd"><b class="gold" style="font-size:1.2rem">${fmtAED(r.p.price)}</b><h3 style="font-size:1.25rem">${esc(tx(r.p.en, r.p.ar))}</h3>
-      <ul>${r.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul><a class="btn sm" href="property.html?id=${r.p.id}">◆ ${t('tour3d')} <span class="arr">→</span></a></div></div>`).join('')}</div>
+      <ul>${r.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul><a class="btn sm" href="property?id=${r.p.id}">◆ ${t('tour3d')} <span class="arr">→</span></a></div></div>`).join('')}</div>
     <p style="margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn gold" id="mAgent">${tx('Send my matches to an agent', 'أرسل نتائجي إلى وسيط')}</button><a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}">${t('m_send')}</a><button class="btn" id="mAgain">↺ ${t('m_again')}</button></p></div>`;
   paintSaved();
   const ev = {ans: Object.assign({}, ans), top: res.map(r => r.p.id), best: res[0].pct};

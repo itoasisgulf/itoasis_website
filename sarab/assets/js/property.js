@@ -4,7 +4,7 @@ const id = (new URLSearchParams(location.search).get('id') || '').toUpperCase().
 const p = LISTINGS.find(x => x.id === id) || null;
 const main = document.getElementById('pmain');
 if (!p){
-  main.innerHTML = `<div class="empty"><h2>${t('notfound')}</h2><a class="btn gold" href="listings.html">${t('nav_list')}</a></div>`;
+  main.innerHTML = `<div class="empty"><h2>${t('notfound')}</h2><a class="btn gold" href="listings">${t('nav_list')}</a></div>`;
   document.getElementById('journeySec').remove();
   window.PROP = null;
 } else {
@@ -41,7 +41,7 @@ if (!p){
       <p class="muted" style="margin:.2em 0 .4em">${fmtAED(Math.round(p.price / p.sqft))} / ${t('sqft')}</p>
       <p class="sideMo">${tx('From','من')} <b id="sideMo"></b> ${t('per_month')}</p>
       <a class="btn wa" style="width:100%;margin-bottom:10px" target="_blank" rel="noopener" href="${waLink(msg)}">${t('wa')}</a>
-      <a class="btn gold" style="width:100%;margin-bottom:10px" href="contact.html?ref=${p.id}">${t('enquire')}</a>
+      <a class="btn gold" style="width:100%;margin-bottom:10px" href="contact?ref=${p.id}">${t('enquire')}</a>
       <a class="btn" style="width:100%" href="tel:+971500000000">${t('call')}</a>
       <p class="muted" style="font-size:.8rem;margin:14px 0 0">${t('agent')}: ${tx('Demo consultant','مستشار تجريبي')}</p>
     </aside>

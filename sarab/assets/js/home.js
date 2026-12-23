@@ -39,7 +39,7 @@ document.getElementById('sMax').innerHTML = opt('', t('any')) + [1e6,2e6,3e6,5e6
 document.getElementById('search').addEventListener('submit', e => {
   e.preventDefault(); const q = new URLSearchParams();
   new FormData(e.target).forEach((v,k) => { if (v !== '') q.set(k, v); });
-  location.href = 'listings.html' + (q.toString() ? '?' + q : '');
+  location.href = 'listings' + (q.toString() ? '?' + q : '');
 });
 
 // featured
@@ -49,7 +49,7 @@ observeReveal(fe); bindTilt(fe);
 
 // areas
 const ar = document.getElementById('areas');
-ar.innerHTML = AREAS.map(a => `<a class="area rv" href="listings.html?area=${a.id}"><img loading="lazy" src="assets/img/${a.img}" alt=""><div class="ov"><span class="chip" style="align-self:flex-start;margin-bottom:8px">${t('gy')} ${a.yield}</span><h3>${tx(a.en,a.ar)}</h3><span class="muted">${t('from')} ${fmtShort(a.from)}</span></div></a>`).join('');
+ar.innerHTML = AREAS.map(a => `<a class="area rv" href="listings?area=${a.id}"><img loading="lazy" src="assets/img/${a.img}" alt=""><div class="ov"><span class="chip" style="align-self:flex-start;margin-bottom:8px">${t('gy')} ${a.yield}</span><h3>${tx(a.en,a.ar)}</h3><span class="muted">${t('from')} ${fmtShort(a.from)}</span></div></a>`).join('');
 observeReveal(ar);
 
 // x-ray lens

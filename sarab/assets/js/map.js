@@ -38,7 +38,7 @@ function pick(id, fly){
   if (fly) map.flyTo({center:[p.lng, p.lat], zoom: p.floors > 3 ? 15.6 : 16.4, pitch:60, bearing: map.getBearing() + 40, duration:2600, essential:true});
   const html = `<div style="width:220px;color:#f3efe7"><img src="assets/img/${p.imgs[0]}" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:8px">
     <b style="color:#f0d79e">${fmtAED(p.price)}</b><div style="font-size:.85rem;margin:2px 0 8px">${esc(tx(p.en, p.ar))}</div>
-    <a class="btn gold sm" style="width:100%" href="property.html?id=${p.id}">${t('mp_open')} <span class="arr">→</span></a></div>`;
+    <a class="btn gold sm" style="width:100%" href="property?id=${p.id}">${t('mp_open')} <span class="arr">→</span></a></div>`;
   if (map._pop) map._pop.remove();
   map._pop = new maplibregl.Popup({offset:24, closeButton:true, maxWidth:'260px', className:'mpop'}).setLngLat([p.lng, p.lat]).setHTML(html).addTo(map);
 }
