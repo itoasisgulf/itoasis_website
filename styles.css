@@ -1386,6 +1386,12 @@ h2.index__cat { margin: 1em 0; }
 
 
 
+
+
+
+
+
+
 /* website prices */
 .obs-plans--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .obs-plans--5 > * { grid-column: span 2; } .obs-plans--5 > :nth-child(n+4) { grid-column: span 3; }
@@ -1396,18 +1402,28 @@ html[lang="ar"] .obs-plan__price b { font-family: var(--font-ar); letter-spacing
 @media (max-width: 1000px) { .obs-plans--5 { grid-template-columns: minmax(0, 1fr); } .obs-plans--5 > *, .obs-plans--5 > :nth-child(n+4) { grid-column: auto; } }
 /* end website prices */
 
+/* ai pages */
+.aip-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.aip-plans .obs-plan { padding: 28px; } .aip-plans .obs-plan__price { margin-top: 10px; } .aip-more { margin-top: 12px; text-align: center; } .aip-more a { display: inline-block; padding: 8px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .aip-more a:hover { color: var(--red); }
+.aip-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.aip-steps li { counter-increment: s; border-top: 1px solid var(--line-2); padding-top: 18px; } .aip-steps h3 { font-size: 20px; line-height: 1.3; } .aip-steps h3::before { content: counter(s) ". "; color: var(--red-t); } .aip-steps p { margin-top: 8px; color: var(--muted); }
+html[lang="ar"] .aip-steps h3 { letter-spacing: 0; }
+@media (max-width: 760px) { .aip-plans, .aip-steps { grid-template-columns: minmax(0, 1fr); } .aip-steps { gap: 20px; } }
+/* end ai pages */
+
 /* home page, Dec 2026 */
 .ico--fill { fill: currentColor; stroke: none; }
 .hm-top { position: relative; padding: 118px 0 64px; overflow: hidden; }
-.hm-top__in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.hm-top__in { position: relative; z-index: 2; }
+.hm-setup__in { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .hm-top__photo { display: none; }
 .hm-open { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14.5px; color: var(--muted); margin-bottom: 26px; }
 .hm-open__t { padding-inline-start: 10px; border-inline-start: 1px solid var(--line-2); }
 .hm-open b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-.hm-h1 { font-size: clamp(42px, 5.7vw, 80px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.hm-h1 { font-size: clamp(37px, 5.2vw, 74px); line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; max-width: 15ch; }
 .hm-h1 span { display: block; }
 .hm-h1__b { color: var(--red); }
-html[lang="ar"] .hm-h1 { font-size: clamp(38px, 4.8vw, 66px); line-height: 1.25; letter-spacing: 0; }
+html[lang="ar"] .hm-h1 { font-size: clamp(33px, 4.4vw, 60px); line-height: 1.3; letter-spacing: 0; }
 .hm-lead { margin-top: 24px; max-width: 54ch; font-size: clamp(16.5px, 1.35vw, 18.5px); color: var(--muted); }
 .hm-pick { border: 0; margin: 34px 0 0; padding: 0; min-width: 0; }
 .hm-pick legend { padding: 0; margin-bottom: 12px; font-weight: 600; font-size: 16px; }
@@ -1536,7 +1552,7 @@ html[dir="rtl"] :is(.hm-price, .hm-packs, .hm-partner) .ico--sm { transform: sca
   [data-theme="dark"] .hm-top__photo { filter: brightness(.42) saturate(.8); }
 }
 @media (max-width: 1000px) {
-  .hm-top__in, .hm-ai__in, .hm-two { grid-template-columns: minmax(0, 1fr); }
+  .hm-setup__in, .hm-ai__in, .hm-two, .hm-oasis { grid-template-columns: minmax(0, 1fr); }
   .rc-wrap { width: 100%; max-width: 480px; }
   .hm-svcs { grid-template-columns: 1fr 1fr; } .hm-packs { grid-template-columns: 1fr; }
   .hm-two .hm-head { margin-bottom: 0; }
@@ -1602,4 +1618,50 @@ html:not(.js) .hm-open { display: none; }
 }
 @media (max-width: 700px) { html[dir="rtl"] #pp-home .hm-shot img { margin-left: -400px; } .hm-prod__foot .hm-btns { width: 100%; } }
 .hm-ai__price { margin-bottom: 18px; } .hm-ai__full { margin-bottom: 28px; max-width: 52ch; padding-top: 16px; border-top: 1px solid var(--line-2); color: var(--text); font-size: 16px; }
+
+/* AI first, Dec 2026 */
+.hm-go { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.hm-go a { display: grid; grid-template-columns: 26px 1fr 18px; gap: 14px; align-items: start; padding: 22px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--surface); transition: border-color .2s, background .2s; }
+.hm-go a:hover { border-color: var(--text); } .hm-go .ico { color: var(--orange); margin-top: 3px; }
+.hm-go b { display: block; font-family: var(--font-display); font-size: 22px; line-height: 1.25; letter-spacing: -.015em; } .hm-go small { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.hm-go a:first-child { background: var(--red); border-color: var(--red); color: #fff; } .hm-go a:first-child :is(.ico, small) { color: #fff; } .hm-go a:first-child:hover { background: #C4181F; }
+html[dir="rtl"] .hm-go .ico--sm { transform: scaleX(-1); }
+.hm-plan { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line-2); max-width: 56ch; } .hm-plan h3 { font-size: 18px; letter-spacing: 0; }
+.hm-plan__p, .hm-duo__p { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; margin: 4px 0 8px; } .hm-plan + .hm-plan .hm-plan__p { font-size: 22px; }
+.hm-plan > p:not(.hm-plan__p) { color: var(--muted); } .hm-plan .hm-btns { margin-top: 18px; }
+html[lang="ar"] :is(.hm-plan__p, .hm-duo__p, .hm-go b) { font-family: var(--font-ar); letter-spacing: 0; }
+.hm-vat { margin-top: 22px; font-size: 14.5px; color: var(--muted); max-width: 60ch; }
+.hm-chat figcaption { display: block; border: 0; margin: 0; padding-bottom: 10px; }
+.hm-chat__pick { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.hm-chat__pick button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: none; color: var(--text); font: inherit; font-weight: 600; font-size: 14.5px; } .hm-chat__pick button:hover { border-color: var(--text); }
+.hm-chat__pick button[aria-pressed="true"] { background: #F3F1ED; border-color: #F3F1ED; color: #141414; }
+.hm-ex { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.hm-ex a { display: grid; grid-template-columns: 24px 1fr; gap: 14px; height: 100%; padding-top: 18px; border-top: 1px solid var(--line-2); } .hm-ex .ico { color: var(--orange); }
+.hm-ex b { display: block; font-size: 17px; line-height: 1.35; } .hm-ex a:hover b { text-decoration: underline; text-underline-offset: 4px; } .hm-ex small { display: block; margin: 5px 0 8px; font-size: 15px; line-height: 1.5; color: var(--muted); } .hm-ex em { font-style: normal; font-weight: 600; font-size: 14px; }
+.hm-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .hm-duo > div { padding: 26px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); } .hm-duo h3 { font-size: 18px; letter-spacing: 0; } .hm-duo p:last-child { color: var(--muted); max-width: 52ch; } .hm-duo__p { font-size: 34px; }
+#websites .hm-vat { margin: 16px 0 24px; }
+.hm-oasis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px clamp(36px, 5vw, 80px); align-items: center; } .hm-oasis .hm-prod__price { margin: 22px 0; } .hm-oasis .hm-for { grid-column: 1 / -1; margin: 0; }
+.hm-oasis__pic img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+.sec.hm-sec.hm-setup { padding-top: 24px; }
+.sec.hm-sec .rc h2.rc__t, html[lang="ar"] .sec.hm-sec .rc h2.rc__t { font-size: 19px; line-height: 1.25; max-width: none; }
+@media (max-width: 1000px) { .hm-ex { grid-template-columns: 1fr 1fr; } .hm-oasis { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .hm-go { grid-template-columns: 1fr; gap: 8px; margin-top: 24px; } .hm-go a { padding: 14px 16px; } .hm-go b { font-size: 19px; } .hm-go small { margin-top: 1px; font-size: 14px; }
+  .hm-chat { padding: 16px; } .hm-chat ol { min-height: 372px; } .hm-ex { grid-template-columns: 1fr; gap: 0; margin-top: 30px; } .hm-ex a { padding: 14px 0; }
+  .hm-duo { grid-template-columns: 1fr; gap: 10px; } .hm-duo > div { padding: 20px; } .hm-chat__pick button { padding: 0 11px; }
+}
+
+.sec.hm-check { padding-bottom: clamp(36px, 4vw, 56px); }
+.hm-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.hm-steps li { counter-increment: s; border-top: 1px solid var(--line-2); padding-top: 18px; } .hm-steps h3 { font-size: 20px; line-height: 1.3; } .hm-steps h3::before { content: counter(s) ". "; color: var(--red-t); } .hm-steps p { margin-top: 8px; color: var(--muted); }
+html[lang="ar"] .hm-steps h3 { letter-spacing: 0; }
+@media (max-width: 1000px) { .hm-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) {
+  .hm-steps { grid-template-columns: 1fr; gap: 0; } .hm-steps li { padding: 13px 0; } .hm-steps h3 { font-size: 18px; } .hm-steps p { margin-top: 3px; font-size: 15px; }
+  :is(.hm-plan, #websites, #oasis) .hm-btns { flex-wrap: nowrap; gap: 8px; } :is(.hm-plan, #websites, #oasis) .hm-btns .btn { flex: 1 1 0; padding-inline: 10px; font-size: 15px; text-align: center; white-space: normal; line-height: 1.2; }
+  .hm-ex small, .hm-facts .hm-grp, #services .hm-head p, #it-company-dubai .hm-btns { display: none; }
+  .hm-ex a { align-items: center; padding: 12px 0; } .hm-ex a > span { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .hm-ex b { font-size: 15.5px; } .hm-ex em { flex-shrink: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .hm-facts .wrap { padding-block: 18px; } .sec.hm-check { padding-bottom: 24px; } .hm-facts dl { gap: 8px 20px; } .hm-facts dl div { display: flex; }
+  .hm-facts dt { font-size: 22px; } .hm-facts dd { font-size: 13.5px; line-height: 1.3; }
+}
 /* end home page */

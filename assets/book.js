@@ -2,6 +2,7 @@
 (function(){
   var f=document.getElementById('bookForm'); if(!f) return;
   var q=new URLSearchParams(location.search), sel=f.elements.service;
+  var how=q.get('how'); if(how==='call'||how==='video'){ var hr=f.querySelector('input[name="how"][value="'+how+'"]'); if(hr) hr.checked=true; }
   if(q.get('service')){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===q.get('service')){ sel.selectedIndex=i; break; } } }
   var d=f.elements.date; try{ var t=new Date(); d.min=t.toISOString().slice(0,10); }catch(e){}
   function ar(){ return document.documentElement.lang==='ar'; }

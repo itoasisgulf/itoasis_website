@@ -11,13 +11,17 @@
   "date": "2026-12-22",
   "hash": "96d199dc63ad"
  },
+ "ai-chatbot-dubai": {
+  "date": "2026-12-23",
+  "hash": "888ad1f5d7f1"
+ },
  "ai-phone-agents": {
   "date": "2026-12-22",
   "hash": "38a13751f566"
  },
  "ai-solutions": {
-  "date": "2026-12-22",
-  "hash": "60c3f2d6da96"
+  "date": "2026-12-23",
+  "hash": "e5470416a5cb"
  },
  "ai-training": {
   "date": "2026-12-22",
@@ -89,7 +93,7 @@
  },
  "index": {
   "date": "2026-12-23",
-  "hash": "fd34e1aa0382"
+  "hash": "20f411063153"
  },
  "laundry-software": {
   "date": "2026-12-22",
@@ -124,8 +128,8 @@
   "hash": "83301b76659d"
  },
  "oasis-ai-concierge": {
-  "date": "2026-12-22",
-  "hash": "f85ac38b0d07"
+  "date": "2026-12-23",
+  "hash": "fccc2496b2f8"
  },
  "oasis-ai-insight": {
   "date": "2026-12-22",
@@ -136,8 +140,8 @@
   "hash": "c91389f181a2"
  },
  "oasis-business-suite": {
-  "date": "2026-12-22",
-  "hash": "185ffcfb5912"
+  "date": "2026-12-23",
+  "hash": "c7d1f51fa82d"
  },
  "oasis-flow": {
   "date": "2026-12-22",
@@ -201,7 +205,7 @@
  },
  "services": {
   "date": "2026-12-23",
-  "hash": "5976398a38f3"
+  "hash": "c9513f6fbd8d"
  },
  "social-media-marketing": {
   "date": "2026-12-22",
@@ -229,6 +233,10 @@
  },
  "web-development": {
   "date": "2026-12-23",
-  "hash": "587c19ab8c3b"
+  "hash": "3dcc42117f58"
+ },
+ "whatsapp-ai-agent": {
+  "date": "2026-12-23",
+  "hash": "73556c9e2bf0"
  }
 }
