@@ -98,7 +98,7 @@ window.cardHTML = p => {
   return `<a class="card rv tilt" href="property?id=${p.id}">
     <div class="ph"><img loading="lazy" src="assets/img/${p.imgs[0]}" alt="${esc(tx(p.en,p.ar))}">
       <button class="fav" type="button" data-fav="${p.id}" aria-label="${t('save')}">♥</button>
-      <div class="tags"><span class="chip ${p.status==='offplan'?'':'green'}">${t(p.status)}</span></div>
+      <div class="tags"><span class="chip ${p.status==='offplan'?'':'green'}">${t(p.status)}</span>${p.verified ? `<span class="chip vf" title="${tx('Checked by our team','تم التحقق من فريقنا')}">✓ ${tx('Verified','موثّق')}</span>` : ''}</div>
       <span class="chip d3">◆ ${t('tour3d')}</span></div>
     <div class="bd"><div class="price">${fmtAED(p.price)}</div><h3>${esc(tx(p.en,p.ar))}</h3>
       <div class="meta"><span>${tx(a.en,a.ar)}</span><span>${p.beds? p.beds+' '+t('bed') : t('studio')}</span><span>${p.baths} ${t('bath')}</span><span>${p.sqft.toLocaleString()} ${t('sqft')}</span></div></div></a>`;

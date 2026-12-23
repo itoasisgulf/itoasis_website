@@ -20,7 +20,7 @@ if (!p){
   <div class="pgal rv">${p.imgs.map((im,i) => `<img src="assets/img/${im}" alt="" ${i?'loading="lazy"':''}>`).join('')}</div>
   <div class="pmain">
     <div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="chip ${p.status==='offplan'?'':'green'}">${t(p.status)}</span><span class="chip">${tx(...TYPES[p.type])}</span><span class="chip">${t('p_ref')} ${p.id}</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="chip ${p.status==='offplan'?'':'green'}">${t(p.status)}</span><span class="chip">${tx(...TYPES[p.type])}</span><span class="chip">${t('p_ref')} ${p.id}</span>${p.verified ? `<span class="chip vf">✓ ${tx('Verified','موثّق')}</span>` : ''}</div>
       <h1 style="font-size:clamp(2rem,5vw,3.4rem)">${esc(tx(p.en,p.ar))}</h1>
       <p class="muted">${tx(p.bld,p.bldAr)} · ${tx(a.en,a.ar)}, ${tx('Dubai','دبي')}</p>
       <div class="pacts"><button class="btn sm favBtn" data-fav="${p.id}" data-lbl="1">♥ <span>${t('save')}</span></button><button class="btn sm" id="shareBtn">⤴ ${t('share')}</button>${Fin.goldenVisa(p) ? `<span class="chip gv">★ ${tx('Golden Visa level','مستوى الإقامة الذهبية')}</span>` : ''}</div>
@@ -31,6 +31,7 @@ if (!p){
         <div><b>${p.floors > 3 ? p.floor + ' / ' + p.floors : p.unit}</b><span>${p.floors > 3 ? t('p_floor') : t('p_unit')}</span></div>
         ${p.status==='offplan' ? `<div><b>${p.handover}</b><span>${t('p_hand')}</span></div><div><b>${p.plan}</b><span>${t('p_plan')}</span></div>` : ''}
       </div>
+      ${Trust.verifiedBox(p)}
       <h3>${t('p_about')}</h3><p class="muted">${esc(desc)}</p>
       <h3>${t('p_amen')}</h3><div class="amen">${amen.map(x => `<span class="chip">${x}</span>`).join('')}</div>
       <p style="margin-top:22px"><a class="btn" href="#journey">◆ ${t('j_start')}</a></p>
@@ -43,10 +44,11 @@ if (!p){
       <a class="btn wa" style="width:100%;margin-bottom:10px" target="_blank" rel="noopener" href="${waLink(msg)}">${t('wa')}</a>
       <a class="btn gold" style="width:100%;margin-bottom:10px" href="contact?ref=${p.id}">${t('enquire')}</a>
       <a class="btn" style="width:100%" href="tel:+971500000000">${t('call')}</a>
-      <p class="muted" style="font-size:.8rem;margin:14px 0 0">${t('agent')}: ${tx('Demo consultant','مستشار تجريبي')}</p>
+      ${Trust.agentCard(p)}
     </aside>
   </div>`;
   buildTools(p, a);
+  document.getElementById('agRev').onclick = e => { const r = document.getElementById('agRevs'); r.hidden = !r.hidden; e.target.textContent = r.hidden ? tx('Read reviews','اقرأ التقييمات') : tx('Hide reviews','إخفاء التقييمات'); };
   if (location.hash === '#ptools') setTimeout(() => document.getElementById('ptools').scrollIntoView(), 60);
   paintSaved();
   document.getElementById('shareBtn').onclick = async () => {
@@ -63,7 +65,7 @@ if (!p){
 
 function buildTools(p, a){
   const off = p.status === 'offplan';
-  const tabs = [['cost','tab_cost']].concat(off ? [['plan','tab_plan']] : [], [['inv','tab_inv'], ['com','tab_com'], ['view','tab_view']]);
+  const tabs = [['cost','tab_cost'], ['hist','tab_hist']].concat(off ? [['plan','tab_plan']] : [], [['inv','tab_inv'], ['com','tab_com'], ['view','tab_view']]);
   const el = document.getElementById('ptools');
   el.innerHTML = `<div class="eyebrow">${t('pt_e')}</div><h2>${t('pt_t')}</h2>
   <div class="tabs" role="tablist">${tabs.map((x,i) => `<button role="tab" data-tab="${x[0]}" class="${i?'':'on'}">${t(x[1])}</button>`).join('')}</div>
@@ -82,6 +84,7 @@ function buildTools(p, a){
         <div id="oFees"></div>
         <div class="big sm2"><span>${t('cash')}</span><b id="oCash"></b></div>
       </div></div></div>
+    <div class="tp" data-p="hist">${Trust.histPanel(p)}</div>
     ${off ? `<div class="tp" data-p="plan"><p class="muted">${t('plan_note')}</p><div class="tl" id="tl"></div></div>` : ''}
     <div class="tp" data-p="inv"><div class="tgrid">
       <div class="ctlz">

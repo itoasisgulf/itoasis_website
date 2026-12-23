@@ -20,7 +20,7 @@ window.T2 = {
   tl_go:['Open','افتح'],
   // property tools
   pt_e:['Know before you buy','اعرف قبل أن تشتري'], pt_t:['The numbers, in plain words','الأرقام بكلمات بسيطة'],
-  tab_cost:['Cost and mortgage','التكلفة والتمويل'], tab_plan:['Payment plan','خطة الدفع'], tab_inv:['Invest','الاستثمار'], tab_com:['Drive times','أوقات القيادة'], tab_view:['Book a viewing','احجز معاينة'],
+  tab_hist:['Price history','سجل الأسعار'], tab_cost:['Cost and mortgage','التكلفة والتمويل'], tab_plan:['Payment plan','خطة الدفع'], tab_inv:['Invest','الاستثمار'], tab_com:['Drive times','أوقات القيادة'], tab_view:['Book a viewing','احجز معاينة'],
   down:['Down payment','الدفعة الأولى'], rate:['Interest rate','نسبة الفائدة'], years:['Loan years','سنوات القرض'],
   monthly:['Monthly payment','القسط الشهري'], loan:['Loan','القرض'], cash:['Cash needed on day one','المبلغ المطلوب في اليوم الأول'],
   f_dld:['Dubai Land Department fee (4%)','رسوم دائرة الأراضي والأملاك (4%)'], f_agent:['Agency fee (2% + VAT)','عمولة الوسيط (2% + ضريبة)'],

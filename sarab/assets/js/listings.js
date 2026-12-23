@@ -12,19 +12,22 @@ $('fMax').innerHTML = opt('', t('any')) + prices.map(n => opt(n, fmtShort(n))).j
 $('fSort').innerHTML = opt('new', t('s_new')) + opt('low', t('s_low')) + opt('high', t('s_high'));
 const sel = {area:'fArea', type:'fType', beds:'fBeds', min:'fMin', max:'fMax', sort:'fSort'};
 for (const [k, id] of Object.entries(sel)){ const v = q.get(k); if (v != null && [...$(id).options].some(o => o.value === v)) $(id).value = v; }
+document.querySelector('.vfl').textContent = tx('Verified only','الموثّقة فقط');
+$('fVer').checked = q.get('verified') === '1';
+$('fVer').onchange = () => render();
 let status = ['ready','offplan'].includes(q.get('status')) ? q.get('status') : '';
 function segUI(){ $('fStatus').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === status)); }
 segUI();
 $('fStatus').onclick = e => { const b = e.target.closest('button'); if (!b) return; status = b.dataset.v; segUI(); render(); };
 Object.values(sel).forEach(id => $(id).addEventListener('change', render));
-const reset = () => { Object.values(sel).forEach(id => $(id).selectedIndex = 0); status = ''; segUI(); render(); };
+const reset = () => { Object.values(sel).forEach(id => $(id).selectedIndex = 0); status = ''; $('fVer').checked = false; segUI(); render(); };
 $('reset').onclick = reset; $('reset2').onclick = reset;
 function render(){
   let min = +$('fMin').value || 0, max = +$('fMax').value || Infinity;
   if (min > max){ [min, max] = [max, min]; } // forgive a swapped range
   const beds = $('fBeds').value, area = $('fArea').value, type = $('fType').value, sort = $('fSort').value;
   let r = LISTINGS.filter(p => (!area || p.area === area) && (!type || p.type === type) && (!status || p.status === status)
-    && (beds === '' || (beds === '0' ? p.beds === 0 : p.beds >= +beds)) && p.price >= min && p.price <= max);
+    && (beds === '' || (beds === '0' ? p.beds === 0 : p.beds >= +beds)) && p.price >= min && p.price <= max && (!$('fVer').checked || p.verified));
   if (sort === 'low') r.sort((a,b) => a.price - b.price); else if (sort === 'high') r.sort((a,b) => b.price - a.price);
   $('list').innerHTML = r.map(cardHTML).join('');
   $('count').textContent = r.length + ' ' + t('results');
@@ -33,6 +36,7 @@ function render(){
   const u = new URLSearchParams();
   for (const [k, id] of Object.entries(sel)) if ($(id).value && !(k === 'sort' && $(id).value === 'new')) u.set(k, $(id).value);
   if (status) u.set('status', status);
+  if ($('fVer').checked) u.set('verified', '1');
   history.replaceState(null, '', 'listings' + (u.toString() ? '?' + u : ''));
 }
 render();

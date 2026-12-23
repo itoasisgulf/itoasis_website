@@ -54,3 +54,18 @@ window.LISTINGS = [
 ];
 
 window.TYPES = {apartment:['Apartment','شقة'], villa:['Villa','فيلا'], townhouse:['Townhouse','تاون هاوس'], penthouse:['Penthouse','بنتهاوس']};
+
+// Trust data (all fictional): listing checks, agents and their ratings.
+window.AGENTS = [
+  {id:'ag1', en:'Layla Haddad', ar:'ليلى حداد', ini:'LH', role:['Senior consultant, Marina and Palm','مستشارة أولى، المارينا والنخلة'], rating:4.9, reviews:128, reply:6, deals:64, langs:['English','Arabic','French'], super:1, areas:['marina','palm']},
+  {id:'ag2', en:'Omar Siddiqui', ar:'عمر صديقي', ini:'OS', role:['Consultant, Downtown and Business Bay','مستشار، وسط المدينة والخليج التجاري'], rating:4.8, reviews:93, reply:9, deals:41, langs:['English','Arabic','Urdu','Hindi'], super:1, areas:['downtown','businessbay']},
+  {id:'ag3', en:'Anna Petrova', ar:'آنا بيتروفا', ini:'AP', role:['Villa specialist, Dubai Hills','متخصصة فلل، دبي هيلز'], rating:4.7, reviews:57, reply:12, deals:29, langs:['English','Russian'], super:0, areas:['hills']},
+  {id:'ag4', en:'Karim Mansour', ar:'كريم منصور', ini:'KM', role:['Off-plan and JVC consultant','مستشار مشاريع على الخارطة وقرية جميرا'], rating:4.8, reviews:71, reply:8, deals:38, langs:['English','Arabic'], super:0, areas:['jvc']}
+];
+window.agentFor = p => AGENTS.find(a => a.areas.includes(p.area)) || AGENTS[0];
+LISTINGS.forEach((p, i) => {
+  // checked by the team against the title deed / permit; one listing still waiting for its check
+  p.verified = p.id !== 'SR-1117';
+  p.vdays = 2 + (i * 5) % 19; // days since the check
+  p.permit = '71' + String(10000000 + (i * 7919331 + 4471) % 89999999); // demo permit number, not real
+});
