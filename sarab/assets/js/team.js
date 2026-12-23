@@ -13,7 +13,7 @@ const SAMPLE = [
 const BUD = {a:'q2a', b:'q2b', c:'q2c', d:'q2d', e:'q2e'}, WHO = {me:'q3a', two:'q3b', fam:'q3c'}, VIB = {beach:'q4a', city:'q4b', green:'q4c', value:'q4d'};
 const nm = id => { const p = LISTINGS.find(x => x.id === id); return p ? id + ' ' + tx(p.bld, p.bldAr) : id; };
 function heat(e){
-  if (e.type === 'view' || e.type === 'form' || e.type === 'share') return 'hot';
+  if (e.type === 'view' || e.type === 'form' || e.type === 'share' || e.type === 'plan') return 'hot';
   if (e.type === 'match') return e.data.best >= 80 ? 'hot' : 'warm';
   return 'warm';
 }
@@ -21,6 +21,7 @@ function what(e){
   const d = e.data, who = d.name ? '<b>' + esc(d.name) + '</b> · ' : '';
   if (e.type === 'view') return who + t('ev_view') + ' · ' + nm(d.id) + ' · ' + esc(d.when || '') + ' · ' + esc(d.mode || '');
   if (e.type === 'match') return who + t('ev_match') + ' · ' + [BUD[d.ans.budget], WHO[d.ans.who], VIB[d.ans.vibe]].filter(Boolean).map(t).join(', ') + ' · ' + tx('best', 'الأفضل') + ' ' + nm(d.top[0]) + ' ' + d.best + '%';
+  if (e.type === 'plan') return who + tx('Asked for the floor plan', 'طلب المخطط') + ' · ' + nm(d.id) + ' · ' + tx('Type', 'النوع') + ' ' + esc(d.code || '');
   if (e.type === 'save') return who + t('ev_save') + ' · ' + nm(d.id);
   if (e.type === 'share') return who + t('ev_share') + ' · ' + d.ids.map(nm).join(', ');
   if (e.type === 'form') { const a = areaById(d.area); return who + t('ev_form') + ' · ' + esc(d.intent || '') + (a ? ' · ' + tx(a.en, a.ar) : '') + (d.phone ? ' · ' + esc(d.phone) : ''); }
