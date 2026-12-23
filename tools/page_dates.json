@@ -97,11 +97,11 @@
  },
  "index": {
   "date": "2026-12-23",
-  "hash": "64cbbf9e5be5"
+  "hash": "2b1a8c7d4944"
  },
  "laundry-software": {
-  "date": "2026-12-22",
-  "hash": "6481a61c195f"
+  "date": "2026-12-23",
+  "hash": "658ce93a01c2"
  },
  "manage-luxury": {
   "date": "2026-12-22",
@@ -196,16 +196,16 @@
   "hash": "3ecde985beb0"
  },
  "restaurant-pos-software": {
-  "date": "2026-12-22",
-  "hash": "f79de1daf899"
+  "date": "2026-12-23",
+  "hash": "9f363fc0e62d"
  },
  "retail-pos-software": {
-  "date": "2026-12-22",
-  "hash": "f25d77ffc6de"
+  "date": "2026-12-23",
+  "hash": "4e75c93164b0"
  },
  "salon-software": {
-  "date": "2026-12-22",
-  "hash": "86b144c094ae"
+  "date": "2026-12-23",
+  "hash": "6fc02dcf7f85"
  },
  "services": {
   "date": "2026-12-23",
@@ -232,8 +232,8 @@
   "hash": "daaa6fe98e76"
  },
  "trading-erp-software": {
-  "date": "2026-12-22",
-  "hash": "1fa50c7b41e4"
+  "date": "2026-12-23",
+  "hash": "de9110bee840"
  },
  "web-development": {
   "date": "2026-12-23",

@@ -1902,3 +1902,39 @@ html[lang="ar"] .till__k { letter-spacing: 0; font-size: 13.5px; }
 .obs-fold__body .sec__sub { margin-top: 0; }
 .obs-fold__item[open] > summary { color: var(--red); }
 @media (max-width: 560px) { .obs-fold__item > summary { padding: 20px 0; } .obs-fold__body { padding-bottom: 30px; } }
+
+/* Stage 2 round 5: home AI section shows every AI product, the WhatsApp demo is one example */
+.aig { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.aig .sol__card { min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; padding: 24px 22px 16px; }
+.aig h3 { font-size: 20px; line-height: 1.3; min-height: 2.6em; }
+.aig ul { list-style: none; margin: 0; padding: 0; }
+.aig li + li { border-top: 1px solid var(--line-2); }
+.aig li a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 8px 0; font-size: 15.5px; font-weight: 500; line-height: 1.35; color: var(--text); }
+.aig li a:hover { color: var(--orange); }
+.aig li .ico { width: 16px; height: 16px; flex-shrink: 0; color: var(--orange); }
+html[lang="ar"] .aig h3 { min-height: 0; }
+html[lang="ar"] .aig li .ico { transform: scaleX(-1); }
+.aig + .hm-old-btns { margin-top: 28px; }
+.aiq { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line-2); scroll-margin-top: 70px; }
+.aiq__h { margin-bottom: 28px; }
+.aiq__h h3 { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; }
+.aiq__h p { margin-top: 10px; color: var(--muted); max-width: 60ch; }
+.aiq .wad { margin-bottom: 0; }
+.aiq__price { margin-top: 26px; font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 90ch; }
+.aiq__price a { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1100px) { .aig { grid-template-columns: 1fr 1fr; } .aig h3 { min-height: 0; } }
+@media (max-width: 700px) {
+  .aig { grid-template-columns: 1fr; gap: 10px; }
+  .aig .sol__card { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 6px 12px; padding: 16px 16px 8px; border-radius: 16px; }
+  .aig .sol__ico { width: 38px; height: 38px; margin: 0; } .aig h3 { font-size: 18px; }
+  .aig ul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .aig li, .aig li + li { border-top: 1px solid var(--line-2); } .aig li a { font-size: 14.5px; height: 100%; }
+}
+
+/* Stage 2 round 5: industry pages, one example each */
+.iv-note { margin: 0; color: var(--muted); font-size: 13px; }
+.iv-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.iv-btns .btn { gap: 9px; }
+.iv-link { color: var(--red); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.aiv__price p + p { margin-top: 8px; }
+@media (max-width: 560px) { .iv-btns { width: 100%; } .iv-btns .btn { width: 100%; justify-content: center; } }
