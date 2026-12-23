@@ -51,10 +51,10 @@ today = datetime.date.today().isoformat()
 hp = 'tools/page_dates.json'; dates = json.load(open(hp)) if os.path.exists(hp) else {}
 miss, nometa = {}, []
 shutil.os.makedirs('ar', exist_ok=True)
-css, js, bk, su, hm, st = (stamp(f) for f in ('styles.css', 'app.js', 'assets/book.js', 'assets/suite.js', 'assets/home.js', 'assets/setup.js'))
+css, js, bk, su, hm, st, dm = (stamp(f) for f in ('styles.css', 'app.js', 'assets/book.js', 'assets/suite.js', 'assets/home.js', 'assets/setup.js', 'assets/demo.js'))
 for p in pages:
     s = rd(p + '.html')
-    for f, v in (('/styles.css', css), ('/app.js', js), ('/assets/book.js', bk), ('/assets/suite.js', su), ('/assets/home.js', hm), ('/assets/setup.js', st)):
+    for f, v in (('/styles.css', css), ('/app.js', js), ('/assets/book.js', bk), ('/assets/suite.js', su), ('/assets/home.js', hm), ('/assets/setup.js', st), ('/assets/demo.js', dm)):
         s = re.sub(re.escape(f) + r'(?:\?v=[0-9a-f]+)?"', f'{f}?v={v}"', s)
     s = re.sub(r'<link rel="alternate" hreflang[^>]*>\n', '', s); s = re.sub(r'<meta property="og:locale:alternate"[^>]*>\n', '', s)
     alt = f'<link rel="alternate" hreflang="en" href="{SITE}{path(p)}">\n<link rel="alternate" hreflang="ar" href="{SITE}{arpath(p)}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{path(p)}">\n'

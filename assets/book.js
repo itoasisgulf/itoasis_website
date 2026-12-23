@@ -23,14 +23,14 @@
     lines.push((A?'الوقت: ':'Time: ')+txt(f.elements.time.options[f.elements.time.selectedIndex]));
     if(f.elements.msg.value.trim()) lines.push('',(A?'التفاصيل: ':'Details: ')+f.elements.msg.value.trim());
     var text=lines.join('\n');
-    if(b.dataset.via==='wa'){ window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(text),'_blank','noopener'); return; }
+    if(b.dataset.via==='wa'){ if(window.itoTrack) window.itoTrack('booking_submit',{via:'whatsapp'}); window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(text),'_blank','noopener'); return; }
     var ok=f.querySelector('.bk__ok'), svc=txt(sel.options[sel.selectedIndex]);
     if(b.disabled) return; b.disabled=true; ok.hidden=false; ok.style.color=''; ok.textContent=A?'جارٍ الإرسال…':'Sending…';
     fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
       name:name, phone:phone, email:f.elements.email.value.trim(), interest:(A?'حجز: ':'Booking: ')+svc,
       message:lines.slice(2).join('\n'), lang:A?'ar':'en', landing:location.href, referrer:document.referrer})})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json().catch(function(){ return {}; }); })
-    .then(function(){ ok.textContent=A?'شكراً، وصلنا طلبك. سنتصل بك لتأكيد الموعد.':'Thank you, we have your request. We will call you to confirm the time.'; f.querySelectorAll('input:not([type=radio]),textarea').forEach(function(i){ if(i.name!=='date') i.value=''; }); })
+    .then(function(){ if(window.itoTrack) window.itoTrack('booking_submit',{via:'form'}); ok.textContent=A?'شكراً، وصلنا طلبك. سنتصل بك لتأكيد الموعد.':'Thank you, we have your request. We will call you to confirm the time.'; f.querySelectorAll('input:not([type=radio]),textarea').forEach(function(i){ if(i.name!=='date') i.value=''; }); })
     .catch(function(){ ok.style.color='var(--red)'; ok.innerHTML=(A?'تعذّر الإرسال الآن. أرسله عبر واتساب أو اتصل على ':'We could not send it just now. Please send it on WhatsApp or call ')+'<a href="tel:+971552865557" dir="ltr">+971 55 286 5557</a>.'; })
     .then(function(){ b.disabled=false; });
   });

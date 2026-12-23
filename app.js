@@ -12,7 +12,7 @@
   const COPY = {
     en: {
       words: ['AI solutions', 'automation', 'POS systems', 'ERP & CRM', 'networks', 'CCTV', 'Microsoft 365', 'cybersecurity'],
-      closed: 'Support desk closed · we reply next business morning',
+      closed: 'WhatsApp us any time · we reply next business morning',
       pkg: {
         cafe: { name: 'CAFÉ & KIOSK', d: 'Compact counter-service setup: POS terminal, receipt printer, Wi-Fi and cameras.' },
         rest: { name: 'RESTAURANT', d: 'Multi-terminal POS, kitchen display and printers, guest Wi-Fi, full-floor CCTV and phones.' },
@@ -27,7 +27,7 @@
     },
     ar: {
       words: ['حلول الذكاء الاصطناعي', 'الأتمتة', 'أنظمة نقاط البيع', 'تخطيط الموارد وإدارة العملاء', 'الشبكات', 'كاميرات المراقبة', 'مايكروسوفت 365', 'الأمن السيبراني'],
-      closed: 'مكتب الدعم مغلق · نرد صباح يوم العمل التالي',
+      closed: 'راسلنا على واتساب في أي وقت · نرد صباح يوم العمل التالي',
       pkg: {
         cafe: { name: 'مقهى وكشك', d: 'تجهيز مدمج للخدمة على الكاونتر: جهاز نقطة بيع وطابعة إيصالات وواي فاي وكاميرات.' },
         rest: { name: 'مطعم', d: 'نقاط بيع متعددة وشاشة وطابعات للمطبخ وواي فاي للضيوف وكاميرات تغطي الصالة وهواتف.' },
@@ -425,11 +425,45 @@
         name: d.name, company: d.company || '', email: d.email, phone: d.phone || '', interest: tp, message: d.message || '',
         lang, landing: location.href, referrer: document.referrer }) })
         .then(r => { if (!r.ok) throw new Error(String(r.status)); })
-        .then(() => { note.style.color = ''; note.textContent = COPY[lang].sent; form.reset(); })
+        .then(() => { note.style.color = ''; note.textContent = COPY[lang].sent; form.reset(); track('form_submit', { form: 'contact' }); })
         .catch(() => { note.style.color = 'var(--red)'; note.innerHTML = COPY[lang].failed; })
         .finally(() => { btn.disabled = false; });
     });
   }
+
+  /* ---------- WhatsApp opens with a first line already written ---------- */
+  (() => {
+    const h1 = $('main h1:not(.hero__title)');
+    const about = h1 ? h1.textContent.trim().replace(/\s+/g, ' ').slice(0, 70) : '';
+    const hi = lang === 'ar'
+      ? (about ? 'مرحباً آي تي أويسس، لدي سؤال عن: ' + about : 'مرحباً آي تي أويسس، لدي سؤال عن خدماتكم.')
+      : (about ? 'Hi IT Oasis, I have a question about: ' + about : 'Hi IT Oasis, I have a question about your services.');
+    $$('a[href="https://wa.me/971552865557"]').forEach(a => { a.href += '?text=' + encodeURIComponent(hi); });
+  })();
+
+  /* ---------- measuring enquiries ---------- */
+  // Put the GA4 measurement ID here (G-XXXXXXXXXX). While it is empty nothing is loaded and nothing is sent.
+  const GA_ID = '';
+  window.dataLayer = window.dataLayer || [];
+  function track(name, params = {}) {
+    try { if (window.gtag) window.gtag('event', name, params); else window.dataLayer.push({ event: name, ...params }); } catch (e) {}
+  }
+  window.itoTrack = track;
+  if (GA_ID) {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', GA_ID);
+    const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.append(g);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href');
+    const where = a.closest('.act') ? 'phone bar' : (a.closest('section[id]') || {}).id || (a.closest('footer') ? 'footer' : a.closest('header') ? 'menu' : 'page');
+    if (h.includes('wa.me/')) track('whatsapp_click', { where });
+    else if (h.startsWith('tel:')) track('call_click', { where });
+    else if (h.startsWith('mailto:')) track('email_click', { where });
+    else if (h.includes('app.itoasisgulf.com/signup')) track('trial_click', { where });
+    else if (h.includes('suite.itoasisgulf.com')) track('live_demo_click', { where });
+  });
 
   const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
 
