@@ -101,7 +101,7 @@ for f in glob.glob('lp/*.html') + glob.glob('ar/lp/*.html'):
     for a in ('styles.css', 'assets/lp.css', 'assets/lp.js'): s = re.sub(re.escape('/' + a) + r'\?v=[0-9a-f]+', f'/{a}?v={stamp(a)}', s)
     wr(f, s)
 
-PRI = {'index': '1.0', 'privacy': '0.2'}; top = {'services', 'oasis-business-suite', 'software-company-dubai', 'contact'}
+PRI = {'index': '1.0', 'privacy': '0.2'}; top = {'ai', 'services', 'oasis-business-suite', 'software-company-dubai', 'contact'}
 x = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for p in sorted(pages, key=lambda p: (p != 'index', p not in top, p)):
     for u in (path(p), arpath(p)):
