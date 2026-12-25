@@ -91,7 +91,11 @@
 
   // page transitions
   const lift = () => { cur.classList.remove('boot', 'on'); cur.classList.add('out'); };
-  setTimeout(lift, 160);
+  // speed marks: the first picture counts once it is decoded and the curtain is gone
+  const open = new Promise((r) => { cur.addEventListener('transitionend', (e) => { if (e.target === cur) r(); }); setTimeout(r, 900); });
+  setTimeout(lift, 40);
+  window.picReady = () => open.then(() => new Promise((r) => requestAnimationFrame(r))).then(() => { if (!performance.getEntriesByName('picture-ready').length) performance.mark('picture-ready'); });
+  const pic = document.querySelector('img[data-pic]'); if (pic) pic.decode().then(window.picReady).catch(() => 0);
   window.addEventListener('pageshow', (e) => { if (e.persisted) lift(); });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;

@@ -1,5 +1,6 @@
 // Home page story, driven by scroll: the marina at dusk, stepping on board, one scene per yacht, then out at sea past the skyline.
-import { THREE, createStage, makeRenderer, loadYacht, loadCity, hasWebGL, tex, bob, small } from './ocean.js';
+import { mergeGeometries } from '../vendor/utils/BufferGeometryUtils.js';
+import { THREE, createStage, makeRenderer, loadYacht, loadCity, cityMaterial, hasWebGL, tex, bob, small, mark } from './ocean.js';
 const LZ = window.LZ, T = window.T, V3 = THREE.Vector3;
 const cl = (x) => Math.min(1, Math.max(0, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, lerp = (a, b, k) => a + (b - a) * k;
 const HALF = Math.PI / 2;
@@ -42,7 +43,9 @@ function nameSprite() {
   return m;
 }
 function glowTex() { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,225,170,1)'); r.addColorStop(0.25, 'rgba(255,190,110,.45)'); r.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
+const breath = () => new Promise((r) => setTimeout(r, 60));
 
+const pierLamps = () => [0, 16, 34, 54].map((z) => { const l = new THREE.PointLight('#ffbd78', 34, 16, 1.7); l.position.set(0, 2.6, z); return l; });
 async function buildMarina() {
   const g = new THREE.Group();
   const [col, nor, rou] = await Promise.all([tex('tex/weathered_planks_diffuse.webp', { srgb: true }), tex('tex/weathered_planks_nor_gl.webp'), tex('tex/weathered_planks_rough.webp')]);
@@ -53,12 +56,18 @@ async function buildMarina() {
   for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 118), stone); e.position.set(s * 2.6, 0.98, 58); g.add(e); }
   const bulb = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.2, 1.2) }), gt = glowTex(), post = new THREE.CylinderGeometry(0.07, 0.09, 0.75, 12), cap = new THREE.CylinderGeometry(0.1, 0.1, 0.13, 12);
   const pile = new THREE.CylinderGeometry(0.2, 0.2, 4, 14);
+  // posts, lamps and piles: each kind drawn in one go
+  const at = { post: [], cap: [], pile: [] };
   for (let z = 1; z < 112; z += 7) for (const s of [-1, 1]) {
-    const p = new THREE.Mesh(post, dark); p.position.set(s * 2.25, 1.5, z); const b = new THREE.Mesh(cap, bulb); b.position.set(s * 2.25, 1.92, z); g.add(p, b);
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false })); sp.scale.setScalar(2); sp.position.copy(b.position); g.add(sp);
-    const pi = new THREE.Mesh(pile, dark); pi.position.set(s * 2.75, -0.2, z + 3.5); g.add(pi);
+    at.post.push([s * 2.25, 1.5, z]); at.cap.push([s * 2.25, 1.92, z]); at.pile.push([s * 2.75, -0.2, z + 3.5]);
   }
-  for (const z of [0, 16, 34, 54]) { const l = new THREE.PointLight('#ffbd78', 34, 16, 1.7); l.position.set(0, 2.6, z); g.add(l); }
+  const many = (geo, mat, list) => { const m = new THREE.InstancedMesh(geo, mat, list.length), M = new THREE.Matrix4(); list.forEach((q, i) => m.setMatrixAt(i, M.makeTranslation(...q))); m.frustumCulled = false; g.add(m); return m; };
+  const one = (geo, mat, list) => g.add(new THREE.Mesh(mergeGeometries(list.map((q) => geo.clone().translate(...q))), mat));
+  one(post, dark, at.post); one(cap, bulb, at.cap); one(pile, dark, at.pile);
+  // the glow around each lamp always faces the viewer
+  many(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { m: { value: gt } }, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: 'varying vec2 vU; void main(){ vU=uv; vec4 p=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.); p.xy+=position.xy; gl_Position=projectionMatrix*p; }',
+    fragmentShader: 'uniform sampler2D m; varying vec2 vU; void main(){ gl_FragColor=texture2D(m,vU);\n#include <colorspace_fragment>\n}' }), at.cap);
   // the gate
   const gate = new THREE.Group(); for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.42, 5.4, 0.42), dark); p.position.set(s * 2.75, 3.6, 0); const li = new THREE.Mesh(new THREE.BoxGeometry(0.05, 5, 0.05), bulb); li.position.set(s * 2.52, 3.6, 0.2); gate.add(p, li); }
   const beam = new THREE.Mesh(new THREE.BoxGeometry(7.4, 1.05, 0.5), dark); beam.position.set(0, 6.3, 0); const line = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.04, 0.05), bulb); line.position.set(0, 5.76, 0.2); const rim = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.05, 0.54), gold); rim.position.set(0, 6.84, 0); gate.add(beam, line, rim);
@@ -89,12 +98,14 @@ export function mountStory(sec) {
     let v = 0; const near = (a, h) => Math.max(0, 1 - Math.abs(q - a) / h); v = Math.max(near(T_YACHTS, 0.2), near(T_SEA, 0.22)); for (let i = 1; i < N; i++) v = Math.max(v, near(T_YACHTS + i * LEN.yacht, 0.13)); veil.style.opacity = Math.min(1, v * 1.7).toFixed(3);
   }
   let renderer = null; if (hasWebGL()) { try { renderer = makeRenderer(canvas, { maxDpr: small() ? 1.5 : 1.6 }); } catch (e) { renderer = null; } }
-  if (!renderer) { canvas.remove(); sec.classList.add('nogl'); wait.remove(); scene = -2; const f = () => { p = lerp(p, pTo, 0.2); ui(p); requestAnimationFrame(f); }; f(); return; }
+  if (!renderer) { canvas.remove(); sec.querySelector('source').remove(); sec.classList.add('nogl'); wait.remove(); scene = -2; const f = () => { p = lerp(p, pTo, 0.2); ui(p); requestAnimationFrame(f); }; f(); return; }
 
-  run().catch((e) => { console.warn('story', e); canvas.remove(); sec.classList.add('nogl'); wait.remove(); scene = -2; const f = () => { p = pTo; ui(p); requestAnimationFrame(f); }; f(); });
+  run().catch((e) => { console.warn('story', e); canvas.remove(); sec.querySelector('source').remove(); sec.classList.add('nogl'); wait.remove(); scene = -2; const f = () => { p = pTo; ui(p); requestAnimationFrame(f); }; f(); });
   async function run() {
-    const s = await createStage(renderer, {}), cam = s.camera; let tall = false;
-    const need = { sky: s.preload('gold', 'dusk'), city: loadCity(), aur: loadYacht('aurelia-130'), pier: buildMarina(), fonts: document.fonts ? Promise.all([document.fonts.load('500 40px Cormorant'), window.LANG === 'ar' ? document.fonts.load('700 40px Amiri', 'ي') : 0]).catch(() => 0) : 0 };
+    // the pier lamps stay in the scene (at zero) when the marina is hidden: a change in the number of lights would rebuild every shader
+    const lamps = pierLamps(), files0 = [loadYacht('aurelia-130'), buildMarina(), loadCity()]; files0.forEach((f) => f.catch(() => 0));
+    const s = await createStage(renderer, { lamps, prepare: [cityMaterial(), new THREE.MeshStandardMaterial(), new THREE.MeshBasicMaterial()] }), cam = s.camera; let tall = false;
+    const need = { sky: s.preload('gold', 'dusk'), city: files0[2].then(s.warm), aur: files0[0].then(s.warm), pier: files0[1].then(s.warm), fonts: document.fonts ? Promise.all([document.fonts.load('500 40px Cormorant'), window.LANG === 'ar' ? document.fonts.load('700 40px Amiri', 'ي') : 0]).catch(() => 0) : 0 };
     const [, city, aur, pier] = await Promise.all([need.sky, need.city, need.aur, need.pier, need.fonts]);
     const files = {}; for (const k of ['day', 'gold', 'dusk']) files[k] = null;
     city.position.set(-330, 0, -2500); s.scene.add(city); s.onNight(city.userData.setNight);
@@ -103,11 +114,11 @@ export function mountStory(sec) {
     const berth = [put(aur, 0, -23.5, HALF)];
     const side = [['falak-95', 1, 27], ['mahara-60', 1, 13], ['layali-75', -1, 24], ['dana-55', -1, 11]];
     // the neighbours arrive a moment later, so the first picture is quick
-    const later = side.map(([id, d, z], i) => () => loadYacht(id).then((y) => { const L = LZ.yacht(id).m; berth.push(put(y, d * (3.6 + L / 2), z, d > 0 ? 0 : Math.PI)); shadowKey = ''; }));
+    const later = side.map(([id, d, z]) => () => loadYacht(id).then((y) => s.ease(y)).then((y) => { const L = LZ.yacht(id).m; berth.push(put(y, d * (3.6 + L / 2), z, d > 0 ? 0 : Math.PI)); shadowKey = ''; }));
 
     // yachts for the single scenes
     const solo = new THREE.Group(), name = nameSprite(); solo.add(name); s.scene.add(solo); const yachts = {}; let shown = -1;
-    const get = (id) => { if (!yachts[id]) { yachts[id] = { g: null }; loadYacht(id).then((g) => { const h = new THREE.Group(); h.add(g); h.visible = false; g.userData.setNight(0.35); solo.add(h); yachts[id].g = h; yachts[id].y = g; yachts[id].top = new THREE.Box3().setFromObject(g).max.y; shown = -1; }).catch(() => { yachts[id] = null; }); } return yachts[id]; };
+    const get = (id) => { if (!yachts[id]) { yachts[id] = { g: null }; loadYacht(id).then((g) => s.ease(g)).then((g) => { const h = new THREE.Group(); h.add(g); h.visible = false; g.userData.setNight(0.35); solo.add(h); yachts[id].g = h; yachts[id].y = g; yachts[id].top = new THREE.Box3().setFromObject(g).max.y; shown = -1; }).catch(() => { yachts[id] = null; }); } return yachts[id]; };
     document.addEventListener('lz:lang', () => { shown = -1; });
 
     const cp = new THREE.CatmullRomCurve3([[2.5, 9.5, 97], [0.5, 3.8, 76], [0, 2.75, 52], [0.3, 2.8, 26], [-0.6, 5.2, 6], [-4.4, 9.6, 1], [-8.4, 13.4, -10], [-5.2, 13.2, -20], [0, 11.6, -20.4], [0, 10.9, -21.2]].map((v) => new V3(...v)), false, 'centripetal');
@@ -115,21 +126,28 @@ export function mountStory(sec) {
     const pos = new V3(), look = new V3(), box = new THREE.Box3(); let shadowKey = '', mode = '';
     const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; tall = w / h < 0.85; cam.fov = tall ? 52 : 36; s.resize(w, h); };
     new ResizeObserver(size).observe(canvas); size();
-    let vis = true, raf = 0, last = 0, slow = 0, dpr = renderer.getPixelRatio(); const kick = () => { if (vis && !document.hidden && !raf) raf = requestAnimationFrame(frame); };
+    let open = false, vis = true, raf = 0, last = 0, slow = 0, dpr = renderer.getPixelRatio(); const kick = () => { if (open && vis && !document.hidden && !raf) raf = requestAnimationFrame(frame); };
     new IntersectionObserver((e) => { document.body.classList.toggle('in-story', e[0].isIntersecting); }, { rootMargin: '-50% 0px' }).observe(sec);
     new IntersectionObserver((e) => { vis = e[0].isIntersecting; kick(); }).observe(sec); document.addEventListener('visibilitychange', kick);
     const sky = async (a, b, mix, az, tag) => { if (!s.ready(a) || !s.ready(b)) { await s.preload(a, b); } await s.setSky(a, b, mix, az); };
     let skyTag = '', skyBusy = false; const setSky = (a, b, mix, az, studio, glow, gaz) => { const tag = [a, b, Math.round(mix * 40), az, studio, glow].join(); s.studio(studio, glow, gaz); if (tag === skyTag || skyBusy) return; skyBusy = true; skyTag = tag; sky(a, b, mix, az).finally(() => { skyBusy = false; }); };
 
+    // one file after the other, each made ready in the background. The yachts further down only start once the visitor scrolls.
+    async function more() {
+      await s.ease(name); solo.add(name); // the big name behind each yacht
+      for (const f of later) { await f().catch(() => 0); await breath(); }
+      while (pTo < 0.15) await new Promise((r) => addEventListener('scroll', r, { once: true, passive: true }));
+      for (const x of SCENES) { get(x.id); await breath(); while (yachts[x.id] && !yachts[x.id].g) await breath(); }
+    }
     function frame(now) {
       raf = 0; if (!vis || document.hidden) return; raf = requestAnimationFrame(frame);
       const t = now / 1000, dt = Math.min(0.1, t - last || 0.016); last = t;
       if (dt > 0.036) { if (++slow > 45 && dpr > 1) { dpr = Math.max(1, dpr - 0.2); renderer.setPixelRatio(dpr); size(); slow = 0; } } else slow = Math.max(0, slow - 1);
       p = Math.abs(pTo - p) > 2.5 ? pTo : lerp(p, pTo, 1 - Math.pow(0.006, dt)); ui(p); const w = scene; view(w, p, t);
-      s.render(t); if (!sec.classList.contains('live')) { sec.classList.add('live'); setTimeout(() => later.reduce((q, f) => q.then(f).catch(() => 0), Promise.resolve()).then(() => SCENES.forEach((x, i) => setTimeout(() => get(x.id), i * 250))), 150); }
+      s.render(t); if (!sec.classList.contains('live')) { sec.classList.add('live'); requestAnimationFrame(() => mark('3d-ready')); setTimeout(more, 150); }
     }
     function view(w, q, t) {
-      const inM = w < 2, inY = w >= 2 && w < 2 + N; marina.visible = inM; city.visible = !inY; solo.visible = !inM; name.visible = inY;
+      const inM = w < 2, inY = w >= 2 && w < 2 + N; marina.visible = inM; lamps.forEach((l) => { l.intensity = inM ? 34 : 0; }); city.visible = !inY; solo.visible = !inM; name.visible = inY;
       if (cam.view) cam.clearViewOffset();
       if (inM) {
         const u = cl(q / T_YACHTS); cp.getPoint(Math.min(1, u * 1.02), pos); lp.getPoint(Math.min(1, u * 1.02), look); if (tall && u < 0.5) pos.x *= 0.4; if (!tall) look.x -= 13 * (window.LANG === 'ar' ? -1 : 1) * (1 - sm(q / 0.9)); const fv = (tall ? 52 : 36) + (tall ? 4 : 9) * sm((u - 0.6) / 0.3); if (Math.abs(cam.fov - fv) > 0.05) { cam.fov = fv; cam.updateProjectionMatrix(); }
@@ -160,6 +178,8 @@ export function mountStory(sec) {
       }
       if (mode !== sec.dataset.scene) { mode = sec.dataset.scene; if (mode === 'yacht') Object.values(yachts).forEach((o) => o && o.y && o.y.userData.setNight(0.35)); }
     }
-    await s.setSky('gold', 'dusk', 0.62, -1.95); window.__story = { s, view, jump: (x) => { p = pTo = x; }, get p() { return p; }, yachts, T_END }; wait.remove(); kick();
+    await s.setSky('gold', 'dusk', 0.62, -1.95); await s.early; window.__story = { s, view, jump: (x) => { p = pTo = x; }, get p() { return p; }, yachts, T_END }; 
+    // draw the first view under the still picture and let the graphics chip finish it, then show it
+    size(); p = pTo; ui(p); for (let i = 0; i < 2; i++) { view(scene, p, 0); s.render(0); await s.settled(); } wait.remove(); open = true; kick();
   }
 }

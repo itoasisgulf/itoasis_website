@@ -1,5 +1,5 @@
 // Interactive 3D tour on the real yacht model: turn it, cut it open deck by deck, change the light.
-import { THREE, createStage, makeRenderer, loadYacht, loadCity, hasWebGL, bob } from './ocean.js';
+import { THREE, createStage, makeRenderer, loadYacht, loadCity, cityMaterial, hasWebGL, bob, mark } from './ocean.js';
 import { DECKS, buildDeck } from './interior.js';
 
 const T = (k, v) => (window.T ? window.T(k, v) : k), LZ = window.LZ;
@@ -10,30 +10,37 @@ export function mountViewer(el, opts = {}) {
   const o = Object.assign({ embed: false, time: 0, deck: null }, opts);
   if (!hasWebGL()) { el.classList.add('v3d-off'); el.innerHTML = `<p class="v3d-msg" data-i="v_nogl">${T('v_nogl')}</p>`; return null; }
   el.classList.add('v3d'); if (o.embed) el.classList.add('embed');
+  const old = el.querySelector('.v3d-poster'); // the page may already show the picture
   el.innerHTML = `<img class="v3d-poster" alt=""><canvas></canvas><div class="v3d-labels"></div>
     <div class="v3d-hint"><span data-i="v_hint">${T('v_hint')}</span></div>
     <div class="v3d-light" role="group"></div><div class="v3d-decks" role="group"></div>
     <aside class="v3d-panel" hidden></aside><div class="v3d-load"><i></i><span data-i="v_loading">${T('v_loading')}</span></div>`;
-  const $ = (s) => el.querySelector(s), canvas = $('canvas'), labels = $('.v3d-labels'), elDecks = $('.v3d-decks'), elPanel = $('.v3d-panel'), elLight = $('.v3d-light'), elLoad = $('.v3d-load'), poster = $('.v3d-poster');
+  const $ = (s) => el.querySelector(s), canvas = $('canvas'), labels = $('.v3d-labels'), elDecks = $('.v3d-decks'), elPanel = $('.v3d-panel'), elLight = $('.v3d-light'), elLoad = $('.v3d-load'), poster = old || $('.v3d-poster');
+  if (old) $('.v3d-poster').replaceWith(old);
   let renderer; try { renderer = makeRenderer(canvas, { clip: true }); } catch (e) { el.classList.add('v3d-off'); el.innerHTML = `<p class="v3d-msg">${T('v_nogl')}</p>`; return null; }
 
-  let stage = null, Y = null, sel = -1, time = o.time, timeTo = o.time, skyKey = '', skyBusy = false, visible = true, raf = 0, last = 0, lastTouch = 0, auto = true, job = 0, shift = 0, slow = 0;
+  let stage = null, Y = null, sel = -1, time = o.time, timeTo = o.time, skyKey = '', skyBusy = false, visible = true, raf = 0, last = 0, lastTouch = 0, auto = true, job = 0, shift = 0, slow = 0, cityIn = 1;
   const cam = { th: -0.62, ph: 0.09, r: 60, ty: 4 }, to = { ...cam };
   const aspect = () => el.clientWidth / Math.max(1, el.clientHeight), HF = Math.tan(17 * Math.PI / 180);
   const fitR = (L, k = 1.12) => Math.max(L * 1.35, L * k / (2 * HF * aspect()));
 
   async function setYacht(spec) {
-    const my = ++job; poster.src = `assets/img/${spec.id}-hero.webp`; elLoad.hidden = false; el.classList.remove('ready', 'inside'); elPanel.hidden = true; labels.innerHTML = '';
+    const my = ++job; const pic = `assets/img/${spec.id}-view${aspect() < 0.9 ? '-tall' : ''}.webp`; if (poster.getAttribute('src') !== pic) poster.src = pic; elLoad.hidden = false; el.classList.remove('ready', 'inside'); elPanel.hidden = true; labels.innerHTML = '';
     try {
-      if (!stage) { stage = await createStage(renderer, {}); await stage.preload(TIMES[Math.floor(time)]); size(); }
-      const whole = await loadYacht(spec.id); if (my !== job) return;
+      const file = loadYacht(spec.id).then(async (y) => { while (!stage) await new Promise((r) => setTimeout(r, 15)); return stage.warm(y); }); file.catch(() => 0); // yacht, sky and water load side by side
+      if (!stage) { const st = await createStage(renderer, { prepare: [cityMaterial(true), new THREE.MeshStandardMaterial({ transparent: true })] }); stage = st; size(); }
+      await sky(); const whole = await file; if (my !== job) return;
+      await stage.early; if (my !== job) return;
       if (Y) { stage.scene.remove(Y.group); }
       const box = new THREE.Box3().setFromObject(whole), L = spec.m, plan = LZ.deckPlan(spec), decks = DECKS[spec.id].map((d, i) => ({ ...d, key: plan[i].key, rooms: plan[i].rooms, cap: plan[i].cap, capKind: plan[i].capKind }));
       const group = new THREE.Group(); group.add(whole); stage.scene.add(group);
       Y = { spec, L, box, whole, group, decks, parts: null, low: null, high: null, lift: 0, spread: 0, night: -1 };
       stage.W.uBoat.value.set(0, 0, 1, 0); stage.W.uBoatSize.value.set(L * 0.94, spec.beam);
-      sel = -1; buildUI(); select(-1, true); cam.r = to.r * 1.35; cam.th = to.th - 0.7; elLoad.hidden = true; el.classList.add('ready'); kick();
-      if (!stage.city) { stage.city = true; loadCity().then((c) => { c.position.set(-300, 0, -2700); stage.scene.add(c); stage.onNight(c.userData.setNight); }).catch(() => 0); }
+      sel = -1; buildUI(); select(-1, true); 
+      // same angle as the still picture, so one melts into the other
+      to.th = cam.th = -0.62; lastTouch = performance.now(); last = 0; renderer.toneMappingExposure = 1.05 + 0.25 * Math.min(1, time / 2.2); draw(performance.now()); await stage.settled(); if (my !== job) return;
+      elLoad.hidden = true; el.classList.add('ready'); requestAnimationFrame(() => mark('3d-ready')); kick();
+      if (!stage.city) { stage.city = true; loadCity(true).then((c) => stage.warm(c)).then((c) => { cityIn = 0; stage.city = c; c.userData.fade(0); c.position.set(-300, 0, -2700); stage.scene.add(c); stage.onNight(c.userData.setNight); }).catch(() => 0); }
     } catch (e) {
       if (my !== job) return; console.warn('viewer', e); elLoad.innerHTML = `<span>${T('v_fail')}</span><button type="button" class="btn sm">${T('v_retry')}</button>`;
       elLoad.querySelector('button').onclick = () => { elLoad.innerHTML = `<i></i><span>${T('v_loading')}</span>`; setYacht(spec); };
@@ -113,18 +120,21 @@ export function mountViewer(el, opts = {}) {
   const kick = () => { if (visible && !document.hidden && !raf && Y) raf = requestAnimationFrame(frame); };
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; kick(); }, { threshold: 0.01 }).observe(el); document.addEventListener('visibilitychange', kick);
   function sky() {
-    if (skyBusy) return; const q = Math.round(time * 16) / 16, i = Math.min(2, Math.floor(q)), m = q - i, inside = sel !== -1, key = q + (inside ? 'i' : ''); if (key === skyKey) return; skyBusy = true; const az = lerp(2.55, 3.95, Math.min(1, q));
-    (m > 0.001 ? stage.setSky(TIMES[i], TIMES[i + 1], m, az) : stage.setSky(TIMES[i], TIMES[i], 0, az)).then(() => { skyKey = key; if (Y) Y.shadow = ''; }).catch(() => 0).finally(() => { skyBusy = false; });
+    if (skyBusy) return null; const q = Math.round(time * 16) / 16, i = Math.min(2, Math.floor(q)), m = q - i, inside = sel !== -1, key = q + (inside ? 'i' : ''); if (key === skyKey) return null; skyBusy = true; const az = lerp(2.55, 3.95, Math.min(1, q));
+    return (m > 0.001 ? stage.setSky(TIMES[i], TIMES[i + 1], m, az) : stage.setSky(TIMES[i], TIMES[i], 0, az)).then(() => { skyKey = key; if (Y) Y.shadow = ''; }).catch(() => 0).finally(() => { skyBusy = false; });
   }
   const tmp = new V3();
   function frame(now) {
-    raf = 0; if (!visible || document.hidden || !Y) return; raf = requestAnimationFrame(frame);
+    raf = 0; if (!visible || document.hidden || !Y) return; raf = requestAnimationFrame(frame); draw(now);
+  }
+  function draw(now) {
     const t = now / 1000, dt = Math.min(0.06, t - last || 0.016); last = t; const k = 1 - Math.pow(0.0025, dt), S = stage, c = S.camera;
     if (dt > 0.04) { if (++slow > 40 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - 0.25)); size(); slow = 0; } } else slow = Math.max(0, slow - 1);
     if (auto && now - lastTouch > 2500) to.th += dt * 0.1;
     for (const q of ['th', 'ph', 'r', 'ty']) cam[q] = lerp(cam[q], to[q], k);
     if (Math.abs(time - timeTo) > 0.004) time = lerp(time, timeTo, 1 - Math.pow(0.06, dt)); else time = timeTo; sky();
     const inside = sel !== -1, n = Math.max(0, Math.min(1, time / 2.2)); if (Math.abs(n - Y.night) > 0.01) { Y.night = n; [Y.whole, Y.low, Y.high, ...(Y.parts || [])].forEach((p) => p && p.userData.setNight(n)); }
+    if (cityIn < 1) { cityIn = Math.min(1, cityIn + dt * 1.4); S.city.userData.fade(cityIn); }
     // which pieces show
     const x = sel === 'x' && Y.parts, cut = sel >= 0 && Y.low && Y.cut === sel; Y.spread = lerp(Y.spread, x ? 1 : 0, 1 - Math.pow(0.02, dt)); if (cut) Y.lift = Math.min(1, lerp(Y.lift, 1.06, 1 - Math.pow(0.02, dt))); const spreading = Y.parts && (x || Y.spread > 0.02) && !cut;
     Y.whole.visible = !cut && !spreading; if (Y.low) { Y.low.visible = !!cut; Y.high.visible = !!cut && Y.lift < 0.9; if (cut) { const h = Y.decks[sel].c; Y.low.userData.cut(-30, h, 0); Y.high.userData.cut(h, 60, Y.lift * Y.L * 0.75); } }
@@ -141,7 +151,7 @@ export function mountViewer(el, opts = {}) {
     S.render(t);
     if (cut && labels.children.length && Y.decks[sel].g) Y.decks[sel].g.userData.pos.forEach((p, i) => { const s = labels.children[i]; if (!s) return; tmp.copy(p).project(c); s.style.transform = `translate(${((tmp.x + 1) / 2 * W).toFixed(1)}px,${((1 - tmp.y) / 2 * Hh).toFixed(1)}px)`; s.style.opacity = tmp.z < 1 && Y.lift > 0.35 ? 1 : 0; });
   }
-  const api = { setYacht, select, get yacht() { return Y; }, get sel() { return sel; }, get stage() { return stage; }, cam: to, renderer }; el._viewer = api;
+  const api = { setYacht, select, get yacht() { return Y; }, get sel() { return sel; }, get stage() { return stage; }, cam: to, renderer, hold() { lastTouch = Infinity; } }; el._viewer = api;
   setYacht(o.spec || LZ.YACHTS[0]).then(() => { if (o.deck != null) setTimeout(() => select(o.deck), 700); });
   return api;
 }

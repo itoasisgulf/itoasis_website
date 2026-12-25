@@ -7,31 +7,34 @@
     const draw = () => { $('#cbody').innerHTML = '<div class="empty" style="margin-top:120px"><h1 class="d3" style="margin-bottom:10px">' + t('c_none') + '</h1><p class="mut" style="margin-bottom:20px">' + t('c_none_p') + '</p><a class="btn solid" href="inventory">' + t('h_b1') + '</a></div>'; };
     draw(); document.addEventListener('ov:lang', draw); return;
   }
-  const img = $('#cimg'); let view = 'hero', stage = null, eng = null, fin = { down: 25, term: 48 };
+  let off360 = () => {}; const img = $('#cimg'); let view = 'hero', stage = null, eng = null, fin = { down: 25, term: 48 };
   const RATE = 4.99, LIST = car.status === 'reserved' || car.status === 'wait', NEWC = car.status === 'wait', cnt = (v, d) => (v ? '<span data-count="' + v + '"' + (d ? ' data-dec="' + d + '"' : '') + '>0</span>' : '<span style="font-size:.42em;white-space:nowrap">' + t('tbc') + '</span>');
   function monthly() { const P = car.price * (1 - fin.down / 100), r = RATE / 1200, n = fin.term; return P * r / (1 - Math.pow(1 + r, -n)); }
   function setView(v) {
     view = v; $$('#thumbs button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
     if (v === '360') return open360();
-    $('#ccv').hidden = true; img.style.opacity = 0; const im = new Image(); im.onload = () => { img.src = im.src; img.style.opacity = 1; }; im.src = OV.img(car, v);
+    $('#ccv').hidden = true; off360(); img.style.opacity = 0; const im = new Image(); im.onload = () => { img.src = im.src; img.style.opacity = 1; }; im.src = OV.img(car, v);
   }
   function open360() {
     const cv = $('#ccv'); cv.hidden = false;
-    if (stage) { stage.resize(); if (stage.car) img.style.opacity = 0; return; }
+    if (stage || cv.dataset.on) { if (stage) stage.resize(); if (stage && stage.car) img.style.opacity = 0; return; } cv.dataset.on = 1;
+    const small = innerWidth < innerHeight, ld = $('#cload'); cv.classList.add('wait'); ld.classList.remove('off'); OV.grab(OV.url3d.model(car.m3)).catch(() => {}); OV.toast(t('c_drag'));
+    // the same car from the same side stands in until the live one is ready
+    const still = OV.still($('#chero'), car.m3, { fitY: 0.8, sy: small ? -0.05 : 0.04, before: cv }); if (still) still.ready().then(() => { if (view === '360') img.style.opacity = 0; }).catch(() => {});
+    const bad = () => { ld.classList.add('off'); if (stage) { stage.dispose(); stage = null; } delete cv.dataset.on; if (view === '360') setView('hero'); OV.toast(t('c_no3d')); };
+    off360 = () => { if (still) still.off(); };
     import('./car3d.js').then(({ Stage }) => {
-      stage = new Stage(cv, { lockY: true, auto: 0.25, az: 0.8, el: 0.14 });
-      OV.stage = stage; stage.shift.set(0, innerWidth < innerHeight ? -0.05 : 0.04); stage.lights(1);
-      const ld = $('#cload'); ld.classList.remove('off'); cv.addEventListener('ov:load', (e) => { $('i', ld).style.width = e.detail * 100 + '%'; ld.classList.toggle('off', e.detail >= 1); });
-      stage.setCar({ id: car.m3, paint: car.paint }).catch(() => { ld.classList.add('off'); cv.hidden = true; img.style.opacity = 1; OV.toast(t('c_no3d')); });
-      stage.afterRender = () => { if (view === '360') img.style.opacity = 0; stage.afterRender = null; };
-      OV.toast(t('c_drag'));
-    }).catch(() => { cv.hidden = true; OV.toast(t('c_no3d')); });
+      stage = new Stage(cv, { lockY: true, auto: 0.25, az: 0.8, el: 0.14 }); OV.stage = stage; stage.shift.set(0, small ? -0.05 : 0.04); stage.lights(1);
+      cv.addEventListener('ov:load', (e) => { $('i', ld).style.width = e.detail * 100 + '%'; ld.classList.toggle('off', e.detail >= 1); });
+      cv.addEventListener('ov:ready', () => { cv.classList.remove('wait'); off360(); if (view === '360') img.style.opacity = 0; });
+      return stage.setCar({ id: car.m3, paint: car.paint });
+    }).catch(bad);
   }
   function head() {
     document.title = OV.name(car) + ' | Orvane';
     $('#ctags').innerHTML = (car.status === 'new' ? '<span class="tag hot">' + t('st_new') + '</span>' : LIST ? '<span class="tag">' + t(car.status === 'wait' ? 'st_wait' : 'st_res') + '</span>' : '<span class="tag"><i></i>' + t('st_show') + '</span>') + '<span class="tag">' + t('b_' + car.body) + '</span><span class="tag ltr">' + car.year + '</span>';
     $('#cmake').textContent = car.make; $('#cname').textContent = car.model; $('#cprice').innerHTML = OV.aed(car.price);
-    $('#thumbs').innerHTML = OV.VIEWS.map((v) => '<button data-v="' + v + '" class="' + (v === view ? 'on' : '') + '" aria-label="' + t('c_photo') + '"><img src="' + OV.img(car, v) + '" alt="" loading="lazy"></button>').join('') + '<button class="t360 ' + (view === '360' ? 'on' : '') + '" data-v="360">360&deg;</button>';
+    $('#thumbs').innerHTML = OV.VIEWS.map((v) => '<button data-v="' + v + '" class="' + (v === view ? 'on' : '') + '" aria-label="' + t('c_photo') + '"><img src="' + OV.img(car, v + '_s') + '" alt="" width="240" height="150" loading="lazy"></button>').join('') + '<button class="t360 ' + (view === '360' ? 'on' : '') + '" data-v="360">360&deg;</button>';
     $$('#thumbs button').forEach((b) => b.onclick = () => setView(b.dataset.v));
   }
   function body() {
@@ -76,7 +79,9 @@
   }
   const stop = () => { if (eng) { eng.stop(); eng = null; } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); }); addEventListener('pagehide', stop);
-  img.src = OV.img(car); img.alt = OV.name(car);
+  img.src = OV.img(car); img.alt = OV.name(car); img.decode().then(OV.shown).then(() => OV.mark('picture-ready')).catch(() => {});
+  // once the page is calm, fetch the 3D quietly so the 360 view opens at once
+  if (!OV.lite) addEventListener('load', () => setTimeout(() => { OV.mods(); OV.warm(car.m3, { low: 1 }); }, 1200));
   head(); body();
   document.addEventListener('ov:lang', () => { stop(); head(); body(); });
 })();

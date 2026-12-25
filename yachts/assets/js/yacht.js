@@ -1,10 +1,9 @@
 // Yacht detail page: live rendered gallery, 3D tour, specs, crew and what is included.
 import { paintAll, card } from './stills.js';
-import { mountViewer } from './viewer.js';
 const LZ = window.LZ, T = window.T, app = document.getElementById('app');
 const y = LZ.yacht(new URLSearchParams(location.search).get('id'));
 const VIEWS = ['hero', 'decks', 'sunset', 'aerial', 'night', 'side', 'stern'];
-let viewer = null, lb = null, li = 0;
+let lb = null, li = 0;
 function crewList() {
   const roles = ['captain', 'mate', 'host', 'chef', 'eng', 'deck', 'deck', 'host', 'deck', 'chef', 'deck'].slice(0, y.crew), yrs = [16, 9, 11, 14, 12, 5, 4, 7, 6, 8, 3];
   return roles.map((r, i) => `<div><i>${i + 1}</i><b>${T('cr_' + r)}</b><span>${T('cr_years', { n: yrs[i] })}</span></div>`).join('');
@@ -44,9 +43,10 @@ function draw() {
   <div class="lightbox" id="lb"><img alt=""><button type="button" class="x" aria-label="${T('close')}">×</button><button type="button" class="p" aria-label="‹">‹</button><button type="button" class="n" aria-label="›">›</button></div>`;
   document.body.classList.add('has-bar');
   paintAll(); window.reveal();
-  viewer = null;
   const vEl = document.getElementById('viewer');
-  new IntersectionObserver((en, o) => { if (en[0].isIntersecting && !viewer) { o.disconnect(); viewer = mountViewer(vEl, { spec: y, embed: true }); } }, { rootMargin: '300px' }).observe(vEl);
+  // the 3D tour further down is made ready quietly as soon as the first picture is on screen
+  const go = () => import('./viewer.js').then((m) => { if (vEl.isConnected) m.mountViewer(vEl, { spec: y, embed: true }); });
+  const hero = app.querySelector('.yhero img'); (hero.decode ? hero.decode() : Promise.resolve()).catch(() => 0).then(() => window.picReady()).then(go);
   vEl.style.minHeight = '460px';
   lb = document.getElementById('lb');
 }

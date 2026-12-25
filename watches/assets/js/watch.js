@@ -1,6 +1,6 @@
 // Watch detail: 3D viewer, specs, actions, wrist preview.
-import { Watch, Stage, fontsReady, hasGL } from './watch3d.js';
-import { card, thumbs, still } from './cards.js';
+import { card, thumbs, still, hasGL, seen } from './cards.js';
+const engine = hasGL ? import('./watch3d.js') : null; if (engine) engine.catch(() => {});
 const DM = window.DM, $ = DM.$, $$ = DM.$$, qs = new URLSearchParams(location.search);
 const w = DM.byId(qs.get('id') || '') || null;
 const VIEWS = { front: { yaw: 0, pitch: 0 }, angle: { yaw: .55, pitch: .28 }, side: { yaw: 1.42, pitch: .08 }, back: { yaw: Math.PI, pitch: .12 }, inside: { yaw: -1.05, pitch: .14, dist: 275, ex: 1 }, night: { yaw: .25, pitch: .15, lume: 1 } };
@@ -13,7 +13,7 @@ if (!w) {
 } else {
   DM.current = w; shell(); info(); if (w.v.body === 'pocket') $('#wrist').remove(); wrist(); similar(); setTitle();
   document.addEventListener('dm:lang', () => { info(); views(); wrist(); similar(); setTitle(); });
-  if (hasGL) fontsReady().then(boot); else $('#viewer').insertAdjacentHTML('beforeend', `<div class="nogl">${DM.t('nogl')}</div>`);
+  seen($('#viewer .poster')); if (hasGL) boot(); else nogl();
   if (location.hash === '#wrist' && $('#wrist')) setTimeout(() => $('#wrist').scrollIntoView(), 500);
 }
 function setTitle() { if (w) document.title = DM.name(w) + ' | Dar Miqat (' + DM.t('demo') + ')'; }
@@ -29,11 +29,12 @@ function go(v) {
   st.to({ yaw: base + o.yaw, pitch: o.pitch, dist: o.dist || 192 }); st.vel = 0; st.idle = 0; exT = o.ex || 0; st.setLume(!!o.lume); $('#viewer').classList.toggle('night', !!o.lume);
   $$('#views .chip').forEach(c => c.classList.toggle('on', c.dataset.v === v));
 }
+const nogl = () => { if (!$('.nogl')) $('#viewer').insertAdjacentHTML('beforeend', `<div class="nogl">${DM.t('nogl')}</div>`); };
 async function boot() {
-  try { st = new Stage($('#cv'), { auto: .26, onDrag: () => $('#vhint').classList.add('off') }); } catch (e) { return; }
-  try { wm = await Watch.load(w.v); } catch (e) { $('#vhint').textContent = ''; return; } await st.envReady; st.setWatch(wm); $('#viewer').classList.add('ready'); st.snap({ yaw: -1.6, pitch: .5, dist: 260 }); st.to({ yaw: VIEWS.angle.yaw, pitch: VIEWS.angle.pitch, dist: 192 });
+  let E, m, gl = false; try { E = await engine; const s = new E.Stage($('#cv'), { auto: .26, onDrag: () => $('#vhint').classList.add('off') }); gl = true; m = await E.Watch.load(w.v); await s.prep(m); st = s; } catch (e) { $('#vhint').textContent = ''; if (!gl) nogl(); return; }
+  wm = m; st.setWatch(wm); const po = w.v.body === 'pocket'; st.snap({ yaw: .42, pitch: .2, dist: po ? 196 : 200, x: po ? 2 : 4 }); // exactly where the still picture is, then live
   st.o.onFrame = (t, dt) => { if (Math.abs(exT - ex) > .001) { ex += (exT - ex) * Math.min(1, dt * 3.2); wm.setExplode(ex); } };
-  st.start();
+  st.render(); st.to({ x: 0 }); go(view); st.start(); requestAnimationFrame(() => { $('#viewer').classList.add('ready'); E.mark('3d-ready'); });
 }
 function info() {
   const c = w.cond === 'new';

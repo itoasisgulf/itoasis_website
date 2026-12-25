@@ -1,5 +1,6 @@
 // Atelier: configure the watch in 3D, engrave the caseback, hear it tick.
-import { Watch, Stage, fontsReady, hasGL } from './watch3d.js';
+import { hasGL, seen } from './cards.js';
+const engine = hasGL ? import('./watch3d.js') : null; if (engine) engine.catch(() => {}); seen(document.querySelector('#viewer .poster'));
 const DM = window.DM, $ = DM.$, $$ = DM.$$, qs = new URLSearchParams(location.search);
 const base = DM.byId(qs.get('id') || '') || DM.byId('DM-1005');
 const S = Object.assign({}, base.v, { brand: 'Dar Miqat', line: 'Atelier', serial: 'A001', water: '100 M', subColor: null, handsMetal: null }); delete S.subColor; delete S.handsMetal;
@@ -44,7 +45,8 @@ function animPrice() {
   const f = n => { const k = Math.min(1, (n - t0) / 600), e = 1 - Math.pow(1 - k, 3); const p = $('#pv'); if (p) p.textContent = DM.num(Math.round((from + (to - from) * e) / 100) * 100); if (k < 1) requestAnimationFrame(f); }; if (el) requestAnimationFrame(f);
 }
 function turn(v) { if (!st) return; const o = VIEWS[v], base = Math.round((st.tg.yaw - o.yaw) / (Math.PI * 2)) * Math.PI * 2; st.to({ yaw: base + o.yaw, pitch: o.pitch }); st.vel = 0; st.idle = 0; }
-function rebuild() { if (wm) { wm.set(Object.assign({}, S, { engraving: eng })); st.vel = .02; } }
+let late = false; // a choice made before the 3D was there
+function rebuild() { if (!wm) late = true; else { wm.set(Object.assign({}, S, { engraving: eng })); st.vel = .02; } }
 
 $('#opts').addEventListener('click', e => {
   const b = e.target.closest('[data-k]');
@@ -87,12 +89,14 @@ function request() {
   DM.bindForm(b.querySelector('form'), { host: b, okT: 'at_okT', okP: 'at_okP', extra: () => rows });
 }
 panel(); document.addEventListener('dm:lang', () => { const sc = scrollY; panel(); scrollTo(0, sc); });
-if (!hasGL) $('#viewer').insertAdjacentHTML('beforeend', `<div class="nogl">${DM.t('nogl')}</div>`);
-else fontsReady().then(async () => {
-  try { st = new Stage($('#cv'), { auto: .22, onDrag: () => $('#vhint').classList.add('off') }); } catch (e) { return; }
-  try { wm = await Watch.load(Object.assign({}, S, { engraving: eng })); } catch (e) { return; } await st.envReady; st.setWatch(wm); $('#viewer').classList.add('ready'); st.snap({ yaw: -1.4, pitch: .5, dist: 260 }); st.to({ yaw: .55, pitch: .28, dist: 192 });
+const nogl = () => $('#viewer').insertAdjacentHTML('beforeend', `<div class="nogl">${DM.t('nogl')}</div>`);
+if (!hasGL) nogl();
+else (async () => {
+  let E, m, gl = false; try { E = await engine; const s = new E.Stage($('#cv'), { auto: .22, onDrag: () => $('#vhint').classList.add('off') }); gl = true; m = await E.Watch.load(Object.assign({}, S, { engraving: eng })); await s.prep(m); st = s; } catch (e) { if (!gl) nogl(); return; }
+  wm = m; st.setWatch(wm); st.snap({ yaw: .42, pitch: .2, dist: 200, x: 4 }); // exactly where the still picture is, then live
   st.o.onFrame = (t, dt) => { if (Math.abs(exT - ex) > .001) { ex += (exT - ex) * Math.min(1, dt * 3.2); wm.setExplode(ex); } };
-  st.start();
-  if (location.hash === '#engrave') setTimeout(() => { $('#engrave').scrollIntoView({ block: 'center' }); turn('back'); }, 600);
-});
+  st.render(); st.to({ yaw: .55, pitch: .28, dist: 192, x: 0 }); st.start(); requestAnimationFrame(() => { $('#viewer').classList.add('ready'); E.mark('3d-ready'); });
+  if (late) rebuild(); if (eng.text) { wm.setEngraving(eng.text, eng.font); turn('back'); } else if (location.hash === '#engrave') turn('back');
+})();
+if (location.hash === '#engrave') setTimeout(() => $('#engrave').scrollIntoView({ block: 'center' }), 600);
 addEventListener('pagehide', () => tickSound(false));

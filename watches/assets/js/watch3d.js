@@ -1,8 +1,8 @@
 // 3D watches: licensed glTF models (see docs/credits.md), recoloured, re-dialled and animated here.
 import * as T from 'three';
 import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
-import { RGBELoader } from '../vendor/loaders/RGBELoader.js';
 import { MeshoptDecoder } from '../vendor/libs/meshopt_decoder.module.js';
+export { hasGL } from './cards.js';
 
 const BASE = new URL('../', import.meta.url).href, TAU = Math.PI * 2;
 export const METALS = {
@@ -14,17 +14,21 @@ const lum = hex => { const c = new T.Color(hex); return .2126 * c.r + .7152 * c.
 const cv = n => { const c = document.createElement('canvas'); c.width = c.height = n; return c; };
 const tex = (c, flip = true) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.flipY = flip; return t; };
 
-export const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2')); } catch (e) { return false; } })();
-export function fontsReady() {
-  if (!document.fonts) return Promise.resolve();
-  const want = Promise.all([document.fonts.load('600 40px "Cormorant Garamond"'), document.fonts.load('500 italic 40px "Cormorant Garamond"'), document.fonts.load('700 40px "Manrope"'), document.fonts.load('700 40px "Amiri"', '١٢')]).catch(() => {});
-  return Promise.race([want, new Promise(r => setTimeout(r, 1800))]);
-}
+const nap = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); }); // lets the page breathe between heavy steps
+const calm = fn => window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 300);
+export const mark = n => { if (!performance.getEntriesByName(n).length) performance.mark(n); };
+
+// only the lettering a watch really uses
+const face = (f, t) => document.fonts ? Promise.race([document.fonts.load(f, t).catch(() => {}), new Promise(r => setTimeout(r, 1800))]) : Promise.resolve();
+export const fontsReady = s => Promise.all([face('600 40px "Cormorant Garamond"'), face('700 40px "Manrope"')].concat(!s || s.idx === 'indic' ? face('700 40px "DM Digits"', '١٢') : []));
+const ENG_FACE = { script: ['italic 500 40px "Cormorant Garamond"'], arabic: ['700 40px "Amiri"', 'دار'] };
 
 // ---------- model files, each fetched once and only when needed ----------
 const gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = new Map();
+const PRE = window.DM_PRE = window.DM_PRE || {}; // the page head may have started some of these already
+const bytes = u => { const p = PRE[u] || fetch(BASE + u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }); delete PRE[u]; return p; };
 function file(n) {
-  if (!cache.has(n)) cache.set(n, gl.loadAsync(BASE + 'models/' + n + '.glb').then(g => g.scene).catch(e => { cache.delete(n); throw e; }));
+  if (!cache.has(n)) cache.set(n, bytes('models/' + n + '.glb').then(b => gl.parseAsync(b, BASE)).then(g => g.scene).catch(e => { cache.delete(n); throw e; }));
   return cache.get(n);
 }
 let printImg = null;
@@ -32,11 +36,28 @@ const pilotPrint = () => printImg || (printImg = new Promise(r => { const i = ne
 export const filesFor = s => s.body === 'pilot' ? ['pilot'] : s.body === 'zodiac' ? ['zodiac'] : s.body === 'pocket' ? ['pocket'] : [s.body === 'chrono' ? 'chrono' : 'sport3', 'strap_' + (s.strap || 'bracelet')];
 export const preload = s => Promise.all(filesFor(s).map(file)).catch(() => {});
 
+// Studio light: a small picture on a log scale (tools/light_pack.mjs), unpacked to real brightness here.
+const SKY = [3504, 200];
+const unpack = async (b, L) => { // runs in a worker: picture to half floats
+  const im = await createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), W = im.width, H = im.height;
+  const c = self.OffscreenCanvas ? new OffscreenCanvas(W, H) : Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+  const s = g.getImageData(0, 0, W, H).data, d = new Uint16Array(W * H * 4); for (let i = 0; i < s.length; i += 4) { d[i] = L[s[i]]; d[i + 1] = L[s[i + 1]]; d[i + 2] = L[s[i + 2]]; d[i + 3] = 15360; } return { d, W, H };
+};
+async function sky() {
+  const L = new Uint16Array(256), m = Math.log2(1 + SKY[0] * SKY[1]); for (let i = 0; i < 256; i++) L[i] = T.DataUtils.toHalfFloat((Math.pow(2, i / 255 * m) - 1) / SKY[1]);
+  const b = await bytes('env/studio.webp'); let o;
+  try {
+    if (!self.OffscreenCanvas) throw 0; const u = URL.createObjectURL(new Blob(['const unpack = ' + unpack + '; onmessage = e => unpack(e.data[0], e.data[1]).then(o => postMessage(o, [o.d.buffer]), () => postMessage(0));'], { type: 'text/javascript' })), w = new Worker(u);
+    o = await new Promise((ok, no) => { w.onmessage = e => e.data ? ok(e.data) : no(0); w.onerror = no; setTimeout(no, 2500); w.postMessage([b, L]); }).finally(() => { w.terminate(); URL.revokeObjectURL(u); });
+  } catch (e) { o = await unpack(b, L); }
+  const t = new T.DataTexture(o.d, o.W, o.H, T.RGBAFormat, T.HalfFloatType); t.colorSpace = T.LinearSRGBColorSpace; t.minFilter = t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.flipY = true; t.needsUpdate = true; return t;
+}
 let hdr = null; const envs = new WeakMap();
 function studio(renderer, done) {
   if (envs.has(renderer)) return done(envs.get(renderer));
-  hdr = hdr || new RGBELoader().loadAsync(BASE + 'env/studio.hdr');
-  hdr.then(t => { t.mapping = T.EquirectangularReflectionMapping; const p = new T.PMREMGenerator(renderer), e = p.fromEquirectangular(t).texture; p.dispose(); envs.set(renderer, e); done(e); }).catch(() => {});
+  hdr = hdr || sky().catch(e => { hdr = null; throw e; });
+  const p = new T.PMREMGenerator(renderer); p.compileEquirectangularShader();
+  hdr.then(t => { t.mapping = T.EquirectangularReflectionMapping; const e = p.fromEquirectangular(t).texture; p.dispose(); envs.set(renderer, e); done(e); }).catch(() => {});
 }
 
 // ---------- dial, drawn to fit the real dial plate ----------
@@ -65,7 +86,7 @@ function dialCanvas(s, mm) { // mm: half width of the plate the canvas covers
   }
   const num = s.idx && s.idx !== 'baton';
   if (num) {
-    const set = s.idx === 'roman' ? ROMAN : INDIC; g.fillStyle = ink; g.font = s.idx === 'roman' ? `600 ${2.9 * u}px "Cormorant Garamond", serif` : `700 ${3.5 * u}px "Amiri", serif`;
+    const set = s.idx === 'roman' ? ROMAN : INDIC; g.fillStyle = ink; g.font = s.idx === 'roman' ? `600 ${2.9 * u}px "Cormorant Garamond", serif` : `700 ${3.5 * u}px "DM Digits", serif`;
     for (let i = 0; i < 12; i++) { if (i === 3) continue; if (s.body === 'chrono' && (i === 6 || i === 9)) continue; const a = i / 12 * TAU, r = 12.3 * u; g.save(); g.translate(Math.sin(a) * r, -Math.cos(a) * r); if (s.idx === 'roman') g.rotate(a > Math.PI / 2 && a < Math.PI * 1.5 ? a + Math.PI : a); g.fillText(set[i], 0, s.idx === 'indic' ? -.3 * u : .1 * u); g.restore(); }
   }
   const chrono = s.body === 'chrono', y0 = chrono ? -9.1 : num ? -8.2 : -8.6;
@@ -83,17 +104,16 @@ function pilotCanvas(s, print) {
   return c;
 }
 function subTexture(src, s) { // the counters: keep the print, change the plate colour
-  const im = src.image, N = 768, c = cv(N), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, N, N);
-  const d = g.getImageData(0, 0, N, N), a = d.data, hexs = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+  const N = 768, c = cv(N), g = c.getContext('2d'), hexs = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
   const light = lum(s.dial) > .38, base = hexs(s.subColor || s.dial), k = s.subColor ? 1 : light ? .9 : .62, ink = hexs(s.subColor ? (lum(s.subColor) > .38 ? '#1b1813' : '#f3ecdc') : inkOf(s));
-  for (let i = 0; i < a.length; i += 4) { const t = Math.min(1, Math.max(0, (a[i] - 25) / 205)); for (let j = 0; j < 3; j++) a[i + j] = base[j] * k * (1 - t) + ink[j] * t; }
-  g.putImageData(d, 0, 0); const t = tex(c, false); t.wrapS = src.wrapS; t.wrapT = src.wrapT; return t;
+  g.drawImage(src.image, 0, 0, N, N); g.globalCompositeOperation = 'source-in'; g.fillStyle = `rgb(${ink})`; g.fillRect(0, 0, N, N); g.globalCompositeOperation = 'destination-over'; g.fillStyle = `rgb(${base.map(v => Math.round(v * k))})`; g.fillRect(0, 0, N, N);
+  const t = tex(c, false); t.wrapS = src.wrapS; t.wrapT = src.wrapT; return t;
 }
 
 function glowCanvas(s, print) { // which printed marks light up at night
   const N = 512, c = cv(N), g = c.getContext('2d'), R = N / 2; g.fillStyle = '#000'; g.fillRect(0, 0, N, N);
   if (s.body === 'pilot') { if (print) { const p = cv(N), q = p.getContext('2d'); q.drawImage(print, 0, 0, N, N); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#fff'; q.fillRect(0, 0, N, N); g.drawImage(p, 0, 0); } return c; }
-  if (s.idx && s.idx !== 'baton') { const u = R / 14.95, set = s.idx === 'roman' ? ROMAN : INDIC; g.translate(R, R); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = s.idx === 'roman' ? `600 ${2.9 * u}px "Cormorant Garamond", serif` : `700 ${3.5 * u}px "Amiri", serif`; for (let i = 0; i < 12; i++) { if (i === 3 || (s.body === 'chrono' && (i === 6 || i === 9))) continue; const a = i / 12 * TAU, r = 12.3 * u; g.save(); g.translate(Math.sin(a) * r, -Math.cos(a) * r); if (s.idx === 'roman') g.rotate(a > Math.PI / 2 && a < Math.PI * 1.5 ? a + Math.PI : a); g.fillText(set[i], 0, s.idx === 'indic' ? -.3 * u : .1 * u); g.restore(); } }
+  if (s.idx && s.idx !== 'baton') { const u = R / 14.95, set = s.idx === 'roman' ? ROMAN : INDIC; g.translate(R, R); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = s.idx === 'roman' ? `600 ${2.9 * u}px "Cormorant Garamond", serif` : `700 ${3.5 * u}px "DM Digits", serif`; for (let i = 0; i < 12; i++) { if (i === 3 || (s.body === 'chrono' && (i === 6 || i === 9))) continue; const a = i / 12 * TAU, r = 12.3 * u; g.save(); g.translate(Math.sin(a) * r, -Math.cos(a) * r); if (s.idx === 'roman') g.rotate(a > Math.PI / 2 && a < Math.PI * 1.5 ? a + Math.PI : a); g.fillText(set[i], 0, s.idx === 'indic' ? -.3 * u : .1 * u); g.restore(); } }
   return c;
 }
 function enamelCanvas(s) { // the pocket watch: a fresh enamel ring around the open gears
@@ -143,7 +163,11 @@ export class Watch {
   mat(o) { const m = new T.MeshStandardMaterial(o); this.own.push(m); return m; }
   async set(spec) {
     const job = this.job = {}; this.spec = spec;
-    const [src, print] = await Promise.all([Promise.all(filesFor(spec).map(file)), spec.body === 'pilot' ? pilotPrint() : null]); if (job !== this.job || this.dead) return this;
+    const gone = () => job !== this.job || this.dead, eg = spec.engraving, ef = eg && eg.text && ENG_FACE[eg.font];
+    const [src, print] = await Promise.all([Promise.all(filesFor(spec).map(file)), spec.body === 'pilot' ? pilotPrint() : null, fontsReady(spec), ef ? face(...ef) : null]); if (gone()) return this;
+    const D = {}, B0 = spec.body || 'sport3'; // drawn one by one, so no single long pause
+    if (B0 === 'pilot') D.dial = pilotCanvas(spec, print); else if (B0 === 'pocket') D.enamel = enamelCanvas(spec); else if (B0 !== 'zodiac') { D.dial = dialCanvas(spec, 14.95); await nap(); if (gone()) return this; D.trim = dialCanvas(spec, 16.3); if (B0 === 'chrono') { await nap(); if (gone()) return this; let m = null; src[0].traverse(o => { if (o.isMesh && o.material.name === 'sub') m = o.material; }); if (m) D.sub = subTexture(m.map, spec); } }
+    await nap(); if (gone()) { if (D.sub) D.sub.dispose(); return this; }
     this.clear(); const s = spec, body = s.body || 'sport3', M = METALS[s.metal] || METALS.steel, H = METALS[s.handsMetal || s.metal] || M, dark = s.metal === 'dlc';
     const pol = this.mat({ color: M.c, metalness: 1, roughness: M.r }), hand = this.mat({ color: H.c, metalness: 1, roughness: .16 }), idx = this.mat({ color: H.c, metalness: 1, roughness: .14 });
     this.lumeMat = this.mat({ color: 0xf1f4ec, metalness: 0, roughness: .5, emissive: LUME, emissiveIntensity: 0 });
@@ -154,8 +178,8 @@ export class Watch {
       const n = m.name; if (made[n]) return made[n]; let r;
       if (n === 'metal_pol') r = pol; else if (n === 'hand') r = hand; else if (n === 'idx') r = idx; else if (n === 'lume') r = this.lumeMat; else if (n === 'glass') r = glass;
       else if (/^(metal_br|metal_brh|strap_br|back_pol)$/.test(n)) { r = m.clone(); this.own.push(r); r.normalMap = null; r.color.set(M.c); r.metalness = 1; r.roughness = dark ? 1.15 : .92; this.envMats.push([r, 1.1]); }
-      else if (n === 'dial' || n === 'trim') { r = this.mat({ map: tex(body === 'pilot' ? pilotCanvas(s, print) : dialCanvas(s, n === 'trim' ? 16.3 : 14.95), false), metalness: s.finish === 'matte' ? .1 : .55, roughness: s.finish === 'matte' ? .7 : .42 }); this.envMats.push([r, .9]); if (n === 'dial') { r.emissive.set(LUME); r.emissiveIntensity = 0; r.emissiveMap = tex(glowCanvas(s, print), false); this.glow = r; } }
-      else if (n === 'sub') { r = this.mat({ map: subTexture(m.map, s), metalness: .4, roughness: .45 }); this.envMats.push([r, .8]); }
+      else if (n === 'dial' || n === 'trim') { r = this.mat({ map: tex(D[n], false), metalness: s.finish === 'matte' ? .1 : .55, roughness: s.finish === 'matte' ? .7 : .42 }); this.envMats.push([r, .9]); if (n === 'dial') { r.emissive.set(LUME); r.emissiveIntensity = 0; r.emissiveMap = tex(cv(4), false); this.glow = r; this.drawGlow = () => { this.drawGlow = null; r.emissiveMap.dispose(); r.emissiveMap = tex(glowCanvas(s, print), false); }; } }
+      else if (n === 'sub') { r = this.mat({ map: D.sub, metalness: .4, roughness: .45 }); this.envMats.push([r, .8]); }
       else if (n === 'leather' || n === 'strap_tex') { r = m.clone(); this.own.push(r); r.color.copy(strapCol).multiplyScalar(n === 'leather' ? 1.35 : 2.9); r.metalness = 0; r.metalnessMap = null; if (n === 'leather') r.roughness = 1.1; else { r.roughnessMap = null; r.roughness = .48; } this.envMats.push([r, .75]); }
       else if (n === 'leather_side') r = this.mat({ color: strapCol.clone().multiplyScalar(.7), roughness: .6 });
       else if (n === 'thread') r = this.mat({ color: s.stitch || strapCol.clone().lerp(new T.Color(0xffffff), .25), roughness: .9 });
@@ -169,12 +193,13 @@ export class Watch {
       c.userData.z = body === 'pocket' && /^hand/.test(n) ? .5 : 0; c.userData.o = OPEN[n] || 0; c.userData.s = /^(st_|chain)/.test(n); this.parts[n] = c; this.inner.add(c); if (n === 'glass') k.traverse(x => { x.renderOrder = 5; });
     }
     if (s.finish === 'sunburst' && (body === 'sport3' || body === 'chrono' || body === 'pilot')) this.addSheen(body === 'pilot' ? 17.5 : 14.8);
-    const [bz, br] = DISC[body] || DISC.sport3; this.backMat = this.mat({ map: tex(backCanvas(s)), color: new T.Color(M.c).multiplyScalar(dark ? 2.4 : 1.05), metalness: .5, roughness: .46, side: T.DoubleSide }); this.envMats.push([this.backMat, 1.5]);
+    const [bz, br] = DISC[body] || DISC.sport3; this.backMat = this.mat({ map: tex(cv(4)), color: new T.Color(M.c).multiplyScalar(dark ? 2.4 : 1.05), metalness: .5, roughness: .46, side: T.DoubleSide }); this.envMats.push([this.backMat, 1.5]);
     const bd = new T.Mesh(new T.CircleGeometry(br, 72), this.backMat); bd.rotation.y = Math.PI; bd.position.z = bz; bd.userData = { z: bz, o: OPEN.bdisc }; this.parts.bdisc = bd; this.inner.add(bd);
     this.zc = body === 'pocket' ? 5 : 17; this.inner.position.y = body === 'pocket' ? -6 : 0;
-    if (body === 'pocket') { const e = new T.Mesh(new T.RingGeometry(5.6, 19, 96), this.mat({ map: tex(enamelCanvas(s)), roughness: .16, metalness: 0 })); this.envMats.push([e.material, .7]); e.userData = { z: .1, o: 0 }; this.parts.enamel = e; this.inner.add(e); }
+    if (body === 'pocket') { const e = new T.Mesh(new T.RingGeometry(5.6, 19, 96), this.mat({ map: tex(D.enamel), roughness: .16, metalness: 0 })); this.envMats.push([e.material, .7]); e.userData = { z: .1, o: 0 }; this.parts.enamel = e; this.inner.add(e); }
     this.inner.scale.setScalar((1 + ((s.size || 42) - 42) * .006) * (body === 'zodiac' ? .84 : body === 'pilot' ? .96 : 1));
-    this.mov = null; if (this.ex > .001) this.movement(); this.lay(); this.setLume(this.lume); this.tick(); return this;
+    this.mov = null; if (this.ex > .001) this.movement(); this.lay(); this.setLume(this.lume); this.tick();
+    if (this.eager || (eg && eg.text)) this.drawBack(); else calm(() => { if (!gone() && !this.backDone) this.drawBack(); }); calm(() => { if (!gone() && this.drawGlow) this.drawGlow(); }); return this;
   }
   addSheen(r) {
     const c = cv(512), g = c.getContext('2d'); g.translate(256, 256); const q = g.createConicGradient(0, 0, 0);
@@ -206,15 +231,16 @@ export class Watch {
   }
   setExplode(k) { if (k === this.ex) return; this.ex = k; this.lay(); }
   setStrap(k) { if (Math.abs(k - this.strapK) < .0005 && k !== 0 && k !== 1) return; if (k === this.strapK) return; this.strapK = k; for (const n in this.parts) if (this.parts[n].userData.s) this.fade(this.parts[n]); }
-  setLume(on) { this.lume = on; if (this.lumeMat) this.lumeMat.emissiveIntensity = on ? 1.5 : 0; if (this.zmat) this.zmat.emissiveIntensity = on ? 2.6 : 1; if (this.glow) this.glow.emissiveIntensity = on ? 1.3 : 0; }
-  setEngraving(text, font) { this.spec.engraving = { text, font }; if (this.backMat) { this.backMat.map.dispose(); this.backMat.map = tex(backCanvas(this.spec)); } }
+  setLume(on) { this.lume = on; if (on && this.drawGlow) this.drawGlow(); if (this.lumeMat) this.lumeMat.emissiveIntensity = on ? 1.5 : 0; if (this.zmat) this.zmat.emissiveIntensity = on ? 2.6 : 1; if (this.glow) this.glow.emissiveIntensity = on ? 1.3 : 0; }
+  drawBack() { this.backDone = true; if (this.backMat) { this.backMat.map.dispose(); this.backMat.map = tex(backCanvas(this.spec)); } }
+  setEngraving(text, font) { this.spec.engraving = { text, font }; this.drawBack(); const f = ENG_FACE[font]; if (f && text && document.fonts && !document.fonts.check(...f)) face(...f).then(() => { if (!this.dead) this.drawBack(); }); }
   tick(now) {
     const d = now || new Date(), sec = d.getSeconds() + (now ? 0 : Math.floor(d.getMilliseconds() / 125) / 8), min = d.getMinutes() + sec / 60, hr = d.getHours() % 12 + min / 60, p = this.parts;
     if (p.hand_hour) p.hand_hour.rotation.z = -hr / 12 * TAU; if (p.hand_min) p.hand_min.rotation.z = -min / 60 * TAU; if (p.hand_sec) p.hand_sec.rotation.z = -sec / 60 * TAU;
     if (this.mov && this.mov.visible) { const t = performance.now() / 1000; this.gears.forEach(([o, v]) => { o.rotation.z = t * v * .5; }); const e = this.escP; if (e) { const b = Math.sin(t * Math.PI * 3); if (e.balance) e.balance.rotation.z = b * 2.4; if (e.fork) e.fork.rotation.z = Math.max(-1, Math.min(1, b * 6)) * .09; if (e.wheel) e.wheel.rotation.z = -Math.floor(t * 3) * TAU / 30; } }
   }
   sheenTo(a) { if (this.sheen) this.sheen.rotation.z = a; }
-  clear() { this.inner.clear(); this.parts = {}; this.sheen = this.mov = this.esc = this.escP = this.zmat = this.glow = null; this.own.forEach(m => { if (m.map && m.map.isCanvasTexture) m.map.dispose(); m.dispose(); }); this.own = []; this.envMats = []; }
+  clear() { this.inner.clear(); this.parts = {}; this.sheen = this.mov = this.esc = this.escP = this.zmat = this.glow = this.drawGlow = null; this.backDone = false; this.own.forEach(m => { if (m.map && m.map.isCanvasTexture) m.map.dispose(); if (m.emissiveMap && m.emissiveMap.isCanvasTexture) m.emissiveMap.dispose(); m.dispose(); }); this.own = []; this.envMats = []; }
   dispose() { this.dead = true; this.clear(); }
 }
 
@@ -222,7 +248,7 @@ export class Stage {
   constructor(canvas, o = {}) {
     this.canvas = canvas; this.o = Object.assign({ drag: true, dist: 192, fov: 26, auto: 0 }, o);
     const r = this.renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!o.preserve });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.maxDpr || 2)); r.toneMapping = T.ACESFilmicToneMapping; r.outputColorSpace = T.SRGBColorSpace;
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.maxDpr || 2)); r.debug.checkShaderErrors = false; r.toneMapping = T.ACESFilmicToneMapping; r.outputColorSpace = T.SRGBColorSpace;
     this.scene = new T.Scene(); this.envReady = new Promise(ok => studio(r, e => { this.scene.environment = e; ok(); }));
     this.camera = new T.PerspectiveCamera(this.o.fov, 1, 5, 1500); this.pivot = new T.Group(); this.scene.add(this.pivot);
     const key = this.key = new T.DirectionalLight(0xfff2dd, 1.1); key.position.set(-60, 90, 130); this.scene.add(key); const rim = this.rim = new T.DirectionalLight(0xffffff, .9); rim.position.set(90, 30, -60); this.scene.add(rim);
@@ -233,6 +259,12 @@ export class Stage {
     document.addEventListener('visibilitychange', () => { if (!document.hidden && this.running) this.kick(); });
   }
   setWatch(w, keep) { if (this.watch === w) return; if (this.watch) { this.pivot.remove(this.watch.group); if (!keep) this.watch.dispose(); } this.watch = w; if (w) { this.pivot.add(w.group); w.setLume(this.envT < .5); } }
+  dress(w) { const en = this.scene.environment; if (en) for (const [m] of w.envMats) if (m.envMap !== en) { m.envMap = en; m.envMapRotation.set(0, .9, 0); m.needsUpdate = true; } }
+  async prep(w) { // compile off the main thread where the browser can, then hand over pictures one at a time
+    await this.envReady; if (w.dead) return w; this.dress(w); await nap(); try { await this.renderer.compileAsync(w.group, this.camera, this.scene); } catch (e) {}
+    const seen = new Set(); w.group.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (o.material[k]) seen.add(o.material[k]); });
+    for (const t of seen) { if (w.dead) return w; if (t.image) this.renderer.initTexture(t); await nap(); } return w;
+  }
   resize() { const c = this.canvas, w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; this.renderer.setSize(w, h, false); this.aspect = w / h; this.camera.aspect = this.aspect; this.camera.updateProjectionMatrix(); this.render(); }
   bindDrag() {
     const c = this.canvas; let on = false, px = 0, py = 0;
@@ -258,7 +290,7 @@ export class Stage {
   }
   render() {
     const v = this.v, fit = Math.max(1, .82 / (this.aspect || 1)), e = this.env, yaw = v.yaw + Math.sin(this.swT * .6) * (this.o.auto || 0) * this.sw; this.scene.environmentIntensity = e; this.renderer.toneMappingExposure = .6 + e * .45; this.key.intensity = 1.1 * e; this.rim.intensity = .9 * e;
-    if (this.watch) { const en = this.scene.environment; if (en) for (const [m, i] of this.watch.envMats) { if (m.envMap !== en) { m.envMap = en; m.envMapRotation.set(0, .9, 0); m.needsUpdate = true; } m.envMapIntensity = i * e * 1.02; } if (this.watch.sheen) this.watch.sheen.material.opacity = .62 * e; this.watch.sheenTo(-yaw * 1.6 + v.pitch * 1.2 + .5); }
+    if (this.watch) { this.dress(this.watch); if (this.scene.environment) for (const [m, i] of this.watch.envMats) m.envMapIntensity = i * e * 1.02; if (this.watch.sheen) this.watch.sheen.material.opacity = .62 * e; this.watch.sheenTo(-yaw * 1.6 + v.pitch * 1.2 + .5); }
     this.camera.position.set(0, 0, v.dist * fit); this.pivot.position.set(v.x, v.y, 0); this.pivot.rotation.set(v.pitch, yaw, 0, 'XYZ'); this.renderer.render(this.scene, this.camera);
   }
 }

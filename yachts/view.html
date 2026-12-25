@@ -12,13 +12,23 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/Cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<script>
+// the chosen yacht: its picture and its model are asked for right away
+var VID=(new URLSearchParams(location.search).get('id')||'').match(/^[a-z]+-\d+$/);VID=VID?VID[0]:'sultana-164';
+var VPIC='assets/img/'+VID+'-view'+(innerWidth/innerHeight<.9?'-tall':'')+'.webp';
+[[VPIC,'image']].forEach(function(a){var l=document.createElement('link');l.rel='preload';l.as=a[1];l.href=a[0];l.fetchPriority='high';document.head.append(l)});
+// first the picture, then everything the 3D needs, all at once instead of one after the other
+function ahead(mods,files){if(ahead.x)return;ahead.x=1;mods.concat(files).forEach(function(f,i){var l=document.createElement('link');if(i<mods.length)l.rel='modulepreload';else{l.rel='preload';l.as='fetch';l.crossOrigin=''}l.href='assets/'+f;document.head.append(l)})}
+var go3d=function(){ahead(['js/view.js','js/viewer.js','js/interior.js','js/ocean.js','vendor/three.module.min.js','vendor/loaders/GLTFLoader.js','vendor/utils/BufferGeometryUtils.js','vendor/libs/meshopt_decoder.module.js'],['models/'+VID+'.glbz','sky/day.sky','sky/day.webp','tex/waternormals.webp'])};setTimeout(go3d,900);
+</script>
+<link rel="preload" as="script" href="assets/js/data.js"><link rel="preload" as="script" href="assets/js/strings.js"><link rel="preload" as="script" href="assets/js/site.js">
 </head>
 <body data-page="view" data-title="t_view" data-solid="1">
 <div class="curtain boot"></div>
 
 <main style="padding-top:var(--hdr)">
   <div class="pickbar" id="pick"></div>
-  <div id="viewer" class="full"></div>
+  <div id="viewer" class="full v3d"><img class="v3d-poster" data-pic onload="go3d()" alt=""><script>document.querySelector('.v3d-poster').src=VPIC</script></div>
 </main>
 
 <script src="assets/js/data.js"></script>

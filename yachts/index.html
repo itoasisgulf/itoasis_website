@@ -12,13 +12,21 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/Cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/story-marina.webp" media="(min-aspect-ratio: 85/100)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/story-marina-tall.webp" media="(max-aspect-ratio: 8499/10000)" fetchpriority="high">
+<link rel="preload" as="script" href="assets/js/data.js"><link rel="preload" as="script" href="assets/js/strings.js"><link rel="preload" as="script" href="assets/js/site.js">
+<script>
+// first the picture, then everything the 3D needs, all at once instead of one after the other
+function ahead(mods,files){if(ahead.x)return;ahead.x=1;mods.concat(files).forEach(function(f,i){var l=document.createElement('link');if(i<mods.length)l.rel='modulepreload';else{l.rel='preload';l.as='fetch';l.crossOrigin=''}l.href='assets/'+f;document.head.append(l)})}
+var go3d=function(){ahead(['js/home.js','js/story.js','js/stills.js','js/map.js','js/ocean.js','vendor/three.module.min.js','vendor/loaders/GLTFLoader.js','vendor/utils/BufferGeometryUtils.js','vendor/libs/meshopt_decoder.module.js'],['models/aurelia-130.glbz','sky/gold.sky','sky/dusk.sky','sky/gold.webp','sky/dusk.webp','tex/waternormals.webp','tex/weathered_planks_diffuse.webp','tex/weathered_planks_nor_gl.webp','tex/weathered_planks_rough.webp','models/city.glbz'])};setTimeout(go3d,900);
+</script>
 </head>
 <body data-page="home" data-title="t_home">
 <div class="curtain boot"></div>
 
 <section class="story" id="story">
   <div class="st-stick">
-    <img class="st-poster" src="assets/img/story-marina.webp" alt="">
+    <picture><source media="(max-aspect-ratio: 8499/10000)" srcset="assets/img/story-marina-tall.webp"><img class="st-poster" data-pic onload="go3d()" src="assets/img/story-marina.webp" alt=""></picture>
     <canvas aria-hidden="true"></canvas>
     <div class="st-shade"></div><div class="st-veil"></div>
     <div class="st-lines">

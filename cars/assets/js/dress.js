@@ -19,7 +19,7 @@ export const CARS3D = {
   ghost: { tyre: ['wheel_rubber_shad'], rim: ['rim_shad'], own: 'silver', cal: [], fix: { ext_chrome_shad: { c: '#c5c9ce', m: 1, r: 0.08 }, headlight_beam_shad: { e: '#dfe9ff' } } },
   db4: { tyre: ['Black_Rubber'], rim: ['Metal_For_Wheels'], own: 'silver', cal: [] },
   turbos: { tyre: ['Material.036'], rim: ['Material.029'], own: 'silver', cal: ['Material.030'] },
-  p930: { tyre: ['930_tire'], rim: [], own: '', cal: [] },
+  p930: { tyre: ['930_tire'], rim: [], own: '', cal: [], fix: { '930_plastics': { o: 1 } } },
   amggt: { tyre: ['Material.023'], rim: ['Material.009'], own: 'silver', cal: ['Material.012'], glass: ['Material'], fix: { 'Material.004': { c: '#101013', m: 0, r: 0.6 }, 'Material.006': { c: '#0c0c0e', m: 0.6, r: 0.35 } } },
   slr: { tyre: ['TYRE'], rim: ['tyre_rin'], own: 'silver', cal: [] },
   r8: { tyre: ['Material.002'], rim: ['tyre_rin'], own: 'silver', cal: [], fix: { 'Material.008': { c: '#0a0a0c', m: 0.5, r: 0.3 } } },
@@ -46,7 +46,7 @@ export function dress(THREE, root, id) {
       m = new THREE.MeshPhysicalMaterial({ color: '#06070a', metalness: 0, roughness: 0.02, transparent: true, opacity: 0.62, clearcoat: 1, clearcoatRoughness: 0, ior: 1.5, side: THREE.FrontSide });
     } else {
       const f = C.fix && C.fix[n];
-      if (f) { if (f.c) { s.color.set(f.c); s.map = null; s.metalnessMap = s.roughnessMap = null; } if (f.m != null) s.metalness = f.m; if (f.r != null) s.roughness = f.r; if (f.e) s.emissive.set(f.e); }
+      if (f) { if (f.c) { s.color.set(f.c); s.map = null; s.metalnessMap = s.roughnessMap = null; } if (f.m != null) s.metalness = f.m; if (f.r != null) s.roughness = f.r; if (f.e) s.emissive.set(f.e); if (f.o) { s.polygonOffset = true; s.polygonOffsetFactor = -6; s.polygonOffsetUnits = -40; } }
       if (s.roughness < 0.04) s.roughness = 0.04;
       if (s.emissive && s.emissive.r + s.emissive.g + s.emissive.b > 0.05) { s.userData.e = s.emissive.clone(); if (/etat|yellow/.test(n)) s.userData.e.set('#fff'); if (s.color.r + s.color.g + s.color.b > 2.5) s.color.set('#333'); out.lamps.push(s); }
     }

@@ -12,6 +12,19 @@
 <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="assets/js/watch3d.js">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="modulepreload" href="assets/vendor/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="assets/vendor/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="assets/vendor/libs/meshopt_decoder.module.js">
+<link rel="modulepreload" href="assets/js/cards.js">
+<link rel="modulepreload" href="assets/js/atelier.js">
+<script>/* ask for the picture, the light and this watch's model at once, before any code has loaded */
+(function () { var id = new URLSearchParams(location.search).get('id') || 'DM-1005', M = {'sport3 strap_bracelet':'1005 1007 1010','chrono strap_leather':'1001 1012 1006','sport3 strap_leather':'1004 1009 1008','chrono strap_bracelet':'1002 1011','sport3 strap_rubber':'1003'}, P = window.DM_PRE = {};
+  for (var k in M) if (id && /^DM-/.test(id) && M[k].split(' ').indexOf(id.slice(3)) > -1) {
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.href = window.DM_POSTER = 'assets/img/w/' + id + (/1002|1006|1007|1010|1012/.test(id) ? '_atl' : '') + '.webp'; document.head.appendChild(l);
+    ['env/studio.webp'].concat(k.split(' ').map(function (n) { return 'models/' + n + '.glb'; }), k === 'pilot' ? 'img/pilot_print.webp' : []).forEach(function (u) { if (!/print/.test(u)) { P[u] = fetch('assets/' + u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); P[u].catch(function () {}); } else new Image().src = 'assets/' + u; });
+  } })();</script>
 </head>
 <body data-page="atelier" data-title="ti_atl">
 
@@ -20,7 +33,7 @@
 </div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap atl">
   <div class="left">
-    <div class="viewer" id="viewer"><canvas id="cv" data-i-aria="cv_aria" role="img"></canvas>
+    <div class="viewer" id="viewer"><img class="poster" alt="" src="assets/img/w/DM-1005.webp"><script>if (window.DM_POSTER) document.querySelector('.poster').src = DM_POSTER;</script><canvas id="cv" data-i-aria="cv_aria" role="img"></canvas>
       <div class="tools" id="tools"></div><div class="hint" id="vhint" data-i="drag"></div></div>
     <div class="views" id="views"></div>
   </div>

@@ -80,7 +80,7 @@ html[lang=en] .hdr .lang{font-family:Tajawal,sans-serif;font-size:15px}
 @media(max-width:400px){.logo{font-size:18px;letter-spacing:.08em}.logo small{letter-spacing:.3em}}
 
 /* page curtain */
-.curtain{position:fixed;inset:0;z-index:100;background:var(--n9);display:grid;place-items:center;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.7,0,.2,1)}
+.curtain{position:fixed;inset:0;z-index:100;background:var(--n9);display:grid;place-items:center;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 .curtain svg{width:74px;height:74px;opacity:0;transition:opacity .3s}
 .curtain.on{clip-path:inset(0);pointer-events:auto}.curtain.on svg{opacity:1}
 .curtain.boot{clip-path:inset(0);transition:none}.curtain.boot svg{opacity:1}
@@ -179,7 +179,7 @@ html[dir=rtl] .ycard .tag{inset:12px 12px auto auto;letter-spacing:0;font-size:1
 .v3d.full{height:calc(100vh - var(--hdr) - 69px);height:calc(100svh - var(--hdr) - 69px);border-radius:0;border:0;min-height:440px}
 .v3d-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}.v3d canvas{position:relative;opacity:0;transition:opacity .9s;width:100%;height:100%;touch-action:none;cursor:grab}
 .v3d.ready canvas{opacity:1}.v3d.ready .v3d-poster{opacity:0}
-.v3d-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(4,11,27,.35);font-size:14px;text-align:center;padding:20px}.v3d-load[hidden]{display:none}.v3d-load i{width:44px;height:44px;border-radius:50%;border:2px solid rgba(236,215,164,.25);border-top-color:var(--gold2);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.v3d-load{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;text-shadow:0 1px 8px rgba(4,11,27,.9);font-size:14px;text-align:center;padding:20px 20px 96px}.v3d-load button{pointer-events:auto}.v3d-load[hidden]{display:none}.v3d-load i{width:44px;height:44px;border-radius:50%;border:2px solid rgba(236,215,164,.25);border-top-color:var(--gold2);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .v3d canvas:active{cursor:grabbing}
 .v3d.embed canvas{touch-action:pan-y}
 .v3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}

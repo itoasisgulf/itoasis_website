@@ -12,6 +12,15 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/Cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<script>
+// first the picture, then everything the 3D needs, all at once instead of one after the other
+function ahead(mods,files){if(ahead.x)return;ahead.x=1;mods.concat(files).forEach(function(f,i){var l=document.createElement('link');if(i<mods.length)l.rel='modulepreload';else{l.rel='preload';l.as='fetch';l.crossOrigin=''}l.href='assets/'+f;document.head.append(l)})}
+// the big picture of the chosen yacht is asked for right away
+(function(m){if(!m)return;var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/img/'+m[0]+'-hero'+(innerWidth<700?'-tall':'')+'.webp';document.head.append(l);
+l.onload=go3d;setTimeout(go3d,1200);function go3d(){ahead(['js/viewer.js','js/interior.js','js/ocean.js','vendor/three.module.min.js','vendor/loaders/GLTFLoader.js','vendor/utils/BufferGeometryUtils.js','vendor/libs/meshopt_decoder.module.js'],['models/'+m[0]+'.glbz','sky/day.sky','sky/day.webp','tex/waternormals.webp'])}})((new URLSearchParams(location.search).get('id')||'').match(/^[a-z]+-\d+$/));
+</script>
+<link rel="preload" as="script" href="assets/js/data.js"><link rel="preload" as="script" href="assets/js/strings.js"><link rel="preload" as="script" href="assets/js/site.js">
+<link rel="modulepreload" href="assets/js/yacht.js"><link rel="modulepreload" href="assets/js/stills.js">
 </head>
 <body data-page="fleet" data-title="t_yacht">
 <div class="curtain boot"></div>

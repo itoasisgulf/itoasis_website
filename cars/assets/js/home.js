@@ -19,6 +19,8 @@ function drawPanel(k) {
     '<dl><div><dt>' + t('sp_hp') + '</dt><dd class="ltr">' + c.hp + '</dd></div><div><dt>' + t('un_100') + '</dt><dd><span class="ltr">' + c.s.toFixed(1) + '</span> ' + t('un_s') + '</dd></div><div><dt>' + t('d_year') + '</dt><dd class="ltr">' + c.year + '</dd></div><div><dt>' + t('un_top') + '</dt><dd class="ltr">' + c.top + '</dd></div></dl>' +
     '<div class="pr"><b>' + OV.aed(c.price) + '</b><span class="mut sm">' + t('un_sample') + '</span></div><div class="acts"><a class="btn solid" href="car?id=' + c.id + '">' + t('rm_open') + '</a><button class="btn" data-act="enquiry" data-car="' + c.id + '">' + t('rm_ask') + '</button><a class="btn l3" href="atelier?car=' + c.id + '">' + t('rm_3d') + '</a></div>';
 }
+// halfway down the film the live car starts loading quietly
+function warm3d() { if (warm3d.on) return; warm3d.on = 1; OV.mods(); OV.warm('huracan', { low: 1 }); }
 const tops = () => film.getBoundingClientRect().top + scrollY;
 const player = new Film($('#filmCv'), (i, x, a) => {
   const k = SCENES[i].k, isRoom = !!ROOM[k];
@@ -32,10 +34,11 @@ OV.film = player; player.slow = !!(navigator.connection && (navigator.connection
 film.style.height = 'calc(' + (player.len + 1) * 100 + 'vh)';
 // on wide screens the car rooms leave room for the panel beside the car
 function aside() { const wide = innerWidth > 900 && innerWidth > innerHeight; player.aside = wide ? { w: panel.offsetWidth + Math.max(20, Math.min(64, innerWidth * 0.04)) - 10, rtl: OV.lang() === 'ar', keys: ROOM } : innerWidth < 700 && innerHeight > innerWidth ? { w: 0, top: innerHeight - 308, keys: ROOM } : null; player.sig = ''; }
-const onScroll = () => { player.goal = clamp((scrollY - tops()) / innerHeight, 0, player.len - 0.001); };
+const onScroll = () => { if (scrollY > 4 && scrollY < tops() + film.offsetHeight - innerHeight * 0.5) player.go(); if (player.goal > player.len * 0.5) warm3d(); player.goal = clamp((scrollY - tops()) / innerHeight, 0, player.len - 0.001); };
 addEventListener('scroll', onScroll, { passive: true });
+['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((e) => addEventListener(e, () => player.go(), { once: true, passive: true }));
 let lw = innerWidth; addEventListener('resize', () => { player.resize(); aside(); onScroll(); lw = innerWidth; });
-new IntersectionObserver((e) => { player.visible = e[0].isIntersecting; }).observe(film);
+new IntersectionObserver((e) => { player.show(e[0].isIntersecting); }).observe(film);
 const NAMES = { arrive: 'ch_arrive', city: 'ch_city', desert: 'ch_desert' };
 function drawChap() { chap.innerHTML = SCENES.map((s, i) => '<button data-i="' + i + '" class="' + (i === cur ? 'on' : '') + '">' + (NAMES[s.k] ? t(NAMES[s.k]) : OV.car(ROOM[s.k]).short) + '</button>').join(''); }
 drawChap();
@@ -47,10 +50,12 @@ aside(); onScroll(); player.pos = player.goal;
 
 // ----- loader: waits for the first frames of the film -----
 const loader = $('#loader'), loadN = $('#loadN'); let loaded = false, n = 0;
-function endLoad() { if (loaded) return; loaded = true; loader.classList.add('off'); sessionStorage.setItem('ov_seen', '1'); }
+// the opening picture is on screen: loader gone and the first frame drawn
+function pic() { const f = () => requestAnimationFrame(() => (+getComputedStyle(loader).opacity < 0.1 && player.sig ? OV.mark('picture-ready') : f())); f(); }
+function endLoad() { if (loaded) return; loaded = true; loader.classList.add('off'); sessionStorage.setItem('ov_seen', '1'); pic(); }
 if (sessionStorage.getItem('ov_seen')) { loader.style.transition = 'none'; endLoad(); }
 else {
-  const iv = setInterval(() => { const r = scrollY > 50 ? 1 : player.ready(12); n = Math.min(100, n + Math.max(0.3, (r * 100 - n) * 0.12 + (r === 1 ? 3 : 0))); loadN.textContent = String(Math.floor(n)).padStart(3, '0'); if (n >= 100) { clearInterval(iv); endLoad(); } }, 30);
+  const iv = setInterval(() => { const r = scrollY > 50 ? 1 : (player.F[0].bm ? 1 : 0.7); n = Math.min(100, n + Math.max(0.3, (r * 100 - n) * 0.25 + (r === 1 ? 8 : 0))); loadN.textContent = String(Math.floor(n)).padStart(3, '0'); if (n >= 100) { clearInterval(iv); endLoad(); } }, 30);
   setTimeout(() => { clearInterval(iv); endLoad(); }, 5000);
 }
 
@@ -61,8 +66,9 @@ $('#swl').onclick = (e) => { const b = e.target.closest('button'); if (!b) retur
 $('#lvL').onclick = () => { llit = !llit; if (live) live.lights(llit); };
 const lio = new IntersectionObserver((e) => {
   if (!e[0].isIntersecting) return; lio.disconnect(); const cv = $('#lvCv'), ld = $('#lvLoad'); cv.addEventListener('ov:load', (x) => { $('i', ld).style.width = x.detail * 100 + '%'; ld.classList.toggle('off', x.detail >= 1); });
-  import('./car3d.js').then(({ Stage }) => { live = OV.stage = new Stage(cv, { lockY: true, auto: 0.18, az: 0.85, el: 0.13 }); live.lights(llit); return live.setCar({ id: 'huracan', paint: lp }); }).catch(() => { ld.classList.add('off'); cv.remove(); $('.lvbox').innerHTML = '<img src="' + OV.img(OV.CARS[0]) + '" alt="" style="width:100%">'; });
-}, { rootMargin: '500px' }); lio.observe($('#live'));
+  warm3d(); cv.classList.add('wait'); const pre = $('#lvStill'); cv.addEventListener('ov:ready', () => { cv.classList.remove('wait'); pre.classList.add('gone'); }, { once: true });
+  import('./car3d.js').then(({ Stage }) => { live = OV.stage = new Stage(cv, { lockY: true, auto: 0.18, az: 0.85, el: 0.13 }); live.lights(llit); return live.setCar({ id: 'huracan', paint: lp }); }).catch(() => { ld.classList.add('off'); cv.remove(); });
+}, { rootMargin: '900px' }); lio.observe($('#live'));
 
 // ----- engine sound -----
 const ENG = [['v10', 'eng_v10na', 'Huracán'], ['v12', 'eng_v12na', 'Aventador'], ['v8', 'eng_v8s', 'SLR McLaren'], ['f6', 'eng_f6t', '911 Turbo (930)']];

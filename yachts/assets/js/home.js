@@ -1,7 +1,6 @@
 // Home page: the scroll story, the fleet rail, the 3D tour teaser, occasions and the route map.
 import { mountStory } from './story.js';
 import { card, paintAll } from './stills.js';
-import { mountViewer } from './viewer.js';
 import { mountMap, routeCards } from './map.js';
 
 const LZ = window.LZ, T = window.T;
@@ -22,12 +21,14 @@ function rest() {
 
   // 3D teaser: only start it when the visitor gets close, to keep the first screen fast.
   const vEl = document.getElementById('viewer'); let mounted = false;
-  new IntersectionObserver((en, o) => { if (en[0].isIntersecting && !mounted) { mounted = true; o.disconnect(); mountViewer(vEl, { spec: LZ.yacht('sultana-164'), embed: true }); } }, { rootMargin: '400px' }).observe(vEl);
+  new IntersectionObserver((en, o) => { if (en[0].isIntersecting && !mounted) { mounted = true; o.disconnect(); import('./viewer.js').then((m) => m.mountViewer(vEl, { spec: LZ.yacht('sultana-164'), embed: true })); } }, { rootMargin: '400px' }).observe(vEl);
   vEl.style.minHeight = '460px';
 
   let cards = null;
+  setTimeout(() => {
   const map = mountMap(document.getElementById('map'), { selected: 'palm', onPick: () => cards && cards.draw() });
-  cards = routeCards(document.getElementById('routeCards'), map);
+  cards = routeCards(document.getElementById('routeCards'), map); window.reveal();
+  }, 30);
 }
 mountStory(document.getElementById('story'));
-rest();
+setTimeout(rest);

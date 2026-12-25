@@ -35,16 +35,21 @@ export class Film {
   idx(si, t) { const s = this.S[si]; return s.f0 + Math.round((this.calm ? 0.5 : t) * (s.n - 1)); }
   // nearest decoded frame of the same scene
   pick(si, t) { const s = this.S[si], c = this.idx(si, t); for (let d = 0; d < s.n; d++) { for (const j of [c - d, c + d]) if (j >= s.f0 && j < s.f0 + s.n && this.F[j].bm) return this.F[j]; } return null; }
+  // off screen the film stops downloading, so the rest of the page gets the line
+  show(v) { this.visible = v; if (v) this.pump(); }
+  go() { if (!this.moved) { this.moved = true; this.pump(); } }
   ready(n) { let k = 0; for (let i = 0; i < n; i++) if (this.F[i].bm) k++; return k / n; }
   pump() {
-    if (!this.F) return; const a = this.at(this.pos), c = this.idx(a.i, a.t), gen = this.gen, back = 7, fwd = 15;
+    if (!this.F || this.visible === false) return; const a = this.at(this.pos), c = this.idx(a.i, a.t), gen = this.gen, back = 7, fwd = 15;
     // decoded window
     this.F.forEach((f, j) => { const near = j >= c - back && j <= c + fwd; if (!near && f.bm && (j < c - back - 6 || j > c + fwd + 6)) { f.bm.close(); f.bm = null; } });
     const dec = (j) => { const f = this.F[j]; if (!f || !f.blob || f.bm || f.d) return; f.d = 1; createImageBitmap(f.blob).then((b) => { f.d = 0; if (gen !== this.gen) { b.close(); return; } f.bm = b; this.sig = ''; }).catch(() => { f.d = 0; f.blob = null; }); };
     for (let k = 0; k <= fwd; k++) { dec(c + k); if (k <= back) dec(c - k); }
-    // downloads: around the playhead first, then onwards, a few at a time
-    const order = []; for (let k = 0; k <= fwd; k++) { order.push(c + k); if (k && k <= back) order.push(c - k); }
-    const lim = this.slow ? 4 : 8, ahead = this.slow ? 40 : this.F.length; for (let j = c + fwd + 1; j < Math.min(this.F.length, c + ahead); j++) order.push(j); for (let j = c - back - 1; j >= 0; j--) order.push(j);
+    // downloads: before the visitor scrolls only every second frame of the arrival and one per later scene,
+    // then a coarse set around the playhead first, filled in after, a few at a time
+    const rank = (f, d) => d + (f.i % 4 === 0 ? 0 : f.i % 2 === 0 ? 10 : 22), order = [], lim = this.slow ? 4 : 8; let list = this.F.map((f, j) => ({ j, f, r: rank(f, j >= c ? j - c : (c - j) * 2) })).filter((o) => !o.f.st);
+    if (!this.moved) list = list.filter((o) => (o.f.s === 0 ? o.f.i % 2 === 0 : o.f.i === Math.round((this.S[o.f.s].n - 1) / 2))); else list = list.filter((o) => o.j < c + (this.slow ? 40 : 70) && o.j > c - 30);
+    list.sort((x, y) => x.r - y.r).forEach((o) => order.push(o.j));
     for (const j of order) { if (this.busy >= lim) break; const f = this.F[j]; if (!f || f.st) continue; f.st = 1; this.busy++; fetch(f.url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { f.blob = b; f.st = 2; }).catch(() => { f.tries = (f.tries || 0) + 1; f.st = f.tries < 3 ? 0 : 3; }).then(() => { if (gen !== this.gen) return; this.busy--; this.pump(); }); }
   }
   put(f, dx, dy, zoom) {

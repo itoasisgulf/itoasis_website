@@ -1,5 +1,7 @@
 // Watch cards. The stills were rendered from the same 3D models the viewer uses.
 const DM = window.DM;
+export const hasGL = !!window.WebGL2RenderingContext; // the real test is opening the viewer, a trial canvas here would cost a long pause
+export const seen = im => (im.decode ? im.decode() : Promise.resolve()).then(() => requestAnimationFrame(() => { if (!performance.getEntriesByName('picture-ready').length) performance.mark('picture-ready'); })).catch(() => {});
 export const still = (w, k = '') => `assets/img/w/${w.id}${k}.webp`;
 export function card(w, i = 0) {
   return `<a class="card rv d${i % 4}" href="watch?id=${w.id}"><span class="tag ${w.cond}">${w.cond === 'new' ? DM.t('c_new') : DM.t('c_pre') + ' ' + w.year}</span>
