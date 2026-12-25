@@ -53,11 +53,18 @@ export class Film {
     if (!side) { const k = Math.max(W / b.width, H / b.height) * (zoom || 1), w = b.width * k, h = b.height * k; x.drawImage(b, (W - w) / 2, (H - h) / 2, w, h); x.restore(); return; }
     // Car rooms make space for the panel: the picture steps aside and its plain backdrop is stretched to the edges.
     const dpr = W / this.cv.clientWidth, free = W - side.w * dpr, k = side.top ? W * 1.07 / b.width : Math.max(free / b.width * 1.04, H * 0.74 / b.height), w = b.width * k, h = b.height * k;
-    const X = side.top ? (W - w) / 2 : side.rtl ? W - free / 2 - w / 2 : free / 2 - w / 2, Y = side.top ? Math.max(H - h * 1.5, Math.min(side.top * dpr - h * 0.665, H * 0.12)) : (H - h) * 0.6, bw = b.width, bh = b.height, e = 6;
-    const R = X + w, B = Y + h, i = (sx, sy, sw, sh, X0, Y0, X1, Y1) => { if (X1 - X0 > 0.5 && Y1 - Y0 > 0.5) x.drawImage(b, sx, sy, sw, sh, X0, Y0, X1 - X0, Y1 - Y0); };
+    const X = side.top ? (W - w) / 2 : side.rtl ? W - free / 2 - w / 2 : free / 2 - w / 2, Y = side.top ? Math.max(H - h * 1.5, Math.min(side.top * dpr - h * 0.665, H * 0.12)) : (H - h) * 0.6;
+    const R = X + w, B = Y + h;
     const L0 = Math.min(0, X), R0 = Math.max(W, R);
-    i(0, 0, bw, e, X, 0, R, Y + 1); i(0, bh - e, bw, e, X, B - 1, R, H); i(0, 0, e, bh, L0, Y, X + 1, B); i(bw - e, 0, e, bh, R - 1, Y, R0, B);
-    i(0, 0, e, e, L0, 0, X + 1, Y + 1); i(bw - e, 0, e, e, R - 1, 0, R0, Y + 1); i(0, bh - e, e, e, L0, B - 1, X + 1, H); i(bw - e, bh - e, e, e, R - 1, B - 1, R0, H);
+    // a tiny soft copy of the picture gives smooth edges, with no streaks from picture grain
+    if (!f.soft) {
+      const mk = (cw, ch) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const q = c.getContext('2d'); q.imageSmoothingQuality = 'high'; return [c, q]; };
+      const [m1, q1] = mk(160, 90); q1.drawImage(b, 0, 0, 160, 90); const [m2, q2] = mk(40, 24); q2.drawImage(m1, 0, 0, 40, 24); f.soft = m2;
+    }
+    const m = f.soft, mw = m.width, mh = m.height, j = (sx, sy, sw, sh, X0, Y0, X1, Y1) => { if (X1 - X0 > 0.5 && Y1 - Y0 > 0.5) x.drawImage(m, sx, sy, sw, sh, X0, Y0, X1 - X0, Y1 - Y0); };
+    x.imageSmoothingQuality = 'high';
+    j(0, 0, mw, 1, X, 0, R, Y + 1); j(0, mh - 1, mw, 1, X, B - 1, R, H); j(0, 0, 1, mh, L0, Y, X + 1, B); j(mw - 1, 0, 1, mh, R - 1, Y, R0, B);
+    j(0, 0, 1, 1, L0, 0, X + 1, Y + 1); j(mw - 1, 0, 1, 1, R - 1, 0, R0, Y + 1); j(0, mh - 1, 1, 1, L0, B - 1, X + 1, H); j(mw - 1, mh - 1, 1, 1, R - 1, B - 1, R0, H);
     x.drawImage(b, X, Y, w, h); x.restore();
   }
   run() {

@@ -1,9 +1,0 @@
-# Clean addresses on Apache hosting: /inventory shows inventory.html
-Options -Indexes -MultiViews
-DirectorySlash On
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+?)/?$ $1.html [L]
-AddType model/gltf-binary .glb
