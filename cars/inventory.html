@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08080a">
+<title>The collection | Orvane</title>
+<meta name="description" content="Demo website for an invented Dubai supercar gallery. The dealer, prices and reviews are made up. Not affiliated with any car maker.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>.curtain{animation:cf 0s 5s forwards}@keyframes cf{to{transform:translateY(-101%)}}</style>
+</head>
+
+<body data-page="inventory" data-title="t_inv" class="">
+<div class="curtain" id="curtain"></div>
+<section class="phead"><div class="wrap">
+  <div class="eyebrow" data-i="i_e"></div>
+  <h1 class="d1"><span class="line in"><span data-ih="i_t"></span></span></h1>
+  <p class="lead" data-i="i_p"></p>
+</div></section>
+<section style="padding-bottom:90px"><div class="wrap">
+  <div class="filters">
+    <div class="frow" id="fMake"></div>
+    <div class="frow" id="fBody"></div>
+    <div class="fsel">
+      <label class="field"><span data-i="fl_price"></span><select id="fPrice"></select></label>
+      <label class="field"><span data-i="fl_year"></span><select id="fYear"></select></label>
+      <label class="field"><span data-i="fl_sort"></span><select id="fSort"></select></label>
+    </div>
+  </div>
+  <div class="count"><span id="cnt"></span><button class="link" id="reset" data-i="fl_reset"></button></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<div class="cbar" id="cbar"><div><span id="cbarT"></span><button class="btn sm" id="cbarX" data-i="clear"></button><a class="btn sm solid" id="cbarGo" href="compare" data-i="cmp_go"></a></div></div>
+<script src="assets/js/data.js"></script><script src="assets/js/strings.js"></script><script src="assets/js/site.js"></script><script src="assets/js/inventory.js"></script>
+</body></html>

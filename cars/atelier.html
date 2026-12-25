@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08080a">
+<title>3D atelier | Orvane</title>
+<meta name="description" content="Demo website for an invented Dubai supercar gallery. The dealer, prices and reviews are made up. Not affiliated with any car maker.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>.curtain{animation:cf 0s 5s forwards}@keyframes cf{to{transform:translateY(-101%)}}</style>
+</head>
+
+<body data-page="atelier" data-title="t_at" class="atelier">
+<div class="curtain" id="curtain"></div>
+<div class="at">
+  <div class="stage" id="stg">
+    <div class="bigname" id="bigName" aria-hidden="true"></div>
+    <canvas id="atCv" data-drag></canvas>
+    <div class="ttl"><div class="eyebrow" style="justify-content:center" data-i="a_e"></div><h1 class="d2" id="atName"></h1></div>
+    <div class="tools">
+      <button class="tool" id="tLight" data-tipk="a_lights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+      <button class="tool" id="tSound" data-tipk="a_sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>
+      <button class="tool" id="tBlue" data-tipk="a_blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-5 9 5-9 5zM3 9v6l9 5 9-5V9M12 14v6"/></svg></button>
+      <button class="tool" id="tView" data-tipk="a_view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="tool" id="tSpec" data-tipk="a_spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h14M5 12h14M5 18h9"/></svg></button>
+    </div>
+    <aside class="specp" id="specp"></aside>
+    <div class="ldg" id="atLoad"><i></i><span data-i="a_load"></span></div>
+    <div id="hots"></div><div class="hotc" id="hotc"></div>
+    <div class="hint" id="atHint" data-i="a_hint"></div>
+  </div>
+  <div class="dock">
+    <div class="tabs" id="tabs"></div>
+    <div class="pane on" data-p="model" id="pModel"></div>
+    <div class="pane" data-p="paint" id="pPaint"></div>
+    <div class="pane" data-p="scene" id="pScene"></div>
+    <div class="pane" data-p="finish" id="pFinish"></div>
+    <div class="dockfoot"><div><small data-i="a_total"></small><div class="price" id="atPrice"></div></div><button class="btn solid sm" id="atSend"><span data-i="a_send"></span><span class="ar">&rarr;</span></button></div>
+  </div>
+</div>
+<script src="assets/js/data.js"></script><script src="assets/js/strings.js"></script><script src="assets/js/site.js"></script><script type="module" src="assets/js/atelier.js"></script>
+</body></html>

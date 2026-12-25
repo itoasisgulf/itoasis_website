@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08080a">
+<title>Concierge and delivery | Orvane</title>
+<meta name="description" content="Demo website for an invented Dubai supercar gallery. The dealer, prices and reviews are made up. Not affiliated with any car maker.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>.curtain{animation:cf 0s 5s forwards}@keyframes cf{to{transform:translateY(-101%)}}</style>
+</head>
+
+<body data-page="concierge" data-title="t_con" class="">
+<div class="curtain" id="curtain"></div>
+<section class="phead"><div class="wrap">
+  <div class="eyebrow" data-i="co_e"></div>
+  <h1 class="d1"><span class="line in"><span data-ih="co_t"></span></span></h1>
+  <p class="lead" data-i="co_p"></p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><button class="btn solid" data-act="viewing" data-i="n_book"></button><button class="btn" id="coAsk" data-i="co_ask"></button></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="map rv" id="routeBox">
+  <svg class="route" viewBox="0 0 1200 520" id="route" role="img" data-al="co_map">
+    <defs><linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0d1420"/><stop offset="1" stop-color="#0b0b0e"/></linearGradient></defs>
+    <rect width="1200" height="520" fill="#0b0b0e"/>
+    <path d="M0 0H1200V120C1050 150 980 90 860 130S640 210 520 170 300 110 180 160 60 210 0 190Z" fill="url(#sea)"/>
+    <path d="M0 190C60 210 100 200 180 160S400 130 520 170 740 170 860 130 1050 150 1200 120" fill="none" stroke="rgba(255,255,255,.18)"/>
+    <g stroke="rgba(255,255,255,.06)" fill="none"><path d="M0 300H1200M0 400H1200M200 190V520M450 170V520M700 180V520M950 140V520"/><path d="M0 250C300 330 700 230 1200 330" stroke="rgba(255,255,255,.12)" stroke-width="3"/></g>
+    <g fill="rgba(255,255,255,.07)"><rect x="240" y="330" width="60" height="40"/><rect x="330" y="420" width="80" height="50"/><rect x="520" y="320" width="50" height="60"/><rect x="770" y="410" width="90" height="44"/><rect x="1000" y="360" width="70" height="50"/><rect x="600" y="440" width="60" height="40"/></g>
+    <path id="rpath" d="M170 430C260 300 380 380 480 300S660 220 760 300 920 420 1040 250" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-dasharray="4 8"/>
+    <path class="trk" pathLength="1" d="M170 430C260 300 380 380 480 300S660 220 760 300 920 420 1040 250" fill="none" stroke="#ff5a2a" stroke-width="3" stroke-linecap="round"/>
+    <g id="truck"><circle r="16" fill="rgba(255,90,42,.25)"/><circle r="7" fill="#ff5a2a"/></g>
+    <g font-family="Outfit,sans-serif" font-size="15" fill="#f1ebe1"><circle cx="170" cy="430" r="6" fill="#f1ebe1"/><text x="190" y="456" data-i="co_m1"></text><circle cx="1040" cy="250" r="6" fill="#f1ebe1"/><text x="1026" y="230" text-anchor="end" data-i="co_m2"></text></g>
+  </svg></div>
+  <div class="stats" style="border-top:0"><div><b><span data-count="90">0</span><small style="font-size:.4em;margin-inline-start:.3em" data-i="un_min"></small></b><span data-i="st3"></span></div><div><b><span data-count="212">0</span></b><span data-i="st2"></span></div><div><b><span data-count="7">0</span></b><span data-i="co_s3"></span></div><div><b><span data-count="24">0</span>/7</b><span data-i="st4"></span></div></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow rv" data-i="co_se"></div><h2 class="d2 rv" data-ih="co_st"></h2></div></div>
+  <div class="grid" id="svc"></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap split" style="align-items:start">
+  <div><div class="eyebrow rv" data-i="co_ve"></div><h2 class="d2 rv" style="margin:16px 0 22px" data-ih="co_vt"></h2>
+    <div class="tbl rv" style="grid-template-columns:1fr"><div><span data-i="f_gallery"></span><b data-i="f_addr1"></b></div><div><span data-i="co_city"></span><b data-i="f_addr2"></b></div><div><span data-i="co_hours"></span><b data-i="f_hours"></b></div><div><span data-i="co_phone"></span><b class="ltr">+971 4 000 0000</b></div></div>
+    <p class="demo rv" style="margin-top:18px" data-i="co_fake"></p>
+  </div>
+  <div><div class="eyebrow rv" data-i="co_fe"></div><div id="faq" style="margin-top:18px"></div></div>
+</div></section>
+<script src="assets/js/data.js"></script><script src="assets/js/strings.js"></script><script src="assets/js/site.js"></script><script src="assets/js/concierge.js"></script>
+</body></html>

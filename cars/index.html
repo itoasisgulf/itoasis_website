@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08080a">
+<title>Private supercar gallery, Dubai (demo) | Orvane</title>
+<meta name="description" content="Demo website for an invented Dubai supercar gallery. The dealer, prices and reviews are made up. Not affiliated with any car maker.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>.curtain{animation:cf 0s 5s forwards}@keyframes cf{to{transform:translateY(-101%)}}</style>
+</head>
+
+<body data-page="home" data-title="t_home" class="">
+<div class="curtain" id="curtain"></div>
+<div class="loader" id="loader"><div><svg viewBox="0 0 64 64"><circle class="o" cx="32" cy="32" r="26" fill="none" stroke="#f1ebe1" stroke-width="1.5"/><path d="M19 45 45 19" stroke="#ff5a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="3.2" fill="#ff5a2a"/></svg><b>ORVANE</b><span id="loadN">000</span></div></div>
+<section class="film" id="film">
+  <div class="stick">
+    <picture class="fposter"><source media="(max-aspect-ratio:1/1)" srcset="assets/film/arrive/t00.webp"><img src="assets/film/arrive/w00.webp" alt="" width="1280" height="720" id="poster"></picture>
+    <canvas id="filmCv"></canvas>
+    <div class="fshade" id="fshade"></div>
+    <div class="fb b0 on" data-s="0" data-a="0" data-b=".2"><div class="wrap">
+      <div class="eyebrow fade" data-i="h_eyebrow"></div>
+      <h1 class="d1"><span class="line"><span data-ih="h_t1"></span></span><span class="line"><span style="--d:.12s" data-ih="h_t2"></span></span></h1>
+      <p class="lead fade" data-i="h_p"></p>
+      <div class="cta fade"><a class="btn solid" href="inventory"><span data-i="h_b1"></span><span class="ar">&rarr;</span></a><a class="btn" href="atelier" data-i="h_b2"></a></div>
+    </div></div>
+    <div class="fb b1" data-s="0" data-a=".42" data-b=".64"><div class="wrap">
+      <div class="eyebrow fade" data-i="fa1_e"></div><h2 class="d2"><span class="line"><span data-ih="fa1_t"></span></span></h2><p class="lead fade" data-i="fa1_p"></p>
+    </div></div>
+    <div class="fb b2" data-s="0" data-a=".7" data-b=".93"><div class="wrap">
+      <div class="eyebrow fade" data-i="fa2_e"></div><h2 class="d2"><span class="line"><span data-ih="fa2_t"></span></span></h2>
+    </div></div>
+    <aside class="fpanel" id="fpanel" aria-live="off"></aside>
+    <div class="fb drive" data-s="6" data-a=".2" data-b=".9"><div class="wrap">
+      <div class="eyebrow fade" data-i="fc_e"></div><h2 class="d1"><span class="line"><span data-ih="fc_t"></span></span></h2><p class="lead fade" data-i="fc_p"></p>
+      <div class="cta fade"><button class="btn solid" data-act="viewing" data-car="mercedes-amg-gt" data-i="fc_b"></button><a class="btn" href="car?id=mercedes-amg-gt" data-i="rm_open"></a></div>
+    </div></div>
+    <div class="fb drive" data-s="7" data-a=".2" data-b=".92"><div class="wrap">
+      <div class="eyebrow fade" data-i="fd_e"></div><h2 class="d1"><span class="line"><span data-ih="fd_t"></span></span></h2><p class="lead fade" data-i="fd_p"></p>
+      <div class="cta fade"><a class="btn solid" href="car?id=lamborghini-urus"><span data-i="fd_b"></span><span class="ar">&rarr;</span></a></div>
+    </div></div>
+    <nav class="chap" id="chap"></nav>
+    <button class="fskip" id="fskip"><span data-i="sk_skip"></span><i></i></button>
+    <div class="fprog"><i id="fprog"></i></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow rv" data-i="c_e"></div><h2 class="d2 rv" data-ih="c_t"></h2></div><a class="link rv" href="inventory"><span data-i="c_all"></span><span class="ar">&rarr;</span></a></div>
+  <div class="rail" id="rail"></div>
+</div></section>
+
+<section class="sec live" id="live"><div class="wrap split">
+  <div>
+    <div class="eyebrow rv" data-i="lv_e"></div>
+    <h2 class="d2 rv" style="margin:16px 0 20px" data-ih="lv_t"></h2>
+    <p class="lead rv" data-i="lv_p"></p>
+    <div class="swl rv" id="swl"></div>
+    <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><button class="btn" id="lvL" data-i="a_lights"></button><a class="btn solid" href="atelier"><span data-i="h_b2"></span><span class="ar">&rarr;</span></a></div>
+  </div>
+  <div class="lvbox"><canvas id="lvCv" data-drag></canvas><div class="ldg" id="lvLoad"><i></i></div></div>
+</div></section>
+
+<section class="sec sound" id="sound"><div class="wrap split">
+  <div>
+    <div class="eyebrow rv" data-i="s_e"></div>
+    <h2 class="d2 rv" style="margin:16px 0 20px" data-ih="s_t"></h2>
+    <p class="lead rv" data-i="s_p"></p>
+    <div class="opts rv" id="engPick" style="margin:26px 0 8px;max-width:520px"></div>
+    <p class="mut sm rv" data-i="s_note"></p>
+  </div>
+  <div class="rv" style="text-align:center">
+    <div class="tacho"><svg viewBox="0 0 400 400" id="tacho"></svg><div class="rd"><b id="rpmN">0</b><span>RPM</span></div></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:26px;margin-top:-30px;position:relative">
+      <div class="eq" id="eqL" style="width:90px"></div>
+      <button class="pedal" id="pedal"><span data-i="s_hold"></span></button>
+      <div class="eq" id="eqR" style="width:90px;transform:scaleX(-1)"></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="stats rv">
+  <div><b><span data-count="12">0</span></b><span data-i="st1"></span></div>
+  <div><b><span data-count="212">0</span></b><span data-i="st2"></span></div>
+  <div><b><span data-count="90">0</span><small style="font-size:.4em;margin-inline-start:.3em" data-i="un_min"></small></b><span data-i="st3"></span></div>
+  <div><b><span data-count="24">0</span>/7</b><span data-i="st4"></span></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow rv" data-i="j_e"></div><h2 class="d2 rv" data-ih="j_t"></h2></div><a class="link rv" href="concierge"><span data-i="j_more"></span><span class="ar">&rarr;</span></a></div>
+  <div class="jour" id="jour"><i class="pl"></i>
+    <div><h4 data-i="j1_t"></h4><p class="mut sm" data-i="j1_p"></p></div>
+    <div><h4 data-i="j2_t"></h4><p class="mut sm" data-i="j2_p"></p></div>
+    <div><h4 data-i="j3_t"></h4><p class="mut sm" data-i="j3_p"></p></div>
+    <div><h4 data-i="j4_t"></h4><p class="mut sm" data-i="j4_p"></p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow rv" data-i="r_e"></div><h2 class="d2 rv" data-ih="r_t"></h2></div><span class="tag rv" data-i="r_sample"></span></div>
+  <div class="revs">
+    <div class="rev rv"><div class="stars">★★★★★</div><p data-i="r1"></p><div class="who"><span data-i="r1w"></span><span class="tag" data-i="r_tag"></span></div></div>
+    <div class="rev rv" style="--d:.1s"><div class="stars">★★★★★</div><p data-i="r2"></p><div class="who"><span data-i="r2w"></span><span class="tag" data-i="r_tag"></span></div></div>
+    <div class="rev rv" style="--d:.2s"><div class="stars">★★★★★</div><p data-i="r3"></p><div class="who"><span data-i="r3w"></span><span class="tag" data-i="r_tag"></span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="panel rv" style="padding:clamp(28px,6vw,80px);background:radial-gradient(70% 120% at 100% 0,rgba(255,90,42,.2),transparent 60%),var(--bg2)">
+  <div class="split"><div><div class="eyebrow" data-i="t_e"></div><h2 class="d2" style="margin:16px 0" data-ih="t_t"></h2><p class="lead" data-i="t_p"></p></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="trade-in"><span data-i="t_b1"></span><span class="ar">&rarr;</span></a><button class="btn" data-act="viewing" data-i="n_book"></button></div></div>
+</div></div></section>
+<script src="assets/js/data.js"></script><script src="assets/js/strings.js"></script><script src="assets/js/site.js"></script><script type="module" src="assets/js/home.js"></script>
+</body></html>
