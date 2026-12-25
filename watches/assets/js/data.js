@@ -1,0 +1,42 @@
+// Everything here is invented for the demo: maisons, models, references and prices.
+// v.body picks the licensed 3D model (docs/credits.md). s = colours of the full-screen scene on the home page.
+window.DM_MAISONS = ['Auberon Vaye', 'Castel Noir', 'Halcyon Reef', 'Meridiane', 'Tessaro', 'Kogen', 'Dar Miqat'];
+window.DM_WATCHES = [
+  { id: 'DM-1005', cw: 0.531, brand: 'Dar Miqat', model: 'Layali', ar: 'ليالي', price: 184000, cond: 'new', year: 2026, style: 'dress', cal: 'DM-01', reserve: 72, water: 10, thick: 10.8, featured: 1,
+    v: { body: 'sport3', size: 42, metal: 'gold', dial: '#0b5a41', finish: 'sunburst', idx: 'indic', strap: 'bracelet', line: 'Dubai edition' }, s: ['#0c5a42', '#03130e'],
+    d: { en: 'Our house edition. Emerald dial, Eastern Arabic numerals and a full gold bracelet, made in a run of 99 for Dubai.', ar: 'إصدار الدار الخاص. ميناء زمردي بأرقام عربية مشرقية وسوار ذهبي كامل، في تسع وتسعين قطعة فقط لدبي.' } },
+  { id: 'DM-1001', cw: 0.528, brand: 'Auberon Vaye', model: 'Sérénade', ar: 'سيريناد', price: 148000, cond: 'new', year: 2026, style: 'chrono', cal: 'AV-12 C', reserve: 65, water: 5, thick: 11.9, featured: 1,
+    v: { body: 'chrono', size: 41, metal: 'rose', dial: '#16357e', finish: 'sunburst', idx: 'baton', strap: 'leather', strapColor: '#1c3268', stitch: '#7d8fc4', line: 'Sérénade' }, s: ['#1d3f92', '#040818'],
+    d: { en: 'Rose gold, midnight blue and a hand-stitched strap to match. A chronograph that dresses for dinner.', ar: 'ذهب وردي وأزرق ليلي مع سوار جلدي مخيط يدوياً بلون مطابق. كرونوغراف يليق بالعشاء.' } },
+  { id: 'DM-1004', cw: 0.461, brand: 'Meridiane', model: 'Zodiaque', ar: 'زودياك', price: 286000, cond: 'new', year: 2025, style: 'complication', cal: 'M-ZQ 31', reserve: 80, water: 3, thick: 12.4, featured: 1,
+    v: { body: 'zodiac', size: 42, metal: 'dlc', dial: '#101a4a', finish: 'sunburst', strap: 'leather', strapColor: '#17171a', line: 'Zodiaque' }, s: ['#4a2f9c', '#07041a'],
+    d: { en: 'Twelve constellations in raised relief circle a star compass. The signs glow softly after sunset.', ar: 'اثنتا عشرة كوكبة بارزة تدور حول بوصلة نجمية. تتوهج الأبراج بنعومة بعد الغروب.' } },
+  { id: 'DM-1012', cw: 0.533, brand: 'Tessaro', model: 'Altimetre', ar: 'ألتيمتر', price: 47500, cond: 'new', year: 2026, style: 'sport', cal: 'T-55 C', reserve: 55, water: 10, thick: 12.6, featured: 1,
+    v: { body: 'pilot', size: 43, metal: 'steel', dial: '#14264d', finish: 'sunburst', strap: 'leather', strapColor: '#5a2a18', stitch: '#8a5a3c', line: 'Altimetre' }, s: ['#8a4526', '#160904'],
+    d: { en: 'A clear pilot chronograph with bold numerals and a chestnut strap that gets better with age.', ar: 'كرونوغراف طيار واضح بأرقام بارزة وسوار بلون الكستناء يزداد جمالاً مع الوقت.' } },
+  { id: 'DM-1009', cw: 0.597, brand: 'Meridiane', model: 'Héritage', ar: 'إيريتاج', price: 96000, cond: 'pre', year: 1921, style: 'complication', cal: 'M-19', reserve: 36, water: 0, thick: 14.5, featured: 1,
+    v: { body: 'pocket', size: 49, metal: 'gold', dial: '#d9d4c6', finish: 'matte', strap: 'chain', line: 'Héritage' }, s: ['#8f6a24', '#140d03'],
+    d: { en: 'A gold pocket watch with Roman numerals, open gears and its own chain. Fully serviced and running.', ar: 'ساعة جيب ذهبية بأرقام رومانية ومسننات ظاهرة وسلسلتها الأصلية. تمت صيانتها بالكامل وتعمل.' } },
+  { id: 'DM-1002', cw: 0.531, brand: 'Castel Noir', model: 'Circuit', price: 64500, cond: 'new', year: 2026, style: 'chrono', cal: 'CN-7750 R', reserve: 60, water: 10, thick: 12.1,
+    v: { body: 'chrono', size: 42, metal: 'steel', dial: '#101114', subColor: '#d9d2c2', finish: 'sunburst', idx: 'baton', strap: 'bracelet', line: 'Circuit' }, s: ['#5b5f68', '#08090b'],
+    d: { en: 'A racing chronograph with cream counters on a black dial and an integrated steel bracelet.', ar: 'كرونوغراف سباقات بعدادات كريمية على ميناء أسود وسوار فولاذي متكامل.' } },
+  { id: 'DM-1003', cw: 0.528, brand: 'Halcyon Reef', model: 'Abyssal', price: 38900, cond: 'pre', year: 2022, style: 'sport', cal: 'HR-300', reserve: 70, water: 30, thick: 11.2,
+    v: { body: 'sport3', size: 41, metal: 'steel', dial: '#0d6a70', finish: 'sunburst', idx: 'baton', strap: 'rubber', strapColor: '#0c3a40', line: 'Abyssal 300 m' }, s: ['#0f7c84', '#02171a'],
+    d: { en: 'Made for salt water: a lagoon dial, a soft rubber strap and 300 metres of depth. Serviced by our workshop in 2026.', ar: 'صُنعت للبحر: ميناء بلون الخليج وسوار مطاطي ناعم ومقاومة حتى 300 متر. تمت صيانتها في ورشتنا عام 2026.' } },
+  { id: 'DM-1011', cw: 0.531, brand: 'Halcyon Reef', model: 'Corniche Or', price: 176000, cond: 'pre', year: 2020, style: 'chrono', cal: 'HR-300 G', reserve: 70, water: 10, thick: 12.2,
+    v: { body: 'chrono', size: 42, metal: 'gold', dial: '#0c0c0e', finish: 'sunburst', idx: 'baton', strap: 'bracelet', line: 'Corniche' }, s: ['#a9812f', '#120c02'],
+    d: { en: 'Solid yellow gold with a black dial and three counters. A beach club icon, lightly worn.', ar: 'ذهب أصفر خالص مع ميناء أسود وثلاثة عدادات. استخدام خفيف.' } },
+  { id: 'DM-1008', cw: 0.519, brand: 'Auberon Vaye', model: 'Étoile', price: 118000, cond: 'pre', year: 2021, style: 'dress', cal: 'AV-09', reserve: 48, water: 5, thick: 10.6,
+    v: { body: 'sport3', size: 38, metal: 'rose', dial: '#efe7d8', finish: 'guilloche', idx: 'roman', strap: 'leather', strapColor: '#c9b49a', stitch: '#f3ead9', line: 'Étoile' }, s: ['#b98468', '#1a0d07'],
+    d: { en: 'Ivory guilloché, Roman numerals and rose gold. The quiet one people ask about.', ar: 'ميناء عاجي منقوش وأرقام رومانية وذهب وردي. الهادئة التي يسأل عنها الجميع.' } },
+  { id: 'DM-1007', cw: 0.531, brand: 'Castel Noir', model: 'Nocturne', price: 47800, cond: 'new', year: 2026, style: 'sport', cal: 'CN-200', reserve: 68, water: 20, thick: 11.3,
+    v: { body: 'sport3', size: 42, metal: 'dlc', dial: '#0b0b0d', finish: 'matte', idx: 'baton', strap: 'bracelet', handsMetal: 'platinum', line: 'Nocturne' }, s: ['#3a3d47', '#050507'],
+    d: { en: 'All black, built for the night. Switch the lights off in the viewer to see it glow.', ar: 'سوداء بالكامل ومصممة لليل. أطفئ الأضواء في العارض لتراها تتوهج.' } },
+  { id: 'DM-1006', cw: 0.533, brand: 'Tessaro', model: 'Altimetre Sable', price: 79500, cond: 'pre', year: 2019, style: 'chrono', cal: 'T-55 G', reserve: 55, water: 5, thick: 12.6,
+    v: { body: 'pilot', size: 43, metal: 'rose', dial: '#e9dcc3', finish: 'matte', strap: 'leather', strapColor: '#8a5a34', stitch: '#d8b98f', line: 'Altimetre' }, s: ['#b58a58', '#1a1006'],
+    d: { en: 'The pilot chronograph in desert colours: a sand dial, rose gold case and honey leather.', ar: 'كرونوغراف الطيار بألوان الصحراء: ميناء رملي وعلبة ذهب وردي وجلد بلون العسل.' } },
+  { id: 'DM-1010', cw: 0.525, brand: 'Kogen', model: 'Shizuka', price: 18900, cond: 'new', year: 2026, style: 'dress', cal: 'K-9S', reserve: 50, water: 10, thick: 10.4,
+    v: { body: 'sport3', size: 40, metal: 'titanium', dial: '#a9c3cf', finish: 'sunburst', idx: 'baton', strap: 'bracelet', handsMetal: 'steel', line: 'Shizuka' }, s: ['#7f9fb0', '#0b1216'],
+    d: { en: 'Light titanium, an ice blue dial and nothing extra. Quiet, precise, comfortable all day.', ar: 'تيتانيوم خفيف وميناء أزرق جليدي بلا أي زوائد. هادئة ودقيقة ومريحة طوال اليوم.' } }
+];
+window.DM_WATCHES.forEach(w => { w.v.brand = w.brand; w.v.serial = w.id.slice(-4); w.v.water = w.water ? w.water * 10 + ' M' : 'No. ' + w.year; });

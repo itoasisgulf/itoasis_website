@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- clean address: no .html -->
+<script>(function(p){if(/\/index(\.html)?$|\.html$/.test(p))history.replaceState(null,'',p.replace(/(index)?\.html$|index$/,'')+location.search+location.hash)})(location.pathname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The fleet | Lazward Yachts (demo)</title>
+<meta name="description" content="Demo website for a fictional Dubai yacht charter and sales company.">
+<meta name="theme-color" content="#040b1b">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="fleet" data-title="t_fleet">
+<div class="curtain boot"></div>
+
+<section class="phero"><div class="wrap"><div class="eyebrow" data-i="fl_eyebrow"></div><h1 data-i="fp_title"></h1><p class="lead" data-i="fp_lead"></p></div></section>
+<div class="filters"><div class="wrap"><div class="row">
+  <div class="types" id="types"></div>
+  <div class="rng"><label for="fLen"><span data-i="f_len"></span><b id="vLen"></b></label><input type="range" id="fLen" min="52" max="164" step="2" value="164"></div>
+  <div class="rng"><label for="fGuests"><span data-i="f_guests"></span><b id="vGuests"></b></label><input type="range" id="fGuests" min="1" max="80" step="1" value="1"></div>
+  <div class="rng"><label for="fPrice"><span data-i="f_price"></span><b id="vPrice"></b></label><input type="range" id="fPrice" min="1200" max="16000" step="200" value="16000"></div>
+</div></div></div>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="count"><span id="count"></span><label><span data-i="f_sort"></span> <select id="sort"></select></label></div>
+  <div class="cards" id="grid"></div>
+</div></section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/strings.js"></script>
+<script src="assets/js/site.js"></script>
+<script type="module" src="assets/js/fleet.js"></script>
+</body>
+</html>
