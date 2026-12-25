@@ -218,7 +218,7 @@ export class Watch {
     [[36, 4.1, 3.6, 6.2, -4.4, .45, 1], [28, 2.9, 2.5, 11.2, .4, .8, -1.4], [54, 5.4, 4.9, -1.4, 5.2, .5, .4]].forEach(([n, ro, ri, x, y, z, v]) => { const o = add(new T.ExtrudeGeometry(gearShape(n, ro, ri), { depth: .3, bevelEnabled: false }), br, x, y, z); this.gears.push([o, v]); });
     [[4, 9.5], [9.5, 5], [-8, 8], [-11.4, 2.4], [6.2, -4.4], [11.2, .4]].forEach(([x, y]) => { add(new T.TorusGeometry(.8, .2, 10, 24), br, x, y, 2.5); add(new T.SphereGeometry(.62, 16, 10), ruby, x, y, 2.35); });
     [[1.5, 13], [12.6, 6.2], [-4.6, 13], [-13.6, .6], [12, -7.4], [-13, -6.4]].forEach(([x, y], i) => { const o = add(new T.CylinderGeometry(.75, .75, .4, 18).rotateX(Math.PI / 2), blue, x, y, i < 4 ? 2.55 : .2); o.add(new T.Mesh(new T.BoxGeometry(1.3, .22, .1), this.mat({ color: 0x0a1230 }))); o.children[0].position.z = .18; });
-    file('escapement').then(sc => { if (this.mov !== g) return; const e = this.esc = sc.clone(); e.traverse(x => { if (x.isMesh) { x.material = x.material.clone(); this.own.push(x.material); this.envMats.push([x.material, 1.2]); } }); e.scale.setScalar(.82); e.position.set(-4.6, -5.2, 1.4); g.add(e); this.escP = {}; const PV = { balance: [2.414, -2.378], wheel: [-5.873, 7.25], fork: [-1.044, 2.393] }; [...e.children].forEach(c => { const v = PV[c.name]; if (!v) return; const h = new T.Group(); h.position.set(v[0], v[1], 0); c.position.x -= v[0]; c.position.y -= v[1]; h.add(c); e.add(h); this.escP[c.name] = h; }); }).catch(() => {});
+    this.movP = file('escapement').then(sc => { if (this.mov !== g) return; const e = this.esc = sc.clone(); e.traverse(x => { if (x.isMesh) { x.material = x.material.clone(); this.own.push(x.material); this.envMats.push([x.material, 1.2]); } }); e.scale.setScalar(.82); e.position.set(-4.6, -5.2, 1.4); g.add(e); this.escP = {}; const PV = { balance: [2.414, -2.378], wheel: [-5.873, 7.25], fork: [-1.044, 2.393] }; [...e.children].forEach(c => { const v = PV[c.name]; if (!v) return; const h = new T.Group(); h.position.set(v[0], v[1], 0); c.position.x -= v[0]; c.position.y -= v[1]; h.add(c); e.add(h); this.escP[c.name] = h; }); }).catch(() => {});
   }
   lay() {
     const k = this.ex; if (k > .001 && !this.mov && this.parts.dial) this.movement(); if (this.mov) this.mov.visible = k > .02;
@@ -227,8 +227,9 @@ export class Watch {
   }
   fade(p) {
     const k = Math.min(1, Math.max(this.strapK, this.ex * 2.2)); p.visible = k < .985; p.position.z = p.userData.z - k * 26; if (k === p.userData.k) return; p.userData.k = k;
-    p.traverse(x => { if (!x.isMesh) return; if (k > 0 && !x.userData.f) { x.userData.f = x.material.clone(); x.userData.b = x.material; this.own.push(x.userData.f); x.userData.f.transparent = true; const e = this.envMats.find(q => q[0] === x.userData.b); if (e) this.envMats.push([x.userData.f, e[1]]); } if (x.userData.f) { x.material = k > 0 ? x.userData.f : x.userData.b; x.userData.f.opacity = 1 - k; } });
+    p.traverse(x => { if (!x.isMesh) return; if (k > 0) this.ghost(x); if (x.userData.f) { x.material = k > 0 ? x.userData.f : x.userData.b; x.userData.f.opacity = 1 - k; } });
   }
+  ghost(x) { if (x.userData.f) return; const f = x.userData.f = x.material.clone(); x.userData.b = x.material; this.own.push(f); f.transparent = true; const e = this.envMats.find(q => q[0] === x.userData.b); if (e) this.envMats.push([f, e[1]]); }
   setExplode(k) { if (k === this.ex) return; this.ex = k; this.lay(); }
   setStrap(k) { if (Math.abs(k - this.strapK) < .0005 && k !== 0 && k !== 1) return; if (k === this.strapK) return; this.strapK = k; for (const n in this.parts) if (this.parts[n].userData.s) this.fade(this.parts[n]); }
   setLume(on) { this.lume = on; if (on && this.drawGlow) this.drawGlow(); if (this.lumeMat) this.lumeMat.emissiveIntensity = on ? 1.5 : 0; if (this.zmat) this.zmat.emissiveIntensity = on ? 2.6 : 1; if (this.glow) this.glow.emissiveIntensity = on ? 1.3 : 0; }
@@ -264,6 +265,19 @@ export class Stage {
     await this.envReady; if (w.dead) return w; this.dress(w); await nap(); try { await this.renderer.compileAsync(w.group, this.camera, this.scene); } catch (e) {}
     const seen = new Set(); w.group.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (o.material[k]) seen.add(o.material[k]); });
     for (const t of seen) { if (w.dead) return w; if (t.image) this.renderer.initTexture(t); await nap(); } return w;
+  }
+  // Everything a watch only shows later (its movement, the fading strap): built, compiled and drawn once in a single pixel,
+  // one part per frame, so the first time it is needed there is no pause.
+  async extras(w, open = true) {
+    const turn = () => new Promise(r => { let k = 0; const f = () => { if (!k++) r(); }; requestAnimationFrame(f); setTimeout(f, 120); }), rest = () => new Promise(r => calm(r));
+    const spec = w.spec, gone = () => w.dead || w.spec !== spec; await rest(); if (gone()) return;
+    if (open && !w.mov) { w.movement(); w.lay(); } if (w.mov) await w.movP; if (gone()) return; await turn();
+    const L = [], pic = new Set(); w.group.traverse(o => { if (o.isMesh) L.push([o, o.material]); }); for (const n in w.parts) if (w.parts[n].userData.s) w.parts[n].traverse(o => { if (o.isMesh) { w.ghost(o); L.push([o, o.userData.f]); } });
+    this.dress(w); const T1 = L.map(([o, m]) => { const t = new T.Mesh(o.geometry, m); t.frustumCulled = false; return t; }), r = this.renderer, once = new Set();
+    for (const t of T1) { if (once.has(t.material)) continue; once.add(t.material); if (gone()) return; r.compile(t, this.camera, this.scene); for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (t.material[k]) pic.add(t.material[k]); await turn(); }
+    const all = new T.Group(); all.add(...T1); try { await r.compileAsync(all, this.camera, this.scene); } catch (e) {} all.clear();
+    for (const x of pic) { if (gone()) return; if (x.image) r.initTexture(x); await turn(); }
+    for (const t of T1) { if (gone()) return; const v = this.pivot.visible; this.pivot.visible = false; this.scene.add(t); r.setScissor(0, 0, 1, 1); r.setScissorTest(true); r.render(this.scene, this.camera); r.setScissorTest(false); this.scene.remove(t); this.pivot.visible = v; if (this.canvas.style.opacity !== '0') this.render(); await turn(); }
   }
   resize() { const c = this.canvas, w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; this.renderer.setSize(w, h, false); this.aspect = w / h; this.camera.aspect = this.aspect; this.camera.updateProjectionMatrix(); this.render(); }
   bindDrag() {

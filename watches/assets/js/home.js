@@ -105,7 +105,7 @@ feat(); build(); document.addEventListener('dm:lang', () => { feat(); build(); }
 // ---------- live 3D: one canvas, one watch at a time, each model fetched just before its scene ----------
 if (hasGL) {
   let st = null, E = null, on = -2, ex = 0, mx = 0, my = 0; const got = new Map();
-  const get = id => { if (!got.has(id)) got.set(id, E.Watch.load(DM.byId(id).v).then(w => st.prep(w)).then(w => { got.set(id, w); return w; }).catch(() => { setTimeout(() => got.delete(id), 4000); })); return got.get(id); };
+  const get = id => { if (!got.has(id)) got.set(id, E.Watch.load(DM.byId(id).v).then(w => st.prep(w)).then(w => { got.set(id, w); if (st.live) st.extras(w, id === HERO); return w; }).catch(() => { setTimeout(() => got.delete(id), 4000); })); return got.get(id); };
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
   const frame = (t, dt) => {
     const now = scene(); if (!now) { on = -1; cv.style.opacity = 0; liveK = 0; hungry = false; const h = got.get(HERO); if (h && !h.then) liveK = 1; return; }
@@ -127,7 +127,7 @@ if (hasGL) {
     if (warm++) return; FILES.forEach(u => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = 'assets/' + u; document.head.append(l); });
     const P = window.DM_PRE = window.DM_PRE || {}; ['env/studio.webp', 'models/sport3.glb', 'models/strap_bracelet.glb'].forEach(u => { P[u] = fetch('assets/' + u).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); P[u].catch(() => {}); });
     try { E = await import('./watch3d.js'); st = new E.Stage(cv, { drag: true, ease: 7, maxDpr: innerWidth < 861 ? 1.75 : 2 }); } catch (e) { return; }
-    st.o.skip = () => !st.watch || on < 1; st.o.onFrame = frame; const w = await get(HERO); if (w && !st.watch) { st.setWatch(w, true); st.render(); liveK = scene() ? 0 : 1; requestAnimationFrame(() => E.mark('3d-ready')); } st.start(); if (phase < 1) canAvif.then(() => { phase = Math.max(1, phase); pump(); });
+    st.o.skip = () => !st.watch || on < 1; st.o.onFrame = frame; const w = await get(HERO); if (w && !st.watch) { st.setWatch(w, true); st.render(); liveK = scene() ? 0 : 1; requestAnimationFrame(() => E.mark('3d-ready')); } const more = () => { st.live = true; if (w) st.extras(w); }; if (scrollY > 4) more(); else addEventListener('scroll', more, { once: true, passive: true }); /* the movement is only fetched once he scrolls */ st.start(); if (phase < 1) canAvif.then(() => { phase = Math.max(1, phase); pump(); });
   };
   const first = () => { const im = imgs[0]; if (im) { pic(HERO); heat(); } else setTimeout(first, 60); }, light = navigator.connection && navigator.connection.saveData;
   if (!light) first(); addEventListener('scroll', heat, { once: true, passive: true }); if (scrollY > 40) { begin(); heat(); }

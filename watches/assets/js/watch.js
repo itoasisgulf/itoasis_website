@@ -34,7 +34,7 @@ async function boot() {
   let E, m, gl = false; try { E = await engine; const s = new E.Stage($('#cv'), { auto: .26, onDrag: () => $('#vhint').classList.add('off') }); gl = true; m = await E.Watch.load(w.v); await s.prep(m); st = s; } catch (e) { $('#vhint').textContent = ''; if (!gl) nogl(); return; }
   wm = m; st.setWatch(wm); const po = w.v.body === 'pocket'; st.snap({ yaw: .42, pitch: .2, dist: po ? 196 : 200, x: po ? 2 : 4 }); // exactly where the still picture is, then live
   st.o.onFrame = (t, dt) => { if (Math.abs(exT - ex) > .001) { ex += (exT - ex) * Math.min(1, dt * 3.2); wm.setExplode(ex); } };
-  st.render(); st.to({ x: 0 }); go(view); st.start(); requestAnimationFrame(() => { $('#viewer').classList.add('ready'); E.mark('3d-ready'); });
+  st.render(); st.to({ x: 0 }); go(view); st.start(); requestAnimationFrame(() => { $('#viewer').classList.add('ready'); E.mark('3d-ready'); st.extras(wm); });
 }
 function info() {
   const c = w.cond === 'new';

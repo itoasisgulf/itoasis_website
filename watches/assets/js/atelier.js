@@ -95,7 +95,7 @@ else (async () => {
   let E, m, gl = false; try { E = await engine; const s = new E.Stage($('#cv'), { auto: .22, onDrag: () => $('#vhint').classList.add('off') }); gl = true; m = await E.Watch.load(Object.assign({}, S, { engraving: eng })); await s.prep(m); st = s; } catch (e) { if (!gl) nogl(); return; }
   wm = m; st.setWatch(wm); st.snap({ yaw: .42, pitch: .2, dist: 200, x: 4 }); // exactly where the still picture is, then live
   st.o.onFrame = (t, dt) => { if (Math.abs(exT - ex) > .001) { ex += (exT - ex) * Math.min(1, dt * 3.2); wm.setExplode(ex); } };
-  st.render(); st.to({ yaw: .55, pitch: .28, dist: 192, x: 0 }); st.start(); requestAnimationFrame(() => { $('#viewer').classList.add('ready'); E.mark('3d-ready'); });
+  st.render(); st.to({ yaw: .55, pitch: .28, dist: 192, x: 0 }); st.start(); requestAnimationFrame(() => { $('#viewer').classList.add('ready'); E.mark('3d-ready'); st.extras(wm); });
   if (late) rebuild(); if (eng.text) { wm.setEngraving(eng.text, eng.font); turn('back'); } else if (location.hash === '#engrave') turn('back');
 })();
 if (location.hash === '#engrave') setTimeout(() => $('#engrave').scrollIntoView({ block: 'center' }), 600);
